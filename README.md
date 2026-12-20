@@ -22,7 +22,7 @@
 | 🪟 Windows 桌面版 | [`卫戍协议终端-桌面版.zip`](卫戍协议终端-桌面版.zip) | 解压后双击 `卫戍协议终端.exe`（WebView2 内核，Win11 自带运行时） |
 | 📱 Android 手机版 | [`卫戍协议计算器-Android.apk`](卫戍协议计算器-Android.apk) | 约 221 MB（含大厅素材）；自签名安装包，安装时系统会提示「未知来源」，选「仍要安装」即可 |
 
-也可以到本仓库的 [Releases v1.1.0](https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/tag/v1.1.0) 页面下载完整成品（本仓库历史已清理，只保留 v1.1.0 起点；Release 里的文件名用英文，方便各种系统识别）：
+也可以到本仓库的 [Releases v1.1.0](https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/tag/v1.1.0) 页面下载完整成品；历史 v1.0.0、v1.0.2–v1.0.4 的标签与 Releases 继续保留，可随时回看下载（Release 里的文件名用英文，方便各种系统识别）：
 
 - `weishu-calculator.html` —— 网页版 HTML（需搭配 `lobby-assets/`）
 - `weishu-web-v1.1.0.zip` —— 网页版整包（HTML + lobby-assets，解压即用）
