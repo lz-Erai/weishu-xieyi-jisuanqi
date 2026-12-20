@@ -1194,6 +1194,11 @@ button.cxtag:hover{border-color:var(--accent); color:var(--accent)}
 .eqcurmark{font-size:9px; font-weight:700; color:#06120d; background:var(--accent); border-radius:3px; padding:1px 5px; margin-left:2px}
 .eqtb{font-size:9px; border:1px solid var(--line2); border-radius:3px; padding:0 4px; color:var(--dim); margin-left:4px}
 .eqtb.adv{color:var(--gold); border-color:var(--gold); background:rgba(232,182,98,.14); font-weight:700}
+
+/* 伤害计算器 · 盟约层数滑条 */
+.covrow .covrange{grid-column:1 / -1; width:100%; height:14px; margin:0 0 2px; padding:0; accent-color:var(--accent); cursor:pointer}
+.cchip.nostack{opacity:.8}
+.cchip.nostack b{color:var(--dim2); font-weight:600}
 </style>
 </head>
 <body>
@@ -2207,7 +2212,8 @@ function renderCov(){
       '<input type="number" min="0" max="12" step="1" data-n="' + c.n + '" value="' + covN(c.n) + '" aria-label="' + c.n + ' 人数">' +
       (noLayer
         ? '<span class="nolayer" title="这个盟约没有层数效果">—</span>'
-        : '<input type="number" min="0" max="999" step="1" data-l="' + c.n + '" value="' + covL(c.n) + '" aria-label="' + c.n + ' 层数">') +
+        : '<input type="number" min="0" max="999" step="1" data-l="' + c.n + '" value="' + covL(c.n) + '" aria-label="' + c.n + ' 层数">' +
+          '<input type="range" class="covrange" min="0" max="999" step="1" data-lr="' + c.n + '" value="' + covL(c.n) + '" aria-label="' + c.n + ' 层数滑条">') +
       capLine +
       '</div>';
   }).join('');
@@ -2393,7 +2399,7 @@ function stackCalc(){
 
   function row(i){ return rowOf(i); }
   function gain(cv, v, ignoreLit, meta){
-    if (!cv) return;
+    if (!cv || NO_LAYER[cv]) return;   /* 协防干员 / 调和 / 绝技 / 独行 / 投资人没有层数，只参与激活或受益 */
     if (!ignoreLit && !lit[cv]) return;
     tot[cv] = (tot[cv] || 0) + v;
     if (meta) detail.push({ cov: cv, v: v, src: meta.src, kind: meta.kind, per: meta.per,
@@ -2694,6 +2700,7 @@ function stackCalc(){
         var v = x.v * ((x.mode === 'turn') ? turns : 1);
         if (x.cap) v = Math.min(v, Math.round(x.cap * (1 + (capBoost[i] || 0))));
         covsOf(cell).forEach(function (cv) {
+          if (NO_LAYER[cv]) return;
           if (x.ignoreLit || lit[cv]) {
             tot[cv] = (tot[cv] || 0) + v;
             detail.push({ cov: cv, v: v, src: nm + (tr === 'adv' ? '（进阶）' : '（基础）') + ' · ' + cell.op, kind: '装备', per: x.v, trig: (x.mode === 'turn' ? turns : 1), amy: 0, phase: 'equip' });
@@ -2903,11 +2910,12 @@ function renderCovChips(){
   $('covChips').innerHTML = COV.map(function (c) {
     var v = r.tot[c.n] || 0;
     var lit = r.lit[c.n];
-    var over = c.cap && v > c.cap;
+    var noStack = !!NO_LAYER[c.n];
+    var over = !noStack && c.cap && v > c.cap;
     var need = ACT[c.n] || 3;
-    return '<span class="cchip' + (lit ? ' on' : (v ? ' has-unlit' : '')) + (over ? ' over' : '') + '" title="' +
-      c.n + '：需要 ' + need + ' 人点亮' + (lit ? '（已点亮）' : '（未点亮）') + '">' +
-      c.n + ' <b>' + (v ? n0(v) : (lit ? '0' : '—')) + '</b></span>';
+    return '<span class="cchip' + (lit ? ' on' : (v ? ' has-unlit' : '')) + (over ? ' over' : '') + (noStack ? ' nostack' : '') + '" title="' +
+      c.n + '：需要 ' + need + ' 人' + (lit ? '（已点亮）' : '（未点亮）') + (noStack ? ' · 不可叠层（只参与激活/受益）' : '') + '">' +
+      c.n + ' <b>' + (noStack ? '—' : (v ? n0(v) : (lit ? '0' : '—'))) + '</b></span>';
   }).join('');
 }
 
@@ -4483,6 +4491,13 @@ document.addEventListener('input', function(ev){
   if(t.hasAttribute('data-l')){
     var l = t.getAttribute('data-l');
     S.cov[l].l = Math.max(0, Math.min(999, Math.floor(Number(t.value)||0)));
+    var lrEl = document.querySelector('input[data-lr="' + l + '"]'); if(lrEl) lrEl.value = S.cov[l].l;
+    renderOut(); save(); return;
+  }
+  if(t.hasAttribute('data-lr')){
+    var lrName = t.getAttribute('data-lr');
+    S.cov[lrName].l = Math.max(0, Math.min(999, Math.floor(Number(t.value)||0)));
+    var lnum = document.querySelector('input[data-l="' + lrName + '"]'); if(lnum) lnum.value = S.cov[lrName].l;
     renderOut(); save(); return;
   }
 });
@@ -4572,7 +4587,7 @@ document.addEventListener('change', function(ev){
   if(!BOSS[S.boss.name]) S.boss.name = (D.boss[0] || {}).n || '';
 
   $('eDef').value = S.enemy.def; $('eRes').value = S.enemy.res; $('eHp').value = S.enemy.hp;
-  $('ver').textContent = '序列Ⅰ · ' + (D.meta['版本']||'PRTS') + ' · v0.2';
+  $('ver').textContent = '序列Ⅰ · ' + (D.meta['版本']||'PRTS') + ' · v1.0.4';
   renderAll();
 })();
 })();
