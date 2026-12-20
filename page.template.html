@@ -1352,7 +1352,7 @@ button.cxtag:hover{border-color:var(--accent); color:var(--accent)}
 
   <section class="panel covsum" aria-label="各盟约新增层数">
     <div class="ph"><b>各盟约新增层数</b>
-      <span class="sp">回合 <input class="stimes" id="stTurns" type="number" min="1" max="20" value="1" aria-label="回合数"></span></div>
+      <span class="sp">回合 <input class="stimes" id="stTurns" type="number" min="1" max="20" value="1" aria-label="回合数">　投资人初始层数 <input class="stimes" id="stTouziL" type="number" min="0" max="999" value="0" title="投资人达到100层后『获得时』特质每次触发3次；未达到100层触发2次" aria-label="投资人初始层数"></span></div>
     <div class="covchips" id="covChips"></div>
       <div class="stackdetail" id="stackDetail"></div>
     <div class="stnote">数值取自 PRTS 干员数据库（12-02 后）。持续叠加按回合累乘，单次 / 获得时只算一次；
@@ -1905,28 +1905,32 @@ function calc(){
     return 1 + B.weakAll + (t === '法术' ? B.weakMag : t === '物理' ? B.weakPhys : 0);
   };
   /* 弱点伤害：物理与法术各算一次，取较高值（双模机械臂 / 山 / 杰克 / 伺夜 / 水灯心等） */
-  var dmgRaw = function(amount, t){
-    if(A.weakness && (t === '物理' || t === '法术')) return Math.max(hit(amount, '物理', def, res, A.penDef, A.penRes), hit(amount, '法术', def, res, A.penDef, A.penRes));
-    return hit(amount, t, def, res, A.penDef, A.penRes);
+  var dmgFinal = function(amount, t){
+    if(A.weakness && (t === '物理' || t === '法术')){
+      var hpWeak = hit(amount, '物理', def, res, A.penDef, A.penRes) * weak('物理');
+      var hmWeak = hit(amount, '法术', def, res, A.penDef, A.penRes) * weak('法术');
+      return Math.max(hpWeak, hmWeak);   /* 转换后按实际生效类型匹配脆弱 */
+    }
+    return hit(amount, t, def, res, A.penDef, A.penRes) * weak(t);
   };
   /* 奥术附伤：每一段伤害独立附加一次「攻击力 × (20% + 0.4%×层数)」的法术伤害（附伤本身不再触发） */
   var arcRate = A.arcaneRate || 0;
   var arcOf = function(atkMoment, hits){
     if(!(arcRate > 0) || !(hits > 0)) return 0;
-    return dmgRaw(atkMoment * arcRate / 100, '法术') * A.dmgScale * weak('法术') * hits;
+    return dmgFinal(atkMoment * arcRate / 100, '法术') * A.dmgScale * hits;
   };
 
   /* 攻击附伤：装备 / 模组 / 伊比利亚骨刺刀等的额外法术 / 真实伤害；每个伤害实例触发一次 */
   var extraOf = function(a){
     var z = 0;
-    if(A.extraMagic) z += dmgRaw(a * A.extraMagic/100, '法术') * A.dmgScale * weak('法术');
+    if(A.extraMagic) z += dmgFinal(a * A.extraMagic/100, '法术') * A.dmgScale;
     if(A.extraTrue) z += a * A.extraTrue/100;
     return z;
   };
   var noNormal = (op.sub === '解放者' || op.sub === '吟游者');
   var per = 0;
   if(!healType && !noNormal){
-    per = dmgRaw(A.atk, type) * A.dmgScale * weak(type);
+    per = dmgFinal(A.atk, type) * A.dmgScale;
     per += extraOf(A.atk);
     if(B.flatAdd && type === '法术') per += B.flatAdd;
     per += arcOf(A.atk, 1);
@@ -1953,19 +1957,21 @@ function calc(){
     var hasScythe = eqNames.indexOf('汲取者之镰') >= 0 || (eqNames.indexOf('汲取者之心') >= 0 && eqNames.indexOf('汲取者之喙') >= 0);
     var hasWatch = eqNames.indexOf('可靠怀表') >= 0;
     var atkGain = Number(d['攻击力']) || 0;
-    if(hasScythe) atkGain += 0.3;                      /* 汲取者之镰：技能期间攻击 +30% 翻倍 → 合计 +60% */
-    var atkS = A.atk * (1 + atkGain);
+    var eyjaFirst = (op.n === '艾雅法拉' && s.n === '二重咏唱');
+    if(eyjaFirst) atkGain = 0;                         /* 第一次开启只加攻速；第二次及以后才追加攻击力 +45% */
+    var atkS = A.atk * (1 + atkGain) + (hasScythe ? 0.3 * A.baseAtk * A.atkMul : 0);   /* 镰：技能期再加 30 个百分点（合计 +60%，不乘算装备本身） */
     var mul = d['倍率'] || 1, seg = d['段数'] || 1;
     var huangRamp = (op.n === '煌' && s.n === '沸腾爆裂');
     var atkPeriod = huangRamp ? A.atk * (1 + atkGain * 0.5) : atkS;   /* 煌：攻击力渐增按平均 +30% 估算普通攻击，收尾爆发按满额 */
-    var skAS = A.asEff + (Number(d['攻速']) || 0) + (hasScythe ? 30 : 0) - (hasWatch ? 25 : 0);
+    var skAS = A.asEff + (Number(d['攻速']) || 0) + (hasScythe ? 30 : 0);
+    if(hasWatch) skAS = skAS * 0.75;   /* 可靠怀表：技能期间攻速 ×75%，不是减 25 点 */
     skAS = Math.max(20, Math.min(600, skAS));
     var periodicOnly = (d['持续伤害'] === undefined && d['持续伤害间隔'] !== undefined && d['倍率'] === undefined && d['攻击力'] === undefined && d['段数'] === undefined && d['间隔加'] === undefined && d['间隔乘'] === undefined && d['攻速'] === undefined);
     var itvS = Math.max(0.05, (A.baseItv + (d['间隔加'] || 0)) * (d['间隔乘'] || 1)) / (skAS / 100);
     if(periodicOnly) itvS = Math.max(0.05, Number(d['持续伤害间隔']) || 0.5);
     if(op.n === '塔露拉' && s.n === '日冕重烈'){ itvS = Math.max(0.05, (A.baseItv + (d['间隔加'] || 0)) * (d['间隔乘'] || 1)); }
     var sType = d['伤害类型'] || (healType ? '物理' : type);
-    var hasMain = periodicOnly || d['倍率'] !== undefined || d['攻击力'] !== undefined || d['段数'] !== undefined;
+    var hasMain = !(d['持续伤害'] !== undefined && d['倍率'] === undefined && d['攻击力'] === undefined && d['段数'] === undefined && d['间隔加'] === undefined && d['间隔乘'] === undefined && d['攻速'] === undefined && d['伤害类型'] === undefined);
     var dotAmt = d['持续伤害'] !== undefined ? Number(d['持续伤害']) : null;
     var dotType = d['持续伤害类型'] || '法术';
     var dotInterval = Math.max(0.05, Number(d['持续伤害间隔']) || 1.0);
@@ -1975,20 +1981,20 @@ function calc(){
     if(dotOnlySkill && d['持续伤害时长']) windowDur = Number(d['持续伤害时长']);
     var hS = 0, perS = 0;
     if(hasMain){
-      hS = dmgRaw(atkPeriod * mul, sType) * A.dmgScale * (d['伤害倍增'] || 1) * weak(sType);
+      hS = dmgFinal(atkPeriod * mul, sType) * A.dmgScale * (d['伤害倍增'] || 1);
       hS += extraOf(atkPeriod * mul);
       if(B.flatAdd && sType === '法术') hS += B.flatAdd;
       perS = hS * seg + arcOf(atkPeriod, seg);
     }
     var dotTick = 0, dotTicks = 0;
     if(dotAmt !== null){
-      dotTick = dmgRaw(atkS * mul * dotAmt, dotType) * A.dmgScale * (d['伤害倍增'] || 1) * weak(dotType);
+      dotTick = dmgFinal(atkS * mul * dotAmt, dotType) * A.dmgScale * (d['伤害倍增'] || 1);
       dotTicks = windowDur > 0 ? Math.max(1, Math.round(windowDur / dotInterval)) : 1;
     }
     var mainTotal = (hasMain && !dotOnlySkill) ? (windowDur > 0 ? perS / itvS * windowDur : perS) : 0;
     var dotTotal = dotTick * dotTicks;
     var addBurst = function(v, atkMoment){
-      var bb = dmgRaw(atkMoment * v, sType) * A.dmgScale * (d['伤害倍增'] || 1) * weak(sType);
+      var bb = dmgFinal(atkMoment * v, sType) * A.dmgScale * (d['伤害倍增'] || 1);
       bb += extraOf(atkMoment * v);
       if(B.flatAdd && sType === '法术') bb += B.flatAdd;
       return bb;
@@ -2003,12 +2009,21 @@ function calc(){
     var shownItv = (dotOnlySkill || periodicOnly) ? dotInterval : itvS;
     sk = { s: s, idx: idx, per: shownPer, itv: shownItv, dps: skDps, targets: d['目标'] || 1, dur: windowDur,
            total: total, atkS: atkS, seg: seg, sType: sType, healOp: healType, custom: false };
-    if(d['攻速'] !== undefined || hasWatch || hasScythe || Math.abs(skAS - A.asEff) > 0.01) A.notes.push('技能｜' + s.n + '：技能攻速 ' + Math.round(skAS) + '（基础 ' + Math.round(A.asEff) + (d['攻速'] ? '，技能 +' + d['攻速'] : '') + (hasWatch ? '，可靠怀表技能期 -25' : '') + (hasScythe ? '，汲取者之镰技能期翻倍 +30' : '') + '）→ 攻击间隔 ' + itvS.toFixed(2) + 's');
+    if(d['攻速'] !== undefined || hasWatch || hasScythe || Math.abs(skAS - A.asEff) > 0.01) A.notes.push('技能｜' + s.n + '：技能攻速 ' + Math.round(skAS) + '（基础 ' + Math.round(A.asEff) + (d['攻速'] ? '，技能 +' + d['攻速'] : '') + (hasWatch ? '，可靠怀表技能期 ×75%' : '') + (hasScythe ? '，汲取者之镰技能期攻击 +30 个百分点 / 攻速 +30' : '') + '）→ 攻击间隔 ' + itvS.toFixed(2) + 's');
     if(huangRamp) A.notes.push('技能｜' + s.n + '：攻击力渐增按平均 +' + (atkGain * 50) + '% 估算普通攻击，收尾爆发按满额 +' + (atkGain * 100) + '% × ' + Math.round(Number(d['收尾伤害']) * 100) + '% 计算');
     if(dotAmt !== null) A.notes.push('技能持续伤害｜' + s.n + '：每 ' + dotInterval + 's 一跳，每跳 ' + Math.round(dotAmt * 1000) / 10 + '% 攻击力（' + dotType + '），共 ' + dotTicks + ' 跳 ≈ ' + n0(dotTotal));
     if(openHit > 0 || endHit > 0) A.notes.push('技能爆发｜' + s.n + (openHit > 0 ? ' 开启瞬间 ' + Math.round(Number(d['开局伤害']) * 100) + '% ≈ ' + n0(openHit) : '') + (endHit > 0 ? ' 结束时 ' + Math.round(Number(d['收尾伤害']) * 100) + '% ≈ ' + n0(endHit) : ''));
+    if(eyjaFirst) A.notes.push('技能｜二重咏唱：按首次开启计算 — 仅攻速 +45%；第二次及以后使用才追加攻击力 +45%');
+    if(op.n === '逻各斯' && s.n === '提喻'){
+      var nTicks = Math.max(1, Math.round(windowDur / itvS));
+      var sumM = 0;
+      for(var ti = 1; ti <= nTicks; ti++){ sumM += 0.5 + 2.5 * Math.min(1, (ti * itvS) / 5); }
+      sk.per = hS * 0.5; sk.total = hS * sumM + dot * windowDur; sk.dps = sk.total / windowDur; sk.custom = true;
+      sk.note = '每 ' + itvS + 's 一跳，倍率 50% 线性提升至 300%（锁定 5 秒达上限后保持），' + nTicks + ' 跳合计倍率 ' + sumM.toFixed(2);
+      A.notes.push('技能｜提喻：' + sk.note);
+    }
     if(op.n === '假日威龙陈' && s.n === '“假日风暴”'){
-      var hitG = dmgRaw(atkS, sType) * A.dmgScale * weak(sType) + extraOf(atkS); if(B.flatAdd && sType === '法术') hitG += B.flatAdd;
+      var hitG = dmgFinal(atkS, sType) * A.dmgScale + extraOf(atkS); if(B.flatAdd && sType === '法术') hitG += B.flatAdd;
       var attacksG = 16, hitsG = 2, totalG = attacksG * hitsG * hitG, durG = attacksG * itvS;
       sk.per = hitG * hitsG; sk.itv = itvS; sk.dur = durG; sk.dps = totalG / durG + dot; sk.total = totalG + dot * durG; sk.seg = 1; sk.custom = true;
       sk.note = '32 发弹药，每次攻击消耗 2 发 → 16 次攻击 × 每次 2 段 = 32 段';
@@ -2024,7 +2039,7 @@ function calc(){
     var ewSeg = ewMod ? 3 : 2;                               /* 模组「祖宗发射器」：后两次为余震 50% */
     var ewRest = ewSeg - 1;
     var ewCnt = ewSeg + 0.15 * ewRest;                       /* 每次攻击触发的奥术段数期望 */
-    var ewPhys = function(v){ return hit(v, '物理', def, res, A.penDef, A.penRes) * A.dmgScale * weak('物理'); };
+    var ewPhys = function(v){ return dmgFinal(v, '物理') * A.dmgScale; };
     var ewDmg = function(a, sc){
       var main = ewPhys(a * sc * ewMain);
       var aft = ewRest * ewPhys(a * sc * 0.5);
@@ -2371,7 +2386,7 @@ function litMap(){
 function stackCalc(){
   var board = stackState(), lit = litMap();
   var covCnt = covCounts();
-  var invMult = lit['投资人'] ? (covL('投资人') >= 100 ? 3 : 2) : 1;   /* 投资人：获得时特质触发 2 次 / 达到100层后 3 次 */
+  var invMult = lit['投资人'] ? ((Number(S.stTouziL) || 0) >= 100 ? 3 : 2) : 1;   /* 投资人：获得时特质触发 2 次 / 初始层数≥100 后 3 次 */
   var tot = {}, detail = [], turns = Math.max(1, Math.min(20, S.stackTurns || 1));
   COV.forEach(function (c) { tot[c.n] = 0; });
 
@@ -2384,6 +2399,14 @@ function stackCalc(){
                             trig: meta.trig, amy: meta.amy, phase: meta.phase });
   }
 
+  /* 干员当前售出价格：基准 1；铸铁 2/4、温蒂 3/6；海沫每个休整期结束 +1/+2（上限 4/8 售价） */
+  function salePriceOf(u, roundIdx){
+    if (!u || !u.op) return 0;
+    if (u.op === '铸铁') return u.elite ? 4 : 2;
+    if (u.op === '温蒂') return u.elite ? 6 : 3;
+    if (u.op === '海沫') { var grow = u.elite ? 2 : 1, maxPrice = u.elite ? 8 : 4; return Math.min(maxPrice, 1 + grow * (roundIdx - 1)); }
+    return 1;
+  }
   /* ---- 1. 收集「宿主特质」：自身 + 被授予的 ---- */
   var host = board.map(function () { return []; });
   var granters = [];
@@ -2392,6 +2415,18 @@ function stackCalc(){
     if (!cell || !cell.op) return;
     var r = RN[cell.op];
     if (!r || r.kind === 'capBoost') return;
+    if (cell.op === '塞雷娅') {
+      /* 塞雷娅：复制身前一格干员的「休整期结束时」特质（数值按被复制者当前普通/精锐；不递归复制） */
+      var fs = stepIdx(i, cell.facing, true);
+      if (fs >= 0 && board[fs] && board[fs].op && board[fs].op !== '塞雷娅' && RN[board[fs].op]) {
+        (RN[board[fs].op].effects || []).forEach(function (fe) {
+          if (fe.trig && fe.trig.indexOf('休整期结束时') >= 0 && fe.kind !== 'grantFront' && fe.kind !== 'grantBehind' && fe.kind !== 'buffFront') {
+            host[i].push({ e: fe, src: i, granted: true, srcElite: !!board[fs].elite, merged: 1, copiedFrom: board[fs].op });
+          }
+        });
+      }
+      return;
+    }
     (r.effects || []).forEach(function (e) {
       if (e.kind === 'grantFront' || e.kind === 'grantBehind') {
         granters.push({ from: i, cell: cell, e: e, dir: e.kind === 'grantFront' ? 1 : -1 });
@@ -2481,6 +2516,33 @@ function stackCalc(){
       var el = h.granted ? (h.srcElite ? 1 : 0) : cell.elite;   /* 授予效果按『授予者』的精英化取值 */
       var amt = el ? e.ev : e.nv;
       if (!amt) return;
+      var srcOp = h.copiedFrom || cell.op;
+      /* ---- 特殊休整期叠层：海沫/棘刺/旅骨/维娜·维多利亚 ---- */
+      if (e.kind === 'priceGrowth') return;   /* 海沫只提升自身售价，层数由棘刺/旅骨等按售价受益 */
+      if (e.kind === 'saleBoard') {
+        var sbMulti = el ? (e.multiE || 2) : (e.multiN || 1), sbMax = el ? (e.maxE || 32) : (e.maxN || 16), sbTotal = 0, sbFirst = 0;
+        for (var sbr = 1; sbr <= turns; sbr++) {
+          var sumPrice = 0; board.forEach(function (u, ui) { if (u && u.op) sumPrice += salePriceOf(u, sbr); });
+          var sbGain = Math.min(sbMax, Math.floor(sumPrice * sbMulti)); if (sbr === 1) sbFirst = sbGain; sbTotal += sbGain;
+        }
+        (e.onlyCov || []).forEach(function (cv) { if (lit[cv]) { tot[cv] = (tot[cv] || 0) + sbTotal; detail.push({ cov: cv, v: sbTotal, src: srcOp, kind: '全场售价叠层（首回合 +' + sbFirst + '，' + turns + ' 回合合计）', per: 0, trig: 1, amy: 0, phase: 'rest' }); } });
+        return;
+      }
+      if (e.kind === 'salePos') {
+        var spMulti = el ? (e.multiE || 2) : (e.multiN || 1), spIdx = [i], spFront = stepIdx(i, cell.facing, true);
+        if (spFront >= 0 && board[spFront] && board[spFront].op) spIdx.push(spFront);
+        spIdx.forEach(function (sj) {
+          var su = board[sj], sGain = 0; for (var spr = 1; spr <= turns; spr++) sGain += salePriceOf(su, spr) * spMulti;
+          covsOf(su).forEach(function (cv) { if (lit[cv]) { tot[cv] = (tot[cv] || 0) + sGain; detail.push({ cov: cv, v: sGain, src: (sj === i ? srcOp + ' · 自身' : srcOp + ' · 身前 ' + su.op), kind: '按售价叠层（' + turns + ' 回合）', per: 0, trig: 1, amy: 0, phase: 'rest' }); } });
+        });
+        return;
+      }
+      if (e.kind === 'diffTier') {
+        var dtSet = {}; board.forEach(function (u) { if (u && u.op && covsOf(u).indexOf('维多利亚') >= 0) dtSet[agTier(u.op)] = 1; });
+        var dtN = Object.keys(dtSet).length, dtEach = amt * dtN, dtV = dtEach * turns;
+        (e.onlyCov || []).forEach(function (cv) { if (lit[cv]) { tot[cv] = (tot[cv] || 0) + dtV; detail.push({ cov: cv, v: dtV, src: srcOp, kind: '不同阶【维多利亚】' + dtN + ' 名', per: dtEach, trig: turns, amy: 0, phase: 'rest' }); } });
+        return;
+      }
 
       var cp = el ? (e.ec || 0) : (e.nc || 0);
       var perVal = amt;                       /* 每次叠加的层数（原始） */
@@ -2510,8 +2572,6 @@ function stackCalc(){
       } else if (capNow > 0) {
         amt = Math.min(perVal * trig, capNow);   /* 按实际触发次数计算，不再无条件按满层 */
       }
-
-      if (/携带装备的干员/.test(r.txt || '')) amt = amt * Math.max(1, equipped);
 
       var mul = (e.phase === 'gain') ? invMult : ((r.mode === 'turn') ? turns : 1);   /* 获得时按投资人次数（默认1），不随模拟回合倍增 */
       var times = e.times || 1;                 /* 休整期开始+结束 = 2 次 */
@@ -2568,7 +2628,7 @@ function stackCalc(){
           });
           break;
         default:
-          var targets = (e.scope === 'activeCore') ? COV.filter(function(c2){ return c2.type === '核心' && lit[c2.n]; }).map(function(c2){ return c2.n; }) : covsOf(cell);
+          var targets = (e.scope === 'activeCore') ? COV.filter(function(c2){ return c2.type === '核心' && lit[c2.n]; }).map(function(c2){ return c2.n; }) : (e.onlyCov ? e.onlyCov.slice() : covsOf(cell));
           targets.forEach(function (cv) {
             var cvAmt = null;
             if (e.covAmt) { var mp = el ? (e.covAmtElite || e.covAmt) : e.covAmt; cvAmt = (mp && mp[cv] !== undefined) ? Number(mp[cv]) : null; }
@@ -2773,6 +2833,7 @@ function renderCovChips(){
   var r = stackCalc();
   var ti = $('stTurns');
   if (ti && String(ti.value) !== String(r.turns)) ti.value = r.turns;
+  var tz = $('stTouziL'); if (tz && !tz._ff) tz.value = Number(S.stTouziL) || 0;
 
   var det = (r.detail || []).filter(function (d) { return d.v > 0; });
   var dbox = $('stackDetail');
@@ -3504,7 +3565,7 @@ var AG_PRESETS = [
   { n:'六阿戈尔标准阵', badge:'进阶', desc:'六名不同阿戈尔排成一列都朝右；6 阿戈尔触发前 3 名首次被击倒复活，浊心开 S3 鼓舞 +80%。', cols:6, rows:3, s:agP([{n:'克莱门莎',x:0,y:1,facing:'right'},{n:'歌蕾蒂娅',x:1,y:1,facing:'right'},{n:'斯卡蒂',x:2,y:1,facing:'right'},{n:'乌尔比安',x:3,y:1,facing:'right'},{n:'浊心斯卡蒂',x:4,y:1,facing:'right'},{n:'幽灵鲨',x:5,y:1,facing:'right'}], { egir:120, ling:45, skadi:'s3' }) },
   { n:'浊蒂鼓舞链', badge:'鼓舞', desc:'浊心斯卡蒂提供 S2 鼓舞（+45% 攻击力），后面接阿戈尔主链；把浊心排前面不是必须，但链路上她会成为前排的吞噬来源。', cols:5, rows:3, s:agP([{n:'浊心斯卡蒂',x:0,y:1,facing:'right'},{n:'克莱门莎',x:1,y:1,facing:'right'},{n:'歌蕾蒂娅',x:2,y:1,facing:'right'},{n:'乌尔比安',x:3,y:1,facing:'right'},{n:'斯卡蒂',x:4,y:1,facing:'right'}], { egir:120, ling:45, skadi:'s2' }) },
   { n:'崇高牺牲献祭', badge:'策略', desc:'克莱门莎策略：阿戈尔被击倒时额外叠加等同其等阶的层数；用低阶阿戈尔承担 5000 点吞噬伤害。', cols:5, rows:3, s:agP([{n:'克莱门莎',x:0,y:1,facing:'right'},{n:'歌蕾蒂娅',x:1,y:1,facing:'right'},{n:'斯卡蒂',x:2,y:1,facing:'right'},{n:'浊心斯卡蒂',x:3,y:1,facing:'right'},{n:'幽灵鲨',x:4,y:1,facing:'right'}], { egir:150, ling:45, skadi:'s3', strat:'band_clementia' }) },
-  { n:'猎人战法换人', badge:'策略', desc:'歌蕾蒂娅策略：6 阿戈尔时前 3 名首次被击倒改为整备区换人，更偏实战续场。', cols:6, rows:3, s:agP([{n:'歌蕾蒂娅',x:0,y:1,facing:'right'},{n:'克莱门莎',x:1,y:1,facing:'right'},{n:'乌尔比安',x:2,y:1,facing:'right'},{n:'斯卡蒂',x:3,y:1,facing:'right'},{n:'幽灵鲨',x:4,y:1,facing:'right'},{n:'安哲拉',x:5,y:1,facing:'right'}], { egir:120, ling:45 }) }
+  { n:'猎人战法换人', badge:'策略', desc:'歌蕾蒂娅策略：6 阿戈尔时前 3 名首次被击倒改为整备区换人，更偏实战续场。', cols:6, rows:3, s:agP([{n:'歌蕾蒂娅',x:0,y:1,facing:'right'},{n:'克莱门莎',x:1,y:1,facing:'right'},{n:'乌尔比安',x:2,y:1,facing:'right'},{n:'斯卡蒂',x:3,y:1,facing:'right'},{n:'幽灵鲨',x:4,y:1,facing:'right'},{n:'安哲拉',x:5,y:1,facing:'right'}], { egir:120, ling:45, strat:'band_egir' }) }
 ];
 function agDefault(){
   var p=AG_PRESETS[0];
@@ -3534,7 +3595,12 @@ function agSim(){
     return o;
   });
   units.forEach(function(u){ occ[u.x+','+u.y]=u; });
-  var sources=units.filter(function(u){return u.aegir;}).sort(function(a,b){return a.x-b.x || a.y-b.y;});
+  var distinct={}, aegirCount=0; units.forEach(function(u){ if(u.aegir&&!distinct[u.n]){distinct[u.n]=1;aegirCount++;} });
+  var hasTiao = units.some(function(u){ return (u.covs||[]).indexOf('调和')>=0; });
+  var effectiveAegir = aegirCount + (hasTiao ? 1 : 0);
+  var activeAegir = effectiveAegir >= 3;
+  /* 阿戈尔需要 3 名不同阿戈尔（调和 +1 核心人数）；未激活时不付与任何吞噬标记 */
+  var sources = activeAegir ? units.filter(function(u){return u.aegir;}).sort(function(a,b){return a.x-b.x || a.y-b.y;}) : [];
   var marks=[], given={};
   function key(a,b){ return a+'<'+b; }
   function frontOf(u){ var d=AG_DIRS[u.facing]||AG_DIRS.right; return occ[(u.x+d.dx)+','+(u.y+d.dy)]; }
@@ -3561,13 +3627,20 @@ function agSim(){
     if(!T.devoured){ T.devoured=true; T.layer=T.tier; gained+=T.tier; }
     if(T.hp<=0){ T.dead=true; T.deathSeq=++deathSeq; }
   });
-  var distinct={}, aegirCount=0; units.forEach(function(u){ if(u.aegir&&!distinct[u.n]){distinct[u.n]=1;aegirCount++;} });
-  var six=aegirCount>=6, aegirDead=units.filter(function(u){return u.aegir&&u.dead;}).sort(function(a,b){return (a.deathSeq||0)-(b.deathSeq||0);});
+  var six=effectiveAegir>=6, aegirDead=units.filter(function(u){return u.aegir&&u.dead;}).sort(function(a,b){return (a.deathSeq||0)-(b.deathSeq||0);});
   if(six) aegirDead.slice(0,3).forEach(function(u){ u.revive=(AG.strat==='band_egir'?'整备区换人':'复活'); });
   var extra=(AG.strat==='band_clementia')?aegirDead.reduce(function(s,u){return s+u.tier;},0):0;
-  units.forEach(function(u){ u.finalAtk = u.aegir ? u.baseAtk*(1+sk/100)+u.gainAtk : u.baseAtk; });
+  /* 浊心斯卡蒂鼓舞：按浊心自身攻击力 × 技能系数 固定加算；S2 不作用于自身 */
+  var skU = units.filter(function(u){return u.n === '浊心斯卡蒂';})[0];
+  var skRatio = AG.skadi === 's2' ? 0.45 : (AG.skadi === 's3' ? 0.80 : 0);
+  var skAmt = (skU && skRatio) ? skU.baseAtk * skRatio : 0;
+  units.forEach(function(u){
+    var buff = (u.aegir && skAmt && !(AG.skadi === 's2' && u.n === '浊心斯卡蒂')) ? skAmt : 0;
+    u.skadiBuff = buff;
+    u.finalAtk = u.aegir ? u.baseAtk + u.gainAtk + buff : u.baseAtk;
+  });
   var strat=AG_STRATS.filter(function(x){return x.id===AG.strat;})[0]||AG_STRATS[0];
-  return { units:units, marks:marks, distinctAegir:aegirCount, gained:gained, finalStacks:egir+gained+extra, extra:extra, hitTotal:hitTotal, fallen:units.filter(function(u){return u.dead;}).length, fallenAegir:aegirDead.length, six:six, strat:strat, skadi:sk, egir:egir, ling:ling, maxPop:maxPop, cols:cols, rows:rows };
+  return { units:units, marks:marks, distinctAegir:aegirCount, effectiveAegir:effectiveAegir, hasTiao:hasTiao, activeAegir:activeAegir, gained:gained, finalStacks:egir+gained+extra, extra:extra, hitTotal:hitTotal, fallen:units.filter(function(u){return u.dead;}).length, fallenAegir:aegirDead.length, six:six, strat:strat, skadi:sk, egir:egir, ling:ling, maxPop:maxPop, cols:cols, rows:rows };
 }
 
 /* ---- 预设 / 控件 ---- */
@@ -3661,19 +3734,20 @@ function agRenderMapModal(){
 /* ---- 结果 ---- */
 function agRenderOut(){
   var r=agSim();
-  var sixTxt=r.six?(AG.strat==='band_egir'?'6 阿戈尔：前 3 名首次被击倒改为整备区换人':'6 阿戈尔：前 3 名首次被击倒立刻复活'):'未达到 6 名不同阿戈尔';
+  var sixTxt = !r.activeAegir ? '未达到 3 名阿戈尔（含调和 +1）：不会触发吞噬' : (r.six ? (AG.strat==='band_egir'?'6 阿戈尔：前 3 名首次被击倒改为整备区换人':'6 阿戈尔：前 3 名首次被击倒立刻复活') : '已激活：可触发吞噬；未达到 6 名（复活阈值）');
+  var skShow = r.units.filter(function(u){return u.skadiBuff>0;})[0];
   var kpis=[
     ['预计最终层数',r.finalStacks,'初始 '+r.egir+' + 吞噬 '+r.gained+(r.extra?' + 牺牲 '+r.extra:'')],
     ['本回合吞噬叠层','+'+r.gained,'被吞噬目标等阶之和（每个目标只算一次）'],
-    ['阿戈尔人数',r.distinctAegir+' / 6',sixTxt],
+    ['阿戈尔人数',r.effectiveAegir+' / 6','原生不同阿戈尔 '+r.distinctAegir+(r.hasTiao?' + 调和 1':'')+'（激活门槛 3）'],
     ['吞噬标记 / 命中',r.marks.length+' / '+r.hitTotal,'付与标记数 / 实际触发的 5000 伤害次数'],
-    ['浊心斯卡蒂鼓舞',r.skadi?'+'+r.skadi+'%':'—',r.skadi?'作用于棋盘内阿戈尔攻击力':'未生效（浊心不在棋盘或未开启）'],
+    ['浊心斯卡蒂鼓舞',r.skadi?'+'+r.skadi+'%':'—',r.skadi?(skShow?'每名受益阿戈尔 +'+agFmt(skShow.skadiBuff)+' 攻（按浊心自身攻击力 × '+r.skadi+'%）':'未生效（浊心不在棋盘或未开启）'):'未生效（浊心不在棋盘或未开启）'],
     ['阵亡预演',r.fallen+' 名','阿戈尔阵亡 '+r.fallenAegir+' 名'+(r.strat.id==='band_clementia'?' · 崇高牺牲额外 +'+r.extra+' 层':'')]
   ];
   var h='<div class="agkpis">'+kpis.map(function(k){return '<div class="agkpi"><span>'+k[0]+'</span><b>'+k[1]+'</b><small>'+k[2]+'</small></div>';}).join('')+'</div>';
   h+='<div class="agtablewrap"><table class="agtable"><thead><tr><th>干员</th><th>位置 / 朝向</th><th>定位</th><th>阶</th><th>基础攻</th><th>吞噬加攻</th><th>最终攻</th><th>阻挡</th><th>给层</th><th>标记</th><th>生命 / 结果</th></tr></thead><tbody>';
   r.units.slice().sort(function(a,b){return a.x-b.x || a.y-b.y;}).forEach(function(u){
-    var res=u.victim?(u.dead?(u.revive?'<b class="agplus">'+u.revive+'</b>':'<b class="agdie">倒下</b>'):'存活'):'—';
+    var res=u.devoured?(u.dead?(u.revive?'<b class="agplus">'+u.revive+'</b>':'<b class="agdie">倒下</b>'):'存活'):'—';
     h+='<tr class="'+(u.aegir?'isaeg':'')+'"><td><span class="agtn">'+iconHTML(u.n,26)+'<b>'+cxEsc(u.n)+'</b></span></td><td>('+u.x+','+u.y+') '+AG_DIRS[u.facing].ch+'</td><td>'+(u.aegir?'阿戈尔':'鱼粮')+'</td><td>'+u.tier+'</td><td>'+agFmt(u.baseAtk)+'</td><td>'+(u.aegir?'+'+agFmt(u.gainAtk):'—')+'</td><td>'+(u.aegir?agFmt(u.finalAtk):agFmt(u.baseAtk))+'</td><td>'+(u.aegir?agFmt(u.baseBlk)+' +'+agFmt(u.gainBlk):agFmt(u.baseBlk))+'</td><td>'+(u.layer?'<b class="agplus">+'+u.layer+'</b>':'—')+'</td><td>'+(u.hitN||'—')+'</td><td>'+agFmt(u.hp)+' / '+res+'</td></tr>';
   });
   h+='</tbody></table></div>';
@@ -3866,6 +3940,7 @@ document.addEventListener('change', function (ev) {
   var t = ev.target;
   if (t.id === 'stMode') { renderRoster(); return; }
   if (t.id === 'stTurns') { S.stackTurns = Math.max(1, Math.min(20, Number(t.value) || 1)); save(); renderCovChips(); return; }
+  if (t.id === 'stTouziL') { S.stTouziL = Math.max(0, Math.min(999, Math.floor(Number(t.value) || 0))); save(); renderCovChips(); return; }
   var cell = stackState()[S.sel];
   if (!cell) return;
   if (t.hasAttribute('data-op-elite')) {
