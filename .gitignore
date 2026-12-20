@@ -1,0 +1,28 @@
+# 运行时生成的 WebView2 用户数据（缓存 / Cookie / 历史等，属于本机私有数据，不进仓库）
+WPCData/
+
+# 签名私钥不公开
+*.keystore
+*.jks
+
+# 旧备份、临时文件
+*.bak
+*.bak-*
+*.bak.*
+page.template.bak-dec18.html
+__pycache__/
+*.pyc
+
+# 系统文件
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# 构建中间副本（由根目录网页重编/重打包时生成，不重复入库）
+desktop/卫戍协议终端.exe
+android/assets/index.html
+
+# 发布成品只放 GitHub Releases，避免撑大源码仓库
+/卫戍协议终端.exe
+/卫戍协议终端-桌面版.zip
+/卫戍协议计算器-Android.apk
