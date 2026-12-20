@@ -1352,7 +1352,7 @@ button.cxtag:hover{border-color:var(--accent); color:var(--accent)}
 
   <section class="panel covsum" aria-label="各盟约新增层数">
     <div class="ph"><b>各盟约新增层数</b>
-      <span class="sp">回合 <input class="stimes" id="stTurns" type="number" min="1" max="20" value="1" aria-label="回合数">　投资人初始层数 <input class="stimes" id="stTouziL" type="number" min="0" max="999" value="0" title="投资人达到100层后『获得时』特质每次触发3次；未达到100层触发2次" aria-label="投资人初始层数"></span></div>
+      <span class="sp">回合 <input class="stimes" id="stTurns" type="number" min="1" max="20" value="1" aria-label="回合数">　投资人初始层数 <input class="stimes" id="stTouziL" type="number" min="0" max="999" value="0" title="投资人达到100层后『获得时』特质每次触发3次；未达到100层触发2次" aria-label="投资人初始层数">　调度中心等级 <input class="stimes" id="stShopLv" type="number" min="1" max="6" value="3" title="经济系统：调度中心等级，影响截云『获得时获得等同于调度中心等级的炎层数』等" aria-label="调度中心等级"></span></div>
     <div class="covchips" id="covChips"></div>
       <div class="stackdetail" id="stackDetail"></div>
     <div class="stnote">数值取自 PRTS 干员数据库（12-02 后）。持续叠加按回合累乘，单次 / 获得时只算一次；
@@ -2294,6 +2294,7 @@ function stackState(){
     }
   }
   if (typeof S.stackTurns !== 'number') S.stackTurns = 1;
+  if (typeof S.stShopLv !== 'number') S.stShopLv = 3;
   if (typeof S.sel !== 'number') S.sel = -1;
   if (!S.stage) S.stage = STAGES[0];
   return S.board;
@@ -2402,10 +2403,11 @@ function stackCalc(){
   /* 干员当前售出价格：基准 1；铸铁 2/4、温蒂 3/6；海沫每个休整期结束 +1/+2（上限 4/8 售价） */
   function salePriceOf(u, roundIdx){
     if (!u || !u.op) return 0;
-    if (u.op === '铸铁') return u.elite ? 4 : 2;
-    if (u.op === '温蒂') return u.elite ? 6 : 3;
-    if (u.op === '海沫') { var grow = u.elite ? 2 : 1, maxPrice = u.elite ? 8 : 4; return Math.min(maxPrice, 1 + grow * (roundIdx - 1)); }
-    return 1;
+    var over = (u.saleBase !== undefined && u.saleBase !== null && u.saleBase !== '' && isFinite(Number(u.saleBase))) ? Math.max(0, Math.floor(Number(u.saleBase))) : null;
+    var base = over !== null ? over : (u.op === '铸铁' ? (u.elite ? 4 : 2) : (u.op === '温蒂' ? (u.elite ? 6 : 3) : 1));
+    if (u.op === '海沫') { var grow = u.elite ? 2 : 1; return Math.min((over !== null ? over : 1) + (u.elite ? 7 : 3), base + grow * (roundIdx - 1)); }
+    if (u.op === '宴') { var grow2 = u.elite ? 2 : 1; return Math.min((over !== null ? over : 1) + (u.elite ? 5 : 2), base + grow2 * (roundIdx - 1)); }
+    return base;
   }
   /* ---- 1. 收集「宿主特质」：自身 + 被授予的 ---- */
   var host = board.map(function () { return []; });
@@ -2415,6 +2417,29 @@ function stackCalc(){
     if (!cell || !cell.op) return;
     var r = RN[cell.op];
     if (!r || r.kind === 'capBoost') return;
+    if (cell.op === '铃兰') {
+      /* 铃兰：进入休整期时触发身前一格（精锐两格）其他干员的「获得时」特质，相当于再触发一次 */
+      var lnCur = i, lnLim = cell.elite ? 2 : 1;
+      for (var lnD = 1; lnD <= lnLim; lnD++) {
+        lnCur = stepIdx(lnCur, cell.facing, true);
+        if (lnCur < 0 || !board[lnCur] || !board[lnCur].op) break;
+        var lnTarget = board[lnCur]; if (lnTarget.op === '铃兰') continue;
+        var lnR = RN[lnTarget.op]; if (!lnR) continue;
+        (lnR.effects || []).forEach(function (fe) {
+          if (fe.phase === 'gain' || (fe.trig && fe.trig.indexOf('获得时') >= 0)) host[lnCur].push({ e: fe, src: lnCur, granted: false, merged: 1, extraFrom: '铃兰' });
+        });
+      }
+    }
+    if (cell.op === '荒芜拉普兰德' && cell.elite) {
+      /* 精锐：使所有【叙拉古】干员获得「每击倒一名敌人 +4 层叙拉古，每场战斗至多 +40」 */
+      var lpEff = (RN[cell.op].effects || []).filter(function (x) { return x.tk === 'kill' && (x.onlyCov || []).indexOf('叙拉古') >= 0; })[0];
+      if (lpEff) board.forEach(function (c2, j) {
+        if (j === i || !c2 || !c2.op) return;
+        if (covsOf(c2).indexOf('叙拉古') < 0) return;
+        var m = Object.assign({}, lpEff); m.nv = 4; m.ev = 4; m.nc = 40; m.ec = 40;
+        host[j].push({ e: m, src: i, granted: true, srcElite: true, merged: 1, fromLappland: true });
+      });
+    }
     if (cell.op === '塞雷娅') {
       /* 塞雷娅：复制身前一格干员的「休整期结束时」特质（数值按被复制者当前普通/精锐；不递归复制） */
       var fs = stepIdx(i, cell.facing, true);
@@ -2475,7 +2500,7 @@ function stackCalc(){
   board.forEach(function (cell, i) {
     if (!cell || !cell.op) return;
     var r = RN[cell.op];
-    if (!r || r.kind !== 'capBoost' || cell.op !== 'Mon3tr') return;   /* 周围八格 +30%/60% 只属于 Mon3tr；薇薇安娜 / 凛御银灰各有自己的条件，见 3b */
+    if (!r || cell.op !== 'Mon3tr') return;   /* 周围八格 +30%/60%，对所有相邻干员生效（不受转职影响） */
     var pct = cell.elite ? 60 : 30;
     near8(i).forEach(function (j) { if (j !== i) capBoost[j] = (capBoost[j] || 0) + pct / 100; });
   });
@@ -2505,7 +2530,7 @@ function stackCalc(){
   });
 
   /* ---- 4. 逐宿主结算 ---- */
-  var equipped = board.filter(function (c) { return c && c.op && (c.eq1 || c.eq2); }).length;
+  var equipped = board.filter(function (c) { if (!c || !c.op) return false; for (var ei = 1; ei <= stMaxEq(c); ei++) { if (c['eq' + ei]) return true; } return false; }).length;
 
   board.forEach(function (cell, i) {
     if (!cell || !cell.op || !host[i].length) return;
@@ -2518,7 +2543,23 @@ function stackCalc(){
       if (!amt) return;
       var srcOp = h.copiedFrom || cell.op;
       /* ---- 特殊休整期叠层：海沫/棘刺/旅骨/维娜·维多利亚 ---- */
-      if (e.kind === 'priceGrowth') return;   /* 海沫只提升自身售价，层数由棘刺/旅骨等按售价受益 */
+      if (e.kind === 'priceGrowth') return;   /* 海沫/宴只提升自身售价，层数由棘刺/旅骨等按售价受益 */
+      if (e.kind === 'convertTempByUrsus') {
+        var ucN = 0; board.forEach(function (u) { if (u && u.op && covsOf(u).indexOf('乌萨斯') >= 0) ucN++; });
+        var ucV = amt * ucN * turns;
+        (e.onlyCov || ['乌萨斯']).forEach(function (cv) { if (lit[cv]) { tot[cv] = (tot[cv] || 0) + ucV; detail.push({ cov: cv, v: ucV, src: srcOp, kind: '转化临时层数为固定（场上 ' + ucN + ' 名乌萨斯）', per: amt, trig: ucN * turns, amy: 0, phase: 'rest' }); } });
+        return;
+      }
+      if (e.kind === 'convertTemp') {
+        var ctV = amt * turns;
+        (e.onlyCov || ['乌萨斯']).forEach(function (cv) { if (lit[cv]) { tot[cv] = (tot[cv] || 0) + ctV; detail.push({ cov: cv, v: ctV, src: srcOp, kind: '转化临时层数为固定', per: amt, trig: turns, amy: 0, phase: 'rest' }); } });
+        return;
+      }
+      if (e.kind === 'shopLv') {
+        var slv = Math.max(1, Math.min(6, Math.floor(Number(S.stShopLv) || 3))), sv = amt * slv * invMult;
+        (e.onlyCov || []).forEach(function (cv) { if (lit[cv]) { tot[cv] = (tot[cv] || 0) + sv; detail.push({ cov: cv, v: sv, src: srcOp, kind: '调度中心等级 ' + slv, per: amt, trig: slv * invMult, amy: 0, phase: 'gain' }); } });
+        return;
+      }
       if (e.kind === 'saleBoard') {
         var sbMulti = el ? (e.multiE || 2) : (e.multiN || 1), sbMax = el ? (e.maxE || 32) : (e.maxN || 16), sbTotal = 0, sbFirst = 0;
         for (var sbr = 1; sbr <= turns; sbr++) {
@@ -2562,6 +2603,8 @@ function stackCalc(){
 
       var manual = (e.tk === 'kill') ? (cell.kills || 1) : ((e.tk === 'deploy') ? (cell.deploys || 1) : 0);
       var maxTrig = capNow > 0 ? Math.max(1, Math.round(capNow / perVal)) : (manual ? manual : 1);   /* 次数四舍五入：7/2=3.5→4；无上限的手动次数按输入值 */
+      /* 未改动过的默认满次数随上限加成自动抬高（M3 / 凛御银灰 / 薇薇安娜）；手动改过则尊重玩家输入 */
+      if (manual && capNow > 0 && manual === maxTrigOf(r, cell.elite ? 1 : 0) && maxTrig > manual) manual = maxTrig;
       var trig = manual ? (capNow > 0 ? Math.min(manual, maxTrig) : manual) : maxTrig;
 
       if (amy > 0) {
@@ -2642,9 +2685,9 @@ function stackCalc(){
   /* ---- 5. 装备叠层 ---- */
   board.forEach(function (cell, i) {
     if (!cell || !cell.op) return;
-    [1, 2].forEach(function (n) {
-      var nm = n === 1 ? cell.eq1 : cell.eq2;
-      var tr = n === 1 ? cell.t1 : cell.t2;
+    for (var n = 1; n <= stMaxEq(cell); n++) (function (n) {
+      var nm = cell['eq' + n] || '';
+      var tr = cell['t' + n] || 'base';
       if (!nm) return;
       EQST.forEach(function (x) {
         if (x.n !== nm || x.tier !== (tr === 'adv' ? 'adv' : 'base')) return;
@@ -2657,7 +2700,7 @@ function stackCalc(){
           }
         });
       });
-    });
+    })(n);
   });
 
   /* ---- 6. 盟约被动：助力（休整期结束时使当前所有已激活盟约 +2，3 名不同助力干员时改为 +4） ---- */
@@ -2693,8 +2736,9 @@ function renderBoard(){
 
 function renderStage(){ /* 只用 9×9 自由布阵，无战场选择 */ }
 
+function stMaxEq(cell){ return (cell && cell.op === '“暴躁铁皮”') ? (cell.elite ? 6 : 4) : 2; }
 function eqSelect(n, cell){
-  var cur = n === 1 ? cell.eq1 : cell.eq2;
+  var cur = cell['eq' + n] || '';
   var opts = '<option value="">（空）</option>' + EQLIST.map(function (x) {
     return '<option value="' + x + '"' + (cur === x ? ' selected' : '') + '>' + x + '</option>'; }).join('');
   return '<select data-eqslot="' + n + '">' + opts + '</select>';
@@ -2773,12 +2817,17 @@ function renderOpBox(){
       '<select data-op-job><option value="">（不转职）</option>' +
       COV.map(function (c) { return '<option value="' + c.n + '"' + (cell.job === c.n ? ' selected' : '') + '>' + c.n + '</option>'; }).join('') +
       '</select></div>' +
-    '<div class="optrow"><label>装备 1</label>' + eqSelect(1, cell) +
-      '<span class="selite"><button type="button" data-eqtier="1" data-v="base" class="' + (cell.t1 !== 'adv' ? 'on' : '') + '">基础</button>' +
-      '<button type="button" data-eqtier="1" data-v="adv" class="' + (cell.t1 === 'adv' ? 'on' : '') + '">进阶</button></span></div>' +
-    '<div class="optrow"><label>装备 2</label>' + eqSelect(2, cell) +
-      '<span class="selite"><button type="button" data-eqtier="2" data-v="base" class="' + (cell.t2 !== 'adv' ? 'on' : '') + '">基础</button>' +
-      '<button type="button" data-eqtier="2" data-v="adv" class="' + (cell.t2 === 'adv' ? 'on' : '') + '">进阶</button></span></div>' +
+    (function () {
+      var eqHtml = '';
+      for (var en = 1; en <= stMaxEq(cell); en++) {
+        var et = cell['t' + en] || 'base';
+        eqHtml += '<div class="optrow"><label>装备 ' + en + '</label>' + eqSelect(en, cell) +
+          '<span class="selite"><button type="button" data-eqtier="' + en + '" data-v="base" class="' + (et !== 'adv' ? 'on' : '') + '">基础</button>' +
+          '<button type="button" data-eqtier="' + en + '" data-v="adv" class="' + (et === 'adv' ? 'on' : '') + '">进阶</button></span></div>';
+      }
+      return eqHtml;
+    })() +
+    '<div class="optrow"><label>售出价格</label><input class="stimes" type="number" min="0" max="99" data-op-price placeholder="自动（基准售价）" value="' + (cell.saleBase === undefined || cell.saleBase === null ? '' : cell.saleBase) + '" title="经济系统：默认基准售价 1，铸铁/温蒂/海沫/宴按特质自动计算；可手动覆盖基准售价"></div>' +
     (cell.job ? '<p class="optrait" style="border-color:var(--accent)">已自动配装：<b>变形同构体</b>' +
       (COVEQ[cell.job] ? ' + <b>' + COVEQ[cell.job] + '</b>' : '') + '</p>' : '') +
     (function () {
@@ -2833,7 +2882,8 @@ function renderCovChips(){
   var r = stackCalc();
   var ti = $('stTurns');
   if (ti && String(ti.value) !== String(r.turns)) ti.value = r.turns;
-  var tz = $('stTouziL'); if (tz && !tz._ff) tz.value = Number(S.stTouziL) || 0;
+  var tz = $('stTouziL'); if (tz) tz.value = Number(S.stTouziL) || 0;
+  var slvEl = $('stShopLv'); if (slvEl) slvEl.value = Math.max(1, Math.min(6, Math.floor(Number(S.stShopLv) || 3)));
 
   var det = (r.detail || []).filter(function (d) { return d.v > 0; });
   var dbox = $('stackDetail');
@@ -3898,7 +3948,7 @@ document.addEventListener('click', function (ev) {
     var cell = stackState()[S.sel];
     if (!cell) return;
     var n = tb.getAttribute('data-eqtier'), v = tb.getAttribute('data-v');
-    if (n === '1') cell.t1 = v; else cell.t2 = v;
+    cell['t' + n] = v;
     save(); renderStack(); return;
   }
 
@@ -3941,6 +3991,7 @@ document.addEventListener('change', function (ev) {
   if (t.id === 'stMode') { renderRoster(); return; }
   if (t.id === 'stTurns') { S.stackTurns = Math.max(1, Math.min(20, Number(t.value) || 1)); save(); renderCovChips(); return; }
   if (t.id === 'stTouziL') { S.stTouziL = Math.max(0, Math.min(999, Math.floor(Number(t.value) || 0))); save(); renderCovChips(); return; }
+  if (t.id === 'stShopLv') { S.stShopLv = Math.max(1, Math.min(6, Math.floor(Number(t.value) || 3))); save(); renderCovChips(); return; }
   var cell = stackState()[S.sel];
   if (!cell) return;
   if (t.hasAttribute('data-op-elite')) {
@@ -3960,8 +4011,13 @@ document.addEventListener('change', function (ev) {
   else if (t.hasAttribute('data-op-deploys')) { cell.deploys = Math.max(1, Math.min(99, +t.value || 1)); save(); renderCovChips(); }
   else if (t.hasAttribute('data-eqslot')) {
     var n = t.getAttribute('data-eqslot');
-    if (n === '1') cell.eq1 = t.value; else cell.eq2 = t.value;
+    cell['eq' + n] = t.value || '';
     save(); renderStack();
+  }
+  else if (t.hasAttribute('data-op-price')) {
+    var pv = String(t.value).trim();
+    if (pv === '') { delete cell.saleBase; } else { cell.saleBase = Math.max(0, Math.min(99, Math.floor(Number(pv) || 0))); }
+    save(); renderCovChips();
   }
 });
 document.addEventListener('input', function (ev) {
