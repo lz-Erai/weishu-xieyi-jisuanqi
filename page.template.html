@@ -1690,6 +1690,113 @@ body.lobby-open .brand .phasepop{opacity:0 !important; visibility:hidden !import
 
 /* 静态皮肤在光门换肤时同时播完揭示动画与待机律动 */
 .ltroupe img.morph-skin.skin-static{animation:lobbyHenshin var(--d) linear forwards, lobbySkinIdle 1.45s ease-in-out infinite !important}
+
+/* 夯拉榜自定义拖拽影子卡片：拖动时滚轮照常滚动页面，靠近上下边缘自动滚动 */
+.tier-drag-ghost{position:fixed!important;left:0!important;top:0!important;z-index:270!important;pointer-events:none!important;margin:0!important;opacity:.94!important;border-color:var(--accent)!important;box-shadow:0 18px 38px rgba(0,0,0,.58)!important;transition:none!important;will-change:transform}
+body.tier-dragging{cursor:grabbing!important;user-select:none}
+body.tier-dragging #viewTier .titem{cursor:grabbing}
+
+/* 防止卡片内图片触发浏览器原生拖拽，统一交给自定义指针拖拽 */
+#viewTier .titem *{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+#viewTier .titem{-webkit-user-drag:none;user-drag:none}
+
+/* 大厅密集队列：透明矩形不再互抢鼠标；由容器按每套动画的透明像素命中框选中真正的小人 */
+.lobby-lineup{pointer-events:auto;cursor:default}
+.lobby-lineup .ltroupe img{pointer-events:none}
+.ltroupe img.lobby-hot{filter:drop-shadow(0 0 10px rgba(255,214,138,.92)) drop-shadow(0 0 4px rgba(255,236,190,.55)) drop-shadow(0 4px 5px rgba(0,0,0,.55)) brightness(1.06)}
+
+/* 亮色主题下的盟约白色线稿图标：转成深墨色，未选中适中、选中/悬停加实，避免融进浅底 */
+html[data-theme="closure"] .pm-cov img,
+html[data-theme="ursus"] .pm-cov img{filter:brightness(0) saturate(100%);opacity:.58;transition:opacity .14s ease,filter .14s ease}
+html[data-theme="closure"] .pm-cov:hover img,
+html[data-theme="ursus"] .pm-cov:hover img{opacity:.86;filter:brightness(0) saturate(100%)}
+html[data-theme="closure"] .pm-cov.on img,
+html[data-theme="ursus"] .pm-cov.on img{opacity:1;filter:brightness(0) saturate(100%)}
+html[data-theme="closure"] .pm-cov.on,
+html[data-theme="ursus"] .pm-cov.on{font-weight:700}
+
+/* 主题统一适配（二）：亮色主题的大厅底部圆形盟约图标转深墨色；可露希尔顶栏保持深底，因此导航未选中文字改亮色 */
+html[data-theme="closure"] .lobby-pacts img,
+html[data-theme="ursus"] .lobby-pacts img{filter:brightness(0) saturate(100%);opacity:.72;transition:opacity .14s ease}
+html[data-theme="closure"] .lobby-pacts img:hover,
+html[data-theme="ursus"] .lobby-pacts img:hover{opacity:.96}
+html[data-theme="closure"] .tabs .tab:not(.on){color:#dbe8f5;border-color:#42566f;background:rgba(18,29,43,.78);font-weight:500}
+html[data-theme="closure"] .tabs .tab:not(.on):hover{color:#fff;border-color:#ff7fb8;background:rgba(224,24,122,.16)}
+html[data-theme="closure"] .tabs .tab.on{background:var(--accent);border-color:var(--accent);color:#1f0713;font-weight:800}
+
+/* 底部大厅圆形盟约图标：img 自带圆形底，不能 filter 整个元素；亮色主题改成深色圆底+保留白色线稿 */
+html[data-theme="closure"] .lobby-pacts img{filter:none!important;opacity:.97!important;background:#182a33!important;border-color:#3d6070!important}
+html[data-theme="ursus"] .lobby-pacts img{filter:none!important;opacity:.97!important;background:#292b2c!important;border-color:#b7973a!important}
+html[data-theme="closure"] .lobby-pacts img:hover,
+html[data-theme="ursus"] .lobby-pacts img:hover{opacity:1!important;filter:none!important}
+
+/* ===== 伤害对比：DPS 与技能总伤双条并排，各自按本列最大值归一化，DPS 不再一柱独长 ===== */
+.cmphead,.cmprow{grid-template-columns:22px minmax(140px,190px) minmax(120px,1fr) minmax(120px,1fr) 84px 84px 24px!important;column-gap:9px}
+.cmphead span:nth-child(4),.cmphead span:nth-child(5),.cmphead span:nth-child(6){text-align:right}
+.cmphead .c3,.cmphead .c3t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmprow .cmpbar{width:100%;max-width:320px;height:12px;border-radius:2px}
+.cmprow .cmpbar.track,.cmprow .cmpbar.dps,.cmprow .cmpbar.total{position:relative}
+.cmprow .cmpbar.dps i{background:linear-gradient(90deg,#1d7a56,#3ddc97)}
+.cmprow .cmpbar.total i{background:linear-gradient(90deg,#8a651d,#e8b662)}
+.cmprow .cmpbar.total{background:#1d1910;border-color:#2a2114}
+[data-theme="closure"] .cmpbar{background:#e9eef6!important;border-color:#c9d4e2!important}
+[data-theme="ursus"] .cmpbar{background:#e3ddd0!important;border-color:#c2b9a6!important}
+@media (max-width:700px){
+  .cmphead,.cmprow{grid-template-columns:16px minmax(0,1fr) 64px 64px 20px!important;column-gap:5px!important}
+  .cmphead .c3,.cmphead .c3t,.cmprow .cmpbar{display:none!important}
+  .cmphead span:nth-child(5),.cmphead span:nth-child(6),.cmprow .val{font-size:11px}
+}
+
+/* 总伤条形列表头左对齐到条形起点，仅数值列右对齐 */
+.cmphead span:nth-child(4){text-align:left!important}
+.cmphead span:nth-child(3),.cmphead span:nth-child(4){letter-spacing:.08em}
+
+/* ===== 伤害对比最终形态：同一列内上下两条——上 DPS（绿）、下 技能总伤（金）；各自按本列最大值缩放，宽度上限 460px ===== */
+.cmphead,.cmprow{grid-template-columns:22px minmax(140px,190px) minmax(200px,1fr) 84px 84px 24px!important;column-gap:9px!important}
+.cmphead span:nth-child(3){text-align:left!important;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmphead span:nth-child(4),.cmphead span:nth-child(5){text-align:right!important}
+.cmphead span:nth-child(6){text-align:left!important}
+.cmprow .cmpbars{display:flex;flex-direction:column;gap:4px;width:100%;max-width:460px;min-width:0}
+.cmprow .cmpbar{display:block;width:100%!important;max-width:none!important;height:9px!important;margin:0;border-radius:2px;overflow:hidden}
+.cmprow .cmpbar i{display:block}
+.cmprow .cmpbar.dps{background:#0f1c17;border-color:#16241e}
+.cmprow .cmpbar.total{background:#1d1910;border-color:#2a2114}
+.cmprow .cmpbar.dps i{background:linear-gradient(90deg,#1d7a56,#3ddc97)}
+.cmprow .cmpbar.total i{background:linear-gradient(90deg,#8a651d,#e8b662)}
+[data-theme="closure"] .cmprow .cmpbar{background:#e9eef6!important;border-color:#c9d4e2!important}
+[data-theme="ursus"] .cmprow .cmpbar{background:#e3ddd0!important;border-color:#c2b9a6!important}
+@media (max-width:700px){
+  .cmphead,.cmprow{grid-template-columns:16px minmax(0,1fr) 64px 64px 20px!important;column-gap:5px!important}
+  .cmphead .c3,.cmprow .cmpbars{display:none!important}
+  .cmphead span:nth-child(4),.cmphead span:nth-child(5),.cmprow .val{font-size:11px}
+}
+
+/* 伤害对比条形铺满整列：取消 460px 上限，右端直接延伸到数值列前，不再留大片空白 */
+.cmprow .cmpbars{max-width:none!important;width:100%!important}
+.cmprow .cmpbar{width:100%!important;max-width:none!important}
+
+/* 伤害对比最终：恢复 560px 上限（原版约560），数值列紧跟在条形列后；DPS/总伤共用同一数值刻度 */
+.cmphead,.cmprow{grid-template-columns:22px minmax(140px,190px) minmax(220px,560px) 84px 84px 24px!important;column-gap:9px!important}
+.cmprow .cmpbars{max-width:560px!important;width:100%!important}
+.cmprow .cmpbar{width:100%!important;max-width:none!important}
+@media (max-width:700px){
+  .cmphead,.cmprow{grid-template-columns:16px minmax(0,1fr) 64px 64px 20px!important;column-gap:5px!important}
+}
+
+/* 伤害对比最终：各自刻度独立归一化；DPS 轨道 80%（448px）稍短，总伤轨道 100%（560px）稍长，满刻度绝不等长 */
+.cmprow .cmpbars{max-width:560px!important;width:100%!important}
+.cmprow .cmpbar{max-width:none!important;height:9px!important}
+.cmprow .cmpbar.dps{width:80%!important}
+.cmprow .cmpbar.total{width:100%!important}
+
+/* 保持各自刻度与 DPS 80% / 总伤 100% 轨道比例，取消 560px 容器限制：整组条形铺到最右边数值列前 */
+.cmphead,.cmprow{grid-template-columns:22px minmax(140px,190px) minmax(200px,1fr) 84px 84px 24px!important;column-gap:9px!important}
+.cmprow .cmpbars{max-width:none!important;width:100%!important}
+.cmprow .cmpbar.dps{width:80%!important}
+.cmprow .cmpbar.total{width:100%!important}
+@media (max-width:700px){
+  .cmphead,.cmprow{grid-template-columns:16px minmax(0,1fr) 64px 64px 20px!important;column-gap:5px!important}
+}
 </style>
 </head>
 <body>
@@ -1719,7 +1826,7 @@ body.lobby-open .brand .phasepop{opacity:0 !important; visibility:hidden !import
     <button class="tab" id="tabAegir" type="button" role="tab">阿戈尔计算器</button>
     <button class="tab" id="tabTier" type="button" role="tab">夯拉榜</button>
   </div>
-  <span class="ver" id="ver">序列Ⅰ · v1.1.0</span>
+  <span class="ver" id="ver">序列Ⅰ · v1.1.1</span>
   <button class="themebtn" id="themeBtn" type="button">主题：卫戍终端</button>
 </header>
 <div class="pass-pet" id="passPet" role="button" tabindex="0" aria-label="个人通行证桌宠：按住拖动可挪位置，点击修改通行证" title="按住拖动挪位置 · 点击修改通行证"><div class="pass-pet-inner" id="passPetInner"></div></div>
@@ -1817,7 +1924,7 @@ body.lobby-open .brand .phasepop{opacity:0 !important; visibility:hidden !import
 
   <section class="panel cmp" aria-label="伤害对比">
     <div class="ph"><b>伤害对比</b><span class="sp" id="cmpCount">0 条</span></div>
-    <div class="cmphead"><span class="c1">#</span><span class="c2">干员 / 装备</span><span class="c3">技能 DPS（条形）</span><span class="c4">技能 DPS</span><span class="c5">技能总伤</span><span class="c6"></span></div>
+    <div class="cmphead"><span class="c1">#</span><span class="c2">干员 / 装备</span><span class="c3">技能条形（上：DPS / 下：总伤 · 各自刻度）</span><span class="c4">技能 DPS</span><span class="c5">技能总伤</span><span class="c6"></span></div>
     <div class="cmpbody" id="cmpBody"></div>
     <div class="cmpfoot">
       <button class="ghost" id="pin" type="button">＋ 钉住当前配置</button>
@@ -4839,21 +4946,29 @@ function renderCmp(){
     $('cmpBody').innerHTML = '<div class="cmpempty">还没有钉住任何配置。配好一个，点下面「＋ 钉住当前配置」。</div>';
     return;
   }
-  var maxS = Math.max.apply(null, list.map(function(x){ return x.m.sDps || 0; })) || 1;
+  /* DPS 只与 DPS 比、总伤只与总伤比：各自按本列最大值归一化，互不压扁；
+     CSS 中 DPS 轨道为总伤轨道的 80%（448px vs 560px），两条满刻度长度错开 */
+  var maxS = Math.max.apply(null, list.map(function(x){ return x.m.heal ? 0 : (x.m.sDps || 0); })) || 1;
+  var maxT = Math.max.apply(null, list.map(function(x){ return x.m.heal ? 0 : (x.m.sTot || 0); })) || 1;
   var order = list.map(function(x, i){ return { x: x, i: i }; })
     .sort(function(a, b){ return (b.x.m.sDps || 0) - (a.x.m.sDps || 0); });
   $('cmpBody').innerHTML = order.map(function(o, k){
     var x = o.x, m = x.m;
-    var w = Math.max(2, (m.sDps || 0) / maxS * 100);
+    var ws = m.heal ? 0 : ((m.sDps || 0) > 0 ? Math.max(1, (m.sDps || 0) / maxS * 100) : 0);
+    var wt = m.heal ? 0 : ((m.sTot || 0) > 0 ? Math.max(1, (m.sTot || 0) / maxT * 100) : 0);
+    var vS = m.heal ? '—' : n0(m.sDps), vT = m.heal ? '—' : n0(m.sTot);
     return '<div class="cmprow" data-i="' + o.i + '">' +
       '<span class="rk2">' + (k+1) + '</span>' +
       '<span class="who" data-load="' + o.i + '" title="点一下载入这套配置"><span style="display:inline-flex;align-items:center;gap:5px">' +
         iconHTML(x.n, 28) + x.n + '</span>' +
         '<small>' + x.tag + (m.instant ? ' · 瞬发' : '') + '</small><br>' +
         '<small>' + x.eq + ' · 普攻 ' + n0(m.dps) + '</small></span>' +
-      '<span class="cmpbar' + (k ? '' : ' alt') + '"><i style="width:' + w.toFixed(1) + '%"></i></span>' +
-      '<span class="val">' + (m.heal ? '—' : n0(m.sDps)) + '</span>' +
-      '<span class="val g">' + (m.heal ? '—' : n0(m.sTot)) + '</span>' +
+      '<span class="cmpbars">' +
+        '<span class="cmpbar dps" title="技能 DPS：' + vS + '"><i style="width:' + ws.toFixed(1) + '%"></i></span>' +
+        '<span class="cmpbar total" title="技能总伤：' + vT + '"><i style="width:' + wt.toFixed(1) + '%"></i></span>' +
+      '</span>' +
+      '<span class="val">' + vS + '</span>' +
+      '<span class="val g">' + vT + '</span>' +
       '<button class="del" type="button" data-delcmp="' + o.i + '" aria-label="移除">✕</button>' +
       '</div>';
   }).join('');
@@ -5277,7 +5392,7 @@ function tierRenderFilters(cat){
 }
 function tierCardHtml(cat, it){
   if(!it) return '';
-  return '<div class="titem" draggable="true" data-tier-id="' + cxEsc(it.id) + '" title="点击查看图鉴 · 拖动改档：' + cxEsc(it.name) + '">' +
+  return '<div class="titem" draggable="false" data-tier-id="' + cxEsc(it.id) + '" title="点击查看图鉴 · 拖动改档：' + cxEsc(it.name) + '">' +
     '<span class="tav">' + it.icon + '</span><span class="tname">' + cxEsc(it.name) + '</span><span class="tsub">' + cxEsc(it.sub || '') + '</span></div>';
 }
 function tierRenderSide(){
@@ -5361,6 +5476,73 @@ document.addEventListener('dragend', function(ev){
   var zs = document.querySelectorAll('#viewTier .dragover'); for(var i=0;i<zs.length;i++) zs[i].classList.remove('dragover');
   TIER_DRAG = null; TIER_DRAG_AT = Date.now();
 });
+/* 指针拖拽：鼠标按住干员时可正常滚动网页（滚轮/触控板），靠近上下边缘还会自动滚动 */
+var TIER_PD = null, TIER_PD_RAF = 0;
+function tierPDRects(){
+  var pd = TIER_PD; if(!pd) return;
+  if(!pd.active){
+    var dx = pd.lastX - pd.x, dy = pd.lastY - pd.y; if(dx*dx + dy*dy < 36) return;
+    pd.active = true; TIER_DRAG = { id:pd.id, cat:pd.cat }; pd.el.classList.add('dragging');
+    var r = pd.el.getBoundingClientRect(); pd.ox = pd.x - r.left; pd.oy = pd.y - r.top;
+    var g = pd.el.cloneNode(true); g.classList.remove('dragging'); g.classList.add('tier-drag-ghost'); g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+    pd.ghost = g; document.body.appendChild(g); document.body.classList.add('tier-dragging');
+    try{ pd.el.setPointerCapture(pd.pointerId); }catch(e){}
+    cancelAnimationFrame(TIER_PD_RAF); TIER_PD_RAF = requestAnimationFrame(tierPDAuto);
+  }
+  var x = pd.lastX, y = pd.lastY;
+  pd.ghost.style.transform = 'translate(' + (x - pd.ox) + 'px,' + (y - pd.oy) + 'px) rotate(-1.2deg) scale(1.035)';
+  tierPDUpdate();
+}
+function tierPDUpdate(){
+  var pd = TIER_PD; if(!pd || !pd.active) return;
+  var x = pd.lastX, y = pd.lastY, under = document.elementFromPoint(x, y);
+  var card = under && under.closest ? under.closest('#viewTier .titem') : null; if(card && card.classList.contains('dragging')) card = null;
+  var zone = under && under.closest ? under.closest('#viewTier [data-tier-drop]') : null; if(!zone && card) zone = card.closest('#viewTier [data-tier-drop]');
+  var zs = document.querySelectorAll('#viewTier .dragover'); for(var i=0;i<zs.length;i++) if(zs[i] !== zone) zs[i].classList.remove('dragover');
+  if(zone) zone.classList.add('dragover');
+  pd.zone = zone; pd.before = card ? card.getAttribute('data-tier-id') : null;
+  var edge = 88, speed = 0;
+  if(y < edge) speed = -Math.ceil((edge - y) / edge * 16);
+  else if(y > window.innerHeight - edge) speed = Math.ceil((y - (window.innerHeight - edge)) / edge * 16);
+  if(speed) window.scrollBy(0, speed);
+}
+function tierPDAuto(){ var pd = TIER_PD; if(!pd || !pd.active) return; tierPDUpdate(); TIER_PD_RAF = requestAnimationFrame(tierPDAuto); }
+function tierPDCleanup(){
+  var pd = TIER_PD; if(!pd) return;
+  cancelAnimationFrame(TIER_PD_RAF); TIER_PD_RAF = 0;
+  if(pd.ghost && pd.ghost.parentNode) pd.ghost.parentNode.removeChild(pd.ghost);
+  pd.el.classList.remove('dragging'); document.body.classList.remove('tier-dragging');
+  var zs = document.querySelectorAll('#viewTier .dragover'); for(var i=0;i<zs.length;i++) zs[i].classList.remove('dragover');
+  try{ pd.el.releasePointerCapture(pd.pointerId); }catch(e){}
+}
+document.addEventListener('pointerdown', function(ev){
+  if(ev.button !== 0 || (ev.pointerType === 'mouse' && ev.buttons === 0)) return;
+  if(ev.target.closest && ev.target.closest('button,a,input,select,textarea')) return;
+  var it = ev.target.closest && ev.target.closest('#viewTier .titem'); if(!it) return;
+  TIER_PD = { id:it.getAttribute('data-tier-id'), cat:TIER.cat, el:it, x:ev.clientX, y:ev.clientY, lastX:ev.clientX, lastY:ev.clientY, pointerId:ev.pointerId, active:false };
+});
+document.addEventListener('pointermove', function(ev){
+  var pd = TIER_PD; if(!pd || ev.pointerId !== pd.pointerId) return;
+  pd.lastX = ev.clientX; pd.lastY = ev.clientY;
+  if(!pd.active){
+    var dx = ev.clientX - pd.x, dy = ev.clientY - pd.y; if(dx*dx + dy*dy < 36) return;
+  }
+  ev.preventDefault(); tierPDRects();
+}, { passive:false });
+function tierPDEnd(ev){
+  var pd = TIER_PD; if(!pd || (ev && ev.pointerId !== undefined && ev.pointerId !== pd.pointerId)) return;
+  if(pd.active){
+    var zone = pd.zone, before = pd.before, id = pd.id;
+    tierPDCleanup(); TIER_PD = null;
+    if(zone){ if(before === id) before = null; var dv = zone.getAttribute('data-tier-drop'); TIER_CLICK_BLOCK = Date.now(); tierMoveTo(id, dv === 'pool' ? 'pool' : Number(dv), before); }
+    TIER_DRAG = null; TIER_DRAG_AT = Date.now(); TIER_CLICK_BLOCK = Date.now();
+  } else TIER_PD = null;
+}
+document.addEventListener('pointerup', tierPDEnd);
+document.addEventListener('pointercancel', tierPDEnd);
+window.addEventListener('scroll', function(){ var pd = TIER_PD; if(pd && pd.active) tierPDUpdate(); }, { passive:true });
+window.addEventListener('blur', function(){ if(TIER_PD && TIER_PD.active){ tierPDCleanup(); TIER_PD = null; TIER_DRAG = null; } });
+
 document.addEventListener('dragover', function(ev){
   var zone = ev.target.closest && ev.target.closest('#viewTier [data-tier-drop]');
   if(!zone) return;
@@ -5498,7 +5680,8 @@ async function exportTierPng(){
 tierLoad();
 
 /* ===================== 卫戍协议 · 规程 第一版本大厅（全屏 + 全员换装 + 动态通行证） ===================== */
-var LOBBY = null, LOBBY_READY = false, LOBBY_RETURN = 'dmg', LOBBY_QIDX = 0, LOBBY_QUEUE = [];
+var LOBBY = null, LOBBY_READY = false, LOBBY_RETURN = 'dmg', LOBBY_CHUNX = 0, LOBBY_CHUNKS = [];
+var LOBBY_SIZE = 128, LOBBY_GAP = 72, LOBBY_PER = 4, LOBBY_LANES = 5, LOBBY_LANE_DURS = [58, 66, 73, 62, 70], LOBBY_LANE_POS = [0.04, 0.22, 0.40, 0.58, 0.76];
 try{ LOBBY = JSON.parse(document.getElementById('LOBBY_ASSETS').textContent); }catch(e){ LOBBY = null; }
 var LOBBY_MODELS = (LOBBY && LOBBY.models) || [];
 var PASS_MODEL_BY_CODE = {}, PASS_OP_BY_NAME = {};
@@ -5521,7 +5704,7 @@ function passFindSkin(m, key){ if(!m || !key) return null; for(var i=0;i<m.skins
 
 /* ---------- 全员行走队伍：8 队 × 4 人，走完一轮自动换成下一批库内干员，139 名（含 36 名外援）都会轮到 ---------- */
 function lobbyBuildQueue(){
-  var groups = {}, extra = [];
+  var groups = {};
   LOBBY_MODELS.forEach(function(m){
     var fo = PASS_OP_BY_NAME[m.name] || {}, cov = '';
     for(var i=0;i<(fo.cov || []).length;i++){ if(PASS_COV_ORDER.indexOf(fo.cov[i]) >= 0){ cov = fo.cov[i]; break; } }
@@ -5529,34 +5712,57 @@ function lobbyBuildQueue(){
     (groups[cov] = groups[cov] || []).push(m);
   });
   var order = PASS_COV_ORDER.concat(Object.keys(groups).filter(function(c){ return PASS_COV_ORDER.indexOf(c) < 0; }));
-  LOBBY_QUEUE = []; order.forEach(function(c){ (groups[c] || []).forEach(function(m){ LOBBY_QUEUE.push(m); }); });
-  LOBBY_QIDX = 0;
+  /* 每个阵营切成最多 4 人的同阵营小队；再按各阵营轮转取队，保证任何一队绝不跨阵营混人 */
+  var factionChunks = [];
+  order.forEach(function(c){
+    var arr = groups[c] || [], chunks = [];
+    for(var i=0;i<arr.length;i+=LOBBY_PER){ var ch = arr.slice(i, i + LOBBY_PER); ch.faction = c; chunks.push(ch); }
+    if(chunks.length) factionChunks.push(chunks);
+  });
+  LOBBY_CHUNKS = [];
+  var round = 0, more = true;
+  while(more){
+    more = false;
+    for(var gi=0; gi<factionChunks.length; gi++){
+      var ch = factionChunks[gi][round];
+      if(ch){ LOBBY_CHUNKS.push(ch); more = true; }
+    }
+    round++;
+  }
+  LOBBY_CHUNX = 0;
 }
 function lobbyFillTroupe(tr){
-  if(!LOBBY_QUEUE.length) return;
-  tr.querySelectorAll('.morph-skin,.lobby-gate').forEach(function(el){ el.remove(); });
-  var imgs = tr.querySelectorAll('img');
-  for(var i=0;i<imgs.length;i++){
-    var img = imgs[i], m = LOBBY_QUEUE[LOBBY_QIDX % LOBBY_QUEUE.length]; LOBBY_QIDX++;
-    img.classList.remove('morph-base','morph-skin','hop','skin-static'); img.style.removeProperty('--from'); img.style.removeProperty('--to'); img.style.removeProperty('--gx0'); img.style.removeProperty('--gx1'); img.style.removeProperty('--d');
-    img.src = lobbyWalk(m.code); img.dataset.code = m.code; img.dataset.look = '0'; delete img.dataset.morphing;
+  if(!LOBBY_CHUNKS.length) return;
+  var chunk = LOBBY_CHUNKS[LOBBY_CHUNX % LOBBY_CHUNKS.length]; LOBBY_CHUNX++;
+  var n = chunk.length, span = (n - 1) * LOBBY_GAP + LOBBY_SIZE;
+  tr.innerHTML = '';
+  tr.style.setProperty('--span', span + 'px'); tr.style.width = span + 'px'; tr.style.left = '-' + span + 'px';
+  tr.dataset.faction = chunk.faction || '';
+  for(var i=0;i<n;i++){
+    var m = chunk[i], bottom = (i % 2 === 0) ? -3 : 3;
+    /* 有皮肤的干员每次从左入场都随机穿一套皮肤出场；没皮肤的保持默认 */
+    var look = 0;
+    if(m.skins && m.skins.length) look = 1 + Math.floor(Math.random() * m.skins.length);
+    var sk = look ? m.skins[look - 1] : null;
+    var src = look ? (sk.walk ? lobbySkinAnim(sk.key) : passArt(m.code, sk.key)) : lobbyWalk(m.code);
+    var img = document.createElement('img');
+    img.alt = ''; img.draggable = false;
+    img.style.left = (span - LOBBY_SIZE - i * LOBBY_GAP) + 'px'; img.style.bottom = bottom + 'px'; img.style.zIndex = String(10 + bottom);
+    img.src = src; img.dataset.code = m.code; img.dataset.look = String(look);
     img.title = '点一下穿过光门换装：' + m.name + '（' + m.skins.length + ' 套皮肤）';
+    tr.appendChild(img);
   }
+  if(LOBBY_HOT && !LOBBY_HOT.isConnected){ LOBBY_HOT = null; var line = $('lobbyLineup'); if(line) line.style.cursor = 'default'; }
 }
 function initLobby(){
   if(LOBBY_READY || !LOBBY) return;
   LOBBY_READY = true;
   var cover = $('lobbyCover'); if(cover) cover.src = LOBBY.bg || '';
   lobbyBuildQueue();
-  var PER = 6, GAP = 60, SIZE = 128, span = (PER - 1) * GAP + SIZE, html = '';
-  var durs = [58, 66, 73, 62, 70, 77], positions = [0.05, 0.21, 0.37, 0.53, 0.69, 0.85];
-  for(var ti=0; ti<6; ti++){
-    var dur = durs[ti], delay = (-(positions[ti] * dur)).toFixed(1), imgs = '';
-    for(var k=0;k<PER;k++){
-      var bottom = (k % 2 === 0) ? -3 : 3;
-      imgs += '<img alt="" draggable="false" style="left:' + (span - SIZE - k * GAP) + 'px;bottom:' + bottom + 'px;z-index:' + (10 + bottom) + '">';
-    }
-    html += '<div class="ltroupe" style="--span:' + span + 'px;--dur:' + dur + 's;--delay:' + delay + 's;width:' + span + 'px;left:-' + span + 'px">' + imgs + '</div>';
+  var span = (LOBBY_PER - 1) * LOBBY_GAP + LOBBY_SIZE, html = '';
+  for(var ti=0; ti<LOBBY_LANES; ti++){
+    var dur = LOBBY_LANE_DURS[ti], delay = (-(LOBBY_LANE_POS[ti] * dur)).toFixed(1);
+    html += '<div class="ltroupe" style="--span:' + span + 'px;--dur:' + dur + 's;--delay:' + delay + 's;width:' + span + 'px;left:-' + span + 'px"></div>';
   }
   var line = $('lobbyLineup'); line.innerHTML = html;
   line.querySelectorAll('.ltroupe').forEach(function(tr){ lobbyFillTroupe(tr); });
@@ -5571,7 +5777,8 @@ function toggleLobby(){ if(S.tab === 'lobby') leaveLobby(); else enterLobby(); }
 
 /* ---------- 光门换肤 ---------- */
 function lobbyMorph(img){
-  if(!img || img.dataset.morphing) return;
+  if(!img || img.classList.contains('morph-skin')) return;
+  if(img.dataset.morphing){ img.dataset.morphNext = '1'; img.style.cursor = 'progress'; return; }
   var code = img.dataset.code, m = passModel(code), skins = m ? m.skins : [];
   if(!skins.length){ img.classList.remove('hop'); void img.offsetWidth; img.classList.add('hop'); setTimeout(function(){ try{ img.classList.remove('hop'); }catch(e){} }, 480); return; }
   var cur = parseInt(img.dataset.look || '0', 10) || 0, next = (cur + 1) % (skins.length + 1);
@@ -5579,8 +5786,8 @@ function lobbyMorph(img){
   var nextSrc = next === 0 ? lobbyWalk(code) : (sk.walk ? lobbySkinAnim(sk.key) : passArt(code, sk.key));
   var w = img.getBoundingClientRect().width || 128, from = 0.80, to = 0.15, durS = ((from - to) * w / 30).toFixed(2) + 's';
   var vars = { '--from': (from * 100).toFixed(0) + '%', '--to': (to * 100).toFixed(0) + '%', '--gx0': (from * w).toFixed(1) + 'px', '--gx1': (to * w).toFixed(1) + 'px', '--d': durS };
-  img.dataset.morphing = '1'; img.classList.remove('skin-static');
-  var nextIm = new Image(); nextIm.onerror = function(){ delete img.dataset.morphing; };
+  img.dataset.morphing = '1'; img.classList.remove('skin-static'); img.style.cursor = '';
+  var nextIm = new Image(); nextIm.onerror = function(){ delete img.dataset.morphing; delete img.dataset.morphNext; };
   nextIm.onload = function(){
     if(!img.isConnected || img.dataset.morphing !== '1') return;
     var skin = document.createElement('img'); skin.className = 'morph-skin' + (sk && !sk.walk ? ' skin-static' : ''); skin.alt = ''; skin.draggable = false; skin.src = nextSrc;
@@ -5589,14 +5796,60 @@ function lobbyMorph(img){
     var gate = document.createElement('i'); gate.className = 'lobby-gate'; gate.style.left = (parseFloat(img.style.left) - 4) + 'px'; gate.style.bottom = img.style.bottom; gate.style.height = w + 'px';
     Object.keys(vars).forEach(function(k){ gate.style.setProperty(k, vars[k]); });
     img.classList.add('morph-base'); img.after(skin, gate);
-    skin.addEventListener('animationend', function(){
+    var finished = false;
+    function finishMorph(){
+      if(finished) return; finished = true; clearTimeout(safetyTimer);
+      if(img.dataset.morphing !== '1') return;
       img.src = nextSrc; img.dataset.look = String(next); delete img.dataset.morphing; img.classList.remove('morph-base'); img.classList.toggle('skin-static', !!(sk && !sk.walk));
       Object.keys(vars).forEach(function(k){ img.style.removeProperty(k); });
       if(skin.parentNode) skin.remove(); if(gate.parentNode) gate.remove();
-    }, { once: true });
+      if(img.dataset.morphNext === '1'){ delete img.dataset.morphNext; setTimeout(function(){ if(img.isConnected) lobbyMorph(img); }, 60); }
+    }
+    skin.addEventListener('animationend', function(ev){ if(ev.target === skin && ev.animationName === 'lobbyHenshin') finishMorph(); });
+    /* 安全兜底：即使动画事件因标签页切后台等原因丢失，也必定完成清理，避免之后再点击都卡住 */
+    var safetyTimer = setTimeout(finishMorph, Math.round(parseFloat(durS) * 1000) + 500);
   };
   nextIm.src = nextSrc;
 }
+/* 密集队列精准命中：根据每套动画的透明边界判断指针落在哪个小人身上，再按 z-index / DOM 顺序取最上层 */
+var LOBBY_HOT = null, LOBBY_PTR = null, LOBBY_MASK_CACHE = {};
+function lobbyRelSrc(im){ var s = im.getAttribute('src') || ''; return s.indexOf('lobby-assets/') === 0 ? s.slice(13) : s; }
+function lobbyHitBox(im){
+  var b = LOBBY.hit && LOBBY.hit[lobbyRelSrc(im)]; return b || [12,12,116,126];
+}
+function lobbyMaskOf(im){
+  var rel = lobbyRelSrc(im); if(LOBBY_MASK_CACHE.hasOwnProperty(rel)) return LOBBY_MASK_CACHE[rel];
+  var m = null, raw = LOBBY.masks && LOBBY.masks[rel];
+  if(raw){ try{ var bin = atob(raw), a = new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) a[i] = bin.charCodeAt(i); m = a; }catch(e){ m = null; } }
+  LOBBY_MASK_CACHE[rel] = m; return m;
+}
+function lobbyPickAt(x, y){
+  var imgs = document.querySelectorAll('#lobbyLineup img'), best = null;
+  for(var i=0;i<imgs.length;i++){
+    var im = imgs[i]; if(im.classList.contains('morph-skin')) continue;
+    var r = im.getBoundingClientRect(); if(r.width <= 0 || r.height <= 0 || x < r.left || x > r.right || y < r.top || y > r.bottom) continue;
+    var b = lobbyHitBox(im), px = (x - r.left) / r.width * 128, py = (y - r.top) / r.height * 128;
+    if(px < b[0] || px > b[2] || py < b[1] || py > b[3]) continue;
+    var mask = lobbyMaskOf(im);
+    if(mask){
+      var ix = Math.max(0, Math.min(63, Math.floor(px / 2))), iy = Math.max(0, Math.min(63, Math.floor(py / 2))), bit = iy * 64 + ix;
+      if(!((mask[bit >> 3] >> (7 - (bit & 7))) & 1)) continue;
+    }
+    var z = parseInt(im.style.zIndex || '10', 10) || 10;
+    if(!best || z > best.z || (z === best.z && i > best.i)) best = { im:im, z:z, i:i };
+  }
+  return best ? best.im : null;
+}
+function lobbySetHot(im){
+  if(LOBBY_HOT === im) return;
+  if(LOBBY_HOT) LOBBY_HOT.classList.remove('lobby-hot');
+  LOBBY_HOT = im; if(im) im.classList.add('lobby-hot');
+  var line = $('lobbyLineup'); if(line) line.style.cursor = im ? 'pointer' : 'default';
+}
+$('lobbyLineup').addEventListener('pointermove', function(ev){ LOBBY_PTR = { x:ev.clientX, y:ev.clientY }; lobbySetHot(lobbyPickAt(ev.clientX, ev.clientY)); });
+$('lobbyLineup').addEventListener('pointerleave', function(){ LOBBY_PTR = null; lobbySetHot(null); });
+window.addEventListener('blur', function(){ LOBBY_PTR = null; lobbySetHot(null); });
+setInterval(function(){ if(LOBBY_PTR && $('viewLobby') && !$('viewLobby').hidden) lobbySetHot(lobbyPickAt(LOBBY_PTR.x, LOBBY_PTR.y)); }, 90);
 $('lobbyLineup').addEventListener('animationiteration', function(ev){ var tr = ev.target.closest && ev.target.closest('.ltroupe'); if(tr && ev.animationName === 'lobbyWalk') lobbyFillTroupe(tr); });
 
 /* ---------- 我的出战 · 动态通行证 ---------- */
@@ -5671,7 +5924,7 @@ function passRenderSkinStrip(){
   if(!m){ $('passSkinStrip').innerHTML = '<div class="pm-strip-empty">先在下方选择一名干员</div>'; return; }
   var html = '<button type="button" class="pm-outfit' + (!PDRAFT.skin ? ' on' : '') + '" data-pass-skin=""><i class="pm-ck">✓</i><img src="' + lobbyThumb(m.code, '') + '" alt=""><b>默认 · ' + cxEsc(m.name) + '</b></button>';
   m.skins.forEach(function(s){
-    html += '<button type="button" class="pm-outfit' + (PDRAFT.skin === s.key ? ' on' : '') + '" data-pass-skin="' + cxEsc(s.key) + '"><i class="pm-ck">✓</i><img src="' + lobbyThumb(m.code, s.key) + '" alt=""><b>' + cxEsc(s.brand || s.key) + '</b></button>';
+    html += '<button type="button" class="pm-outfit' + (PDRAFT.skin === s.key ? ' on' : '') + '" data-pass-skin="' + cxEsc(s.key) + '"><i class="pm-ck">✓</i><img src="' + lobbyThumb(m.code, s.key) + '" alt=""><b>' + cxEsc(s.name || s.brand || s.key) + '</b></button>';
   });
   $('passSkinStrip').innerHTML = html;
 }
@@ -5753,7 +6006,9 @@ document.addEventListener('click', function(ev){
 document.addEventListener('click', function(ev){
   var t = ev.target;
   var b = t.closest && t.closest('#lobbyEnter'); if(b){ ev.preventDefault(); leaveLobby(); return; }
-  var im = t.closest && t.closest('#lobbyLineup img'); if(im){ ev.preventDefault(); lobbyMorph(im); }
+  var im = t.closest && t.closest('#lobbyLineup img');
+  if(!im && t.closest && t.closest('#lobbyLineup')) im = lobbyPickAt(ev.clientX, ev.clientY);
+  if(im){ ev.preventDefault(); lobbyMorph(im); }
 });
 document.addEventListener('keydown', function(ev){
   if(ev.key !== 'Escape') return;
@@ -5915,7 +6170,7 @@ passLoad(); passPetRestore(); passPetClamp(); updatePassPetUI(); syncLobbyHeader
   if(!BOSS[S.boss.name]) S.boss.name = (D.boss[0] || {}).n || '';
 
   $('eDef').value = S.enemy.def; $('eRes').value = S.enemy.res; $('eHp').value = S.enemy.hp;
-  $('ver').textContent = '序列Ⅰ · v1.1.0';
+  $('ver').textContent = '序列Ⅰ · v1.1.1';
   renderAll();
 })();
 })();
