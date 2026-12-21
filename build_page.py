@@ -30,4 +30,8 @@ for ph, fn in parts.items():
 path = os.path.join(HERE, NAME)
 io.open(path, 'w', encoding='utf-8', newline='\n').write(tpl)
 print('写出', path)
+# GitHub Pages 根入口直接使用完整页面（SEO：根地址本身包含标题、正文与元数据）
+index_path = os.path.join(HERE, 'index.html')
+io.open(index_path, 'w', encoding='utf-8', newline='\n').write(tpl)
+print('写出', index_path)
 print('体积 %.1f KB' % (os.path.getsize(path) / 1024))
