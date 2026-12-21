@@ -374,5 +374,5 @@ csc /target:winexe /platform:x64 /win32icon:app.ico /win32manifest:app.manifest 
 ### GitHub Pages SEO（2026-12-22）
 
 - 站点根地址：https://lz-erai.github.io/weishu-xieyi-jisuanqi/ （构建时 `index.html` 与主 HTML 同步为完整页面，不再是空跳转页）。
-- 标题改为「卫戍协议计算器｜明日方舟卫戍协议·规程伤害计算器 / 叠层 / 图鉴 / 阿戈尔计算器 / 夯拉榜」；加入 description、keywords、canonical、Open Graph、Twitter Card、WebApplication JSON-LD 与语义 H1。
+- 标题改为参考站式命名「终端推演 · 卫戍协议计算器 · 明日方舟《卫戍协议：规程》序列Ⅰ v1.1.1」（页面/OG/Twitter 同步；结构化数据附 softwareVersion 1.1.1）；加入 description、keywords、canonical、Open Graph、Twitter Card、WebApplication JSON-LD 与语义 H1。
 - 新增 `robots.txt`、`sitemap.xml` 与 IndexNow 验证 key；`build_page.py` 同时输出 `卫戍协议计算器.html` 和 `index.html`。
