@@ -1813,6 +1813,401 @@ html[data-theme="ursus"] .lobby-pacts img:hover{opacity:1!important;filter:none!
 @media (max-width:700px){
   .cmphead,.cmprow{grid-template-columns:16px minmax(0,1fr) 64px 64px 20px!important;column-gap:5px!important}
 }
+
+/* ===================== 玩法说明（大厅右侧入口 · 三分页幻灯片） ===================== */
+.lobby-guide-btn{flex:0 0 auto;font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.04em;color:#f3e4c4;background:rgba(18,26,22,.82);border:1px solid rgba(232,182,98,.55);padding:8px 15px;border-radius:2px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,color .15s ease}
+.lobby-guide-btn:hover,.lobby-guide-btn:focus-visible{color:#fff;border-color:#e8b662;transform:translateY(-1px);box-shadow:0 0 18px rgba(232,182,98,.22);outline:none}
+.lobby-enter{margin-left:0}
+.guide-mask{position:fixed;inset:0;z-index:240;background:rgba(3,6,5,.8);backdrop-filter:blur(4px)}
+.guide-mask[hidden],.guide-modal[hidden]{display:none!important}
+.guide-modal{position:fixed;z-index:250;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1320px,95vw);height:min(900px,93vh);background:#0b110e;border:1px solid #334b3f;box-shadow:0 30px 90px rgba(0,0,0,.72);display:flex;flex-direction:column;overflow:hidden;color:#e4ede8;font-family:var(--sans)}
+.guide-head{display:flex;align-items:flex-end;gap:18px;padding:14px 20px 10px;border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#111b16,#0b110e);flex:none}
+.guide-head-left{flex:0 0 auto}
+.guide-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:#63c8a4}
+.guide-title{font-size:25px;font-weight:900;letter-spacing:.1em;line-height:1.15;margin-top:3px;color:#f4fbf7}
+.guide-tabs{display:flex;gap:3px;margin-left:auto;align-self:stretch;align-items:flex-end}
+.guide-tab{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);border:0;background:#16241e;color:#8fa69b;min-width:118px;padding:9px 16px 8px;cursor:pointer;text-align:center;font-family:var(--sans);transition:background .15s ease,color .15s ease}
+.guide-tab b{display:block;font-size:14px;font-weight:800;letter-spacing:.08em}
+.guide-tab small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.16em;opacity:.72;margin-top:1px}
+.guide-tab.on{background:#58dfb4;color:#06120e}
+.guide-tab:hover:not(.on){background:#243d31;color:#e3f5ed}
+.guide-close{flex:none;width:34px;height:34px;border:1px solid #3a5247;background:#101b15;color:#cfe4da;font-size:20px;line-height:1;cursor:pointer;border-radius:2px}
+.guide-close:hover{border-color:#58dfb4;color:#fff}
+.guide-note{flex:none;font-size:11px;color:#9eb5a8;padding:7px 22px;border-bottom:1px solid rgba(255,255,255,.06);background:#0a100d}
+.guide-note i{color:#58dfb4;font-style:normal;margin-right:6px}
+.guide-stage{position:relative;flex:1 1 auto;min-height:0;margin:10px 14px 0;border:1px solid #253c31;background:#08100c;overflow:hidden}
+.guide-slide{height:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;padding:26px 34px;align-items:center;background:linear-gradient(135deg,rgba(34,72,54,.25),transparent 45%),radial-gradient(circle at 82% 18%,rgba(232,182,98,.09),transparent 37%);animation:guideIn .26s ease both}
+@keyframes guideIn{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+.gd-copy{min-width:0}
+.gd-tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:#e8b662;border:1px solid rgba(232,182,98,.35);padding:2px 6px;margin-bottom:10px}
+.gd-copy h2{font-size:27px;margin:0 0 10px;line-height:1.32;letter-spacing:.02em;color:#f2fbf6}
+.gd-copy p{color:#b7cbc0;font-size:13.5px;line-height:1.85;margin:0 0 15px}
+.gd-copy ul{margin:0;padding:0;display:grid;gap:8px;list-style:none}
+.gd-copy li{position:relative;padding-left:17px;color:#d7e8e0;font-size:12.5px;line-height:1.65}
+.gd-copy li:before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;background:#58dfb4;box-shadow:0 0 6px rgba(88,223,180,.55)}
+.gd-art{position:relative;height:min(54vh,430px);min-height:300px;border:1px solid #2a4538;background:linear-gradient(180deg,rgba(18,36,29,.82),rgba(6,13,10,.95)),repeating-linear-gradient(0deg,rgba(88,223,180,.045) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(88,223,180,.045) 0 1px,transparent 1px 22px);overflow:hidden}
+.gd-art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.13) 3px 4px);pointer-events:none;opacity:.38}
+.gd-art.center{display:flex;align-items:center;justify-content:center}
+.gd-label{position:absolute;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#80d9b7;border:1px solid rgba(128,217,183,.4);background:rgba(7,16,12,.78);padding:3px 6px;z-index:3}
+.gd-flow{display:flex;align-items:center;justify-content:center;gap:10px;height:100%;padding:20px;flex-wrap:wrap;position:relative;z-index:2;align-content:center}
+.gd-node{min-width:108px;max-width:170px;border:1px solid #3d5d4e;background:rgba(12,26,20,.92);padding:12px 11px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.gd-node .gd-ic{display:block;font-size:19px;color:#58dfb4;margin-bottom:4px;line-height:1}
+.gd-node b{display:block;color:#eaf7f1;font-size:13.5px;margin-bottom:4px}
+.gd-node small{display:block;color:#93ada0;font-size:10.5px;line-height:1.55}
+.gd-arrow{color:#e8b662;font-size:20px;font-family:var(--mono)}
+.gd-pactgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:26px 20px;position:relative;z-index:2}
+.gd-pact{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #2c493c;background:rgba(10,23,18,.86);padding:11px 4px;color:#d7e8e0;font-size:11px}
+.gd-pact img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 4px rgba(88,223,180,.3))}
+.gd-pact.main{border-color:#e8b662;color:#ffe9bb;background:rgba(232,182,98,.08)}
+.gd-board{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:30px 22px;position:relative;z-index:2;height:100%;align-content:center}
+.gd-cell{aspect-ratio:1.25;border:1px solid rgba(88,223,180,.16);background:rgba(8,18,14,.8);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;color:#7fa698}
+.gd-cell.melee{border-color:rgba(232,182,98,.55);background:rgba(232,182,98,.12);color:#f1d79e}
+.gd-cell.range{border-color:rgba(88,223,180,.55);background:rgba(88,223,180,.10);color:#a5f2d8}
+.gd-cell.boss{border-color:rgba(224,101,78,.78);background:rgba(224,101,78,.16);color:#ffc1b1;font-weight:800}
+.gd-metric{display:grid;gap:13px;padding:28px;position:relative;z-index:2;align-content:center;height:100%}
+.gd-mrow{display:grid;grid-template-columns:96px 1fr 76px;gap:10px;align-items:center;font-size:12px;color:#d7e8e0}
+.gd-mrow b{font-family:var(--mono);color:#e8b662;text-align:right}
+.gd-track{height:11px;background:#10231b;border:1px solid #233a2f}
+.gd-track i{display:block;height:100%;background:linear-gradient(90deg,#1d7a56,#58dfb4)}
+.gd-track.gold i{background:linear-gradient(90deg,#8a651d,#e8b662)}
+.gd-big{font-family:var(--mono);font-size:22px;color:#e8b662;line-height:1.35;letter-spacing:.01em;margin:0 0 6px}
+.gd-eq{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:28px;position:relative;z-index:2;height:100%;align-content:center}
+.gd-term{border:1px solid #3a5a4a;background:rgba(10,25,19,.92);padding:11px 14px;font-family:var(--mono);font-size:12px;color:#dff2ea;text-align:center}
+.gd-op{color:#e8b662;font-size:18px}
+.gd-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:24px;position:relative;z-index:2;align-content:center;height:100%}
+.gd-mini{border:1px solid #2e4b3d;background:rgba(10,23,18,.88);padding:12px 14px;min-width:0}
+.gd-mini b{display:block;color:#58dfb4;font-size:13px;margin-bottom:5px}
+.gd-mini p{font-size:11.5px;line-height:1.65;color:#a8beb2;margin:0}
+.gd-mini.wide{grid-column:1/-1}
+.guide-foot{flex:none;display:flex;align-items:center;gap:12px;padding:9px 16px;min-height:44px;border-top:1px solid rgba(255,255,255,.07);background:#0a110e}
+.guide-cat{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#071410;background:#57d8ad;padding:4px 8px;font-weight:800;white-space:nowrap}
+.guide-stitle{font-size:13px;font-weight:700;color:#edf7f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34%}
+.guide-dots{display:flex;gap:4px;margin:0 auto;max-width:44%;overflow:hidden;align-items:center}
+.guide-dot{width:14px;height:5px;background:#22382d;border:0;padding:0;cursor:pointer;flex:none}
+.guide-dot.on{background:#58dfb4;width:28px}
+.guide-count{font-family:var(--mono);font-size:13px;color:#dbe9e2;margin-left:auto;white-space:nowrap}
+.guide-arrow{position:absolute;top:46%;z-index:6;width:36px;height:56px;border:1px solid rgba(255,255,255,.15);background:rgba(7,15,11,.72);color:#edf7f2;font-size:30px;line-height:1;cursor:pointer}
+.guide-arrow.prev{left:8px}.guide-arrow.next{right:8px}
+.guide-arrow:hover{background:#1d3a2e;color:#58dfb4}
+@media (max-width:900px){
+ .guide-modal{width:96vw;height:94vh}.guide-head{flex-wrap:wrap;gap:8px;padding:10px 12px 8px}.guide-title{font-size:21px}.guide-tabs{margin-left:0;order:4;width:100%;justify-content:center}.guide-tab{min-width:0;flex:1;padding:8px 10px 7px}.guide-tab small{display:none}.guide-note{font-size:10px;padding:6px 12px}
+ .guide-slide{grid-template-columns:1fr;overflow:auto;padding:16px;align-items:start;gap:14px}.gd-copy h2{font-size:20px}.gd-copy p{font-size:12.5px}.gd-art{height:250px;min-height:220px}.gd-big{font-size:17px}.guide-dots{display:none}.guide-stitle{max-width:50%}.lobby-foottext{display:none}.lobby-guide-btn{padding:7px 10px;font-size:12px}.lobby-enter{padding:7px 11px;font-size:12px}
+}
+
+.lobby-guide-btn{margin-left:auto}
+
+/* 玩法说明：官方 19 页原图（源图 1024² 纵向压扁存储，按 16:9 原比例拉回显示） */
+.guide-slide.guide-official{display:flex;align-items:center;justify-content:center;padding:0;gap:0;background:#050908;overflow:hidden}
+.guide-official-img{display:block;width:100%;height:100%;object-fit:fill;user-select:none}
+.guide-arrow{top:47%}
+@media (max-width:900px){
+ .guide-slide.guide-official{display:flex!important;align-items:center!important;padding:0!important;overflow:auto!important}
+ .guide-official-img{height:auto!important;aspect-ratio:16 / 9;object-fit:contain}
+}
+
+
+/* 玩法说明 / 大厅背景与音乐：安静的方形图标按钮 + 悬停提示；保留本站深绿 / 琥珀金 / 薄荷高亮 */
+.lobby-footer .lobby-guide-btn,.lobby-footer .lobby-bg-btn{position:relative;flex:0 0 auto;width:36px;height:36px;min-width:36px;padding:0!important;display:flex;align-items:center;justify-content:center;background:rgba(11,21,17,.88);border:1px solid rgba(232,182,98,.32);border-radius:2px;color:#e8b662;box-shadow:none;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease,color .15s ease}
+.lobby-footer .lobby-guide-btn svg,.lobby-footer .lobby-bg-btn svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.lobby-footer .lobby-guide-btn:hover,.lobby-footer .lobby-guide-btn:focus-visible,.lobby-footer .lobby-bg-btn:hover,.lobby-footer .lobby-bg-btn:focus-visible{color:#ffd991;border-color:rgba(232,182,98,.85);outline:none;transform:translateY(-1px);box-shadow:0 0 16px rgba(232,182,98,.15)}
+.lobby-footer .lobby-guide-btn::before,.lobby-footer .lobby-bg-btn::before{content:"";position:absolute;inset:-4px;pointer-events:none;opacity:0;transition:opacity .15s ease;background:
+ linear-gradient(#58dfb4,#58dfb4) left top/9px 2px no-repeat,linear-gradient(#58dfb4,#58dfb4) left top/2px 9px no-repeat,
+ linear-gradient(#58dfb4,#58dfb4) right top/9px 2px no-repeat,linear-gradient(#58dfb4,#58dfb4) right top/2px 9px no-repeat,
+ linear-gradient(#58dfb4,#58dfb4) left bottom/9px 2px no-repeat,linear-gradient(#58dfb4,#58dfb4) left bottom/2px 9px no-repeat,
+ linear-gradient(#58dfb4,#58dfb4) right bottom/9px 2px no-repeat,linear-gradient(#58dfb4,#58dfb4) right bottom/2px 9px no-repeat}
+.lobby-footer .lobby-guide-btn:hover::before,.lobby-footer .lobby-guide-btn:focus-visible::before,.lobby-footer .lobby-bg-btn:hover::before,.lobby-footer .lobby-bg-btn:focus-visible::before{opacity:1}
+.lobby-footer .lobby-guide-btn::after,.lobby-footer .lobby-bg-btn::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);padding:5px 10px;white-space:nowrap;background:#0c1612;border:1px solid rgba(232,182,98,.55);border-radius:2px;color:#f4ead9;font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.06em;box-shadow:0 6px 18px rgba(0,0,0,.45);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .14s ease,transform .14s ease,visibility .14s ease;z-index:20}
+.lobby-footer .lobby-guide-btn:hover::after,.lobby-footer .lobby-guide-btn:focus-visible::after,.lobby-footer .lobby-bg-btn:hover::after,.lobby-footer .lobby-bg-btn:focus-visible::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(max-width:900px){.lobby-footer .lobby-guide-btn,.lobby-footer .lobby-bg-btn{width:34px;height:34px;min-width:34px;padding:0!important}.lobby-footer .lobby-guide-btn svg,.lobby-footer .lobby-bg-btn svg{width:19px;height:19px}}
+/* 弹窗左右箭头：去掉方框底色，改成参考站那种干净细箭头 */
+.guide-arrow{background:transparent!important;border:0!important;color:#b9c7c0!important;font-family:var(--mono);font-size:38px!important;font-weight:300!important;width:46px!important;height:70px!important;padding:0!important;border-radius:3px;opacity:.88;transition:color .15s ease,background .15s ease,opacity .15s ease,transform .15s ease}
+.guide-arrow:hover{background:rgba(88,223,180,.07)!important;color:#58dfb4!important;opacity:1}
+.guide-arrow.prev{left:6px!important}.guide-arrow.next{right:6px!important}
+@media(max-width:900px){.lobby-footer .lobby-guide-btn,.lobby-footer .lobby-bg-btn{width:34px;height:34px;min-width:34px;padding:0!important}.lobby-footer .lobby-guide-btn,.lobby-footer .lobby-bg-btn svg{width:19px;height:19px}.guide-arrow{font-size:30px!important;width:36px!important;height:56px!important}}
+
+/* 玩法说明翻页箭头：参考站同感——粗线纯色大箭头，悬停只变薄荷绿并微放大，无底框 */
+.guide-arrow{top:50%!important;transform:translateY(-50%);width:56px!important;height:80px!important;display:flex!important;align-items:center;justify-content:center;padding:0!important;background:transparent!important;border:0!important;color:#aebcb6!important;font-size:0!important;opacity:.96;border-radius:0!important;transition:color .18s ease,transform .18s ease,filter .18s ease,opacity .18s ease!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.guide-arrow svg{display:block;width:30px;height:36px;fill:none;stroke:currentColor;stroke-width:2.15;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;overflow:visible}
+.guide-arrow:hover,.guide-arrow:focus-visible{background:transparent!important;color:#58dfb4!important;opacity:1;transform:translateY(-50%) scale(1.14);filter:drop-shadow(0 0 9px rgba(88,223,180,.28));outline:none}
+.guide-arrow:active{transform:translateY(-50%) scale(.98)}
+.guide-arrow.prev{left:14px!important}.guide-arrow.next{right:14px!important}
+@media (max-width:900px){.guide-arrow{width:44px!important;height:62px!important}.guide-arrow svg{width:24px;height:29px;stroke-width:2.2}.guide-arrow.prev{left:4px!important}.guide-arrow.next{right:4px!important}}
+
+/* 玩法说明：拦截滚轮用于翻页，避免背景页面滚动 */
+.guide-modal,.guide-stage{overscroll-behavior:contain}
+
+/* ===================== 大厅背景与音乐设置 ===================== */
+.lobby-footer .lobby-bg-btn{margin-left:auto}
+.lobby-footer .lobby-guide-btn{margin-left:0}
+.bg-mask{position:fixed;inset:0;z-index:260;background:rgba(3,6,5,.8);backdrop-filter:blur(4px)}
+.bg-mask[hidden],.bg-modal[hidden]{display:none!important}
+.bg-modal{position:fixed;z-index:262;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1020px,94vw);max-height:92vh;overflow:auto;background:#0d1310;border:1px solid #31483b;box-shadow:0 30px 90px rgba(0,0,0,.72);color:#e4ede8;font-family:var(--sans);overscroll-behavior:contain}
+.bg-modal::before{content:"";display:block;height:5px;background:repeating-linear-gradient(135deg,#8a651d 0 11px,#2a2417 11px 22px);opacity:.92}
+.bg-head{padding:16px 24px 8px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.bg-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#58dfb4;margin-bottom:5px}
+.bg-head h2{font-size:25px;margin:0;letter-spacing:.04em;color:#f4fbf7}
+.bg-close{flex:none;width:34px;height:34px;border:1px solid #3a5247;background:#101b15;color:#cfe4da;font-size:20px;line-height:1;cursor:pointer;border-radius:2px}
+.bg-close:hover{border-color:#e8b662;color:#fff}
+.bg-body{padding:6px 24px 14px}
+.bg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 16px}
+.bg-card{position:relative;text-align:left;border:1px solid #2a4035;background:#111914;padding:0;cursor:pointer;color:#dce8e2;overflow:hidden;font-family:var(--sans);transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+.bg-card:hover{border-color:#58dfb4;transform:translateY(-1px)}
+.bg-card:focus-visible{outline:2px solid #58dfb4;outline-offset:2px}
+.bg-card.on{border-color:#e8b662;box-shadow:0 0 0 2px rgba(232,182,98,.3)}
+.bg-thumb{display:block;width:100%;aspect-ratio:16/8;background-size:cover;background-position:center;filter:saturate(.96)}
+.bg-card-txt{padding:8px 10px 9px}
+.bg-card b{display:block;font-size:14px;color:#f2faf6}
+.bg-card small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#829d90;margin-top:2px}
+.bg-card.on .bg-card-txt b{color:#ffe7b3}
+.bg-card-check{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;background:#58dfb4;color:#06130e;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.bg-card.on .bg-card-check{display:flex}
+.bg-options{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:8px 0 13px;border-top:1px solid rgba(255,255,255,.06)}
+.bg-check{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#cbdcd4;cursor:pointer;user-select:none}
+.bg-check input{accent-color:#e8b662;width:15px;height:15px}
+.bg-music{border:1px solid #2a4035;background:#101813;padding:14px 16px 15px;margin-bottom:13px}
+.bg-music-head{display:flex;align-items:baseline;gap:10px;margin-bottom:11px}
+.bg-music-head b{font-size:16px;color:#eaf6f0;letter-spacing:.04em}
+.bg-music-head small{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:#e8b662}
+.bg-track{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bg-track-name{font-size:13px;color:#e4eee9;display:flex;align-items:center;gap:7px;margin-right:auto}
+.bg-track-name i{color:#e8b662;font-style:normal;font-size:16px}
+.bg-btn-toggle{border:1px solid #3b5849;background:#16251d;color:#e4eee9;padding:7px 12px;cursor:pointer;font-family:var(--sans);font-size:12px;border-radius:2px}
+.bg-btn-toggle:hover,.bg-btn-toggle:focus-visible{border-color:#58dfb4;color:#fff;outline:none}
+.bg-slider-wrap{display:flex;align-items:center;gap:7px;font-size:11px;color:#9bb3a6;white-space:nowrap}
+.bg-slider-wrap input{accent-color:#58dfb4;width:110px}
+.bg-state{font-family:var(--mono);font-size:10px;color:#58dfb4;min-width:56px;text-align:right;white-space:nowrap}
+.bg-note{font-size:11.5px;line-height:1.7;color:#92a79c;display:flex;gap:7px}
+.bg-note i{color:#58dfb4;font-style:normal;flex:none}
+.bg-foot{display:flex;justify-content:flex-end;padding:12px 24px 16px;border-top:1px solid rgba(255,255,255,.06)}
+.bg-done{border:1px solid #58dfb4;background:#58dfb4;color:#06130e;font-weight:800;font-size:13px;padding:8px 24px;cursor:pointer;border-radius:2px;font-family:var(--sans)}
+.bg-done:hover,.bg-done:focus-visible{filter:brightness(1.1);outline:none}
+/* 动态效果：进入大厅时背景缓慢呼吸；关掉动态或系统减少动效时静止 */
+#viewLobby.lobby-motion .lobby-cover{animation:lobbyCoverIn 1.1s ease both,lobbyDrift 26s ease-in-out 1.2s infinite alternate}
+@keyframes lobbyDrift{from{transform:scale(1)}to{transform:scale(1.035)}}
+@media (prefers-reduced-motion:reduce){#viewLobby.lobby-motion .lobby-cover{animation:lobbyCoverIn 1.1s ease both!important}}
+@media(max-width:640px){.bg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bg-body{padding:4px 14px 10px}.bg-head{padding:14px 16px 4px}.bg-head h2{font-size:20px}.bg-foot{padding:10px 16px 14px}.bg-track-name{width:100%;margin-right:0}.bg-slider-wrap input{width:90px}}
+
+/* ===================== 大厅动态氛围：云层漂移 + 上升粒子 + 雷达扫描（由“动态效果”开关统一控制） ===================== */
+.lobby-fx{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.lobby-clouds{position:absolute;inset:-8%;background:radial-gradient(ellipse at 30% 35%,rgba(220,80,55,.24),transparent 42%),radial-gradient(ellipse at 72% 48%,rgba(232,182,98,.16),transparent 45%),radial-gradient(ellipse at 55% 10%,rgba(88,223,180,.09),transparent 40%);filter:blur(8px);opacity:.92;mix-blend-mode:screen;will-change:transform}
+.lobby-motion .lobby-clouds{animation:lobbyClouds 28s ease-in-out infinite alternate}
+@keyframes lobbyClouds{from{transform:translate3d(-1.6%,.4%,0) scale(1)}to{transform:translate3d(1.6%,-.8%,0) scale(1.06)}}
+.lobby-radar{position:absolute;left:50%;top:42%;width:min(72vw,780px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:.58;filter:drop-shadow(0 0 14px rgba(232,182,98,.14));will-change:transform}
+.lobby-radar svg{display:block;width:100%;height:100%;overflow:visible}
+.lr-sweep{transform-origin:300px 300px}
+.lobby-motion .lr-sweep{animation:lrSpin 8.5s linear infinite}
+@keyframes lrSpin{to{transform:rotate(360deg)}}
+.lr-blip{filter:drop-shadow(0 0 5px rgba(232,182,98,.9));opacity:.25}
+.lobby-motion .lr-blip{animation:lrBlip 3.2s ease-in-out infinite}
+.lobby-motion .lr-blip.b2{animation-delay:1.1s}.lobby-motion .lr-blip.b3{animation-delay:2.2s}
+@keyframes lrBlip{0%,100%{opacity:.2}45%{opacity:.95}}
+.lobby-particles{position:absolute;inset:0;overflow:hidden}
+.lobby-particles span{position:absolute;left:var(--x);bottom:-12px;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:0 0 5px var(--c);opacity:0;will-change:transform,opacity}
+.lobby-motion .lobby-particles span{animation:lobbyParticle var(--d) linear var(--dl) infinite}
+@keyframes lobbyParticle{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}10%{opacity:var(--o)}72%{opacity:var(--o)}100%{transform:translate3d(var(--dx),-104vh,0) scale(1.12);opacity:0}}
+.lobby-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 42%,transparent 36%,rgba(4,3,2,.46) 100%);mix-blend-mode:soft-light;opacity:.85}
+@media (prefers-reduced-motion:reduce){
+ #viewLobby.lobby-motion .lobby-cover{animation:lobbyCoverIn 1.1s ease both!important}
+ .lobby-motion .lobby-clouds,.lobby-motion .lr-sweep,.lobby-motion .lr-blip,.lobby-motion .lobby-particles span{animation:none!important}
+ .lobby-particles span{opacity:0!important}
+}
+
+/* ===================== 图鉴 · 全盟约联系图谱 ===================== */
+.cgraph-shell{border:1px solid #20372c;background:linear-gradient(180deg,#0b140f,#07100c);padding:11px 13px 13px;border-radius:2px}
+.cgraph-top{margin-bottom:9px}
+.cgraph-chips{display:flex;flex-wrap:wrap;gap:5px}
+.cg-chip{border:1px solid #263f33;background:#0c1712;color:#a7beb1;font-size:11.5px;padding:4px 9px;border-radius:2px;cursor:pointer;font-family:var(--sans);line-height:1.45;transition:border-color .15s ease,color .15s ease,background .15s ease}
+.cg-chip:hover{border-color:#58dfb4;color:#e7faf3}
+.cg-chip.on{border-color:#58dfb4;background:rgba(88,223,180,.15);color:#d9fff2;font-weight:800;box-shadow:0 0 12px rgba(88,223,180,.12)}
+.cgraph-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:14px;align-items:start}
+.cgraph-left{min-width:0}
+.cgraph-titlebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:5px}
+.cgraph-title{font-size:15px;font-weight:800;color:#eff9f4;letter-spacing:.02em}
+.cgraph-stat{font-family:var(--mono);font-size:10px;color:#8fa99c}
+.cgraph-legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:11px;color:#9ab2a5;padding:2px 0 4px}
+.cg-legend-item{display:inline-flex;align-items:center;gap:6px}
+.cg-legend-line{display:inline-block;width:28px;height:2px;background:#a6b9af;opacity:.7}
+.cg-legend-line.aff{background:#e8b662;opacity:.95}
+.cgraph-hint{font-size:10.5px;color:#819d8f;line-height:1.55;padding:0 0 6px}
+.cgraph-canvas{border:1px solid #1e352a;background:radial-gradient(circle at 50% 50%,rgba(28,58,45,.44),rgba(5,12,9,.94) 70%),repeating-linear-gradient(0deg,rgba(88,223,180,.032) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,rgba(88,223,180,.032) 0 1px,transparent 1px 24px);overflow-x:auto}
+.cgraph-canvas svg{display:block;width:100%;height:auto;max-height:675px}
+.cg-edge{stroke:#a9beb3;stroke-width:1.15;opacity:.36;transition:opacity .15s ease,stroke .15s ease,stroke-width .15s ease;pointer-events:none}
+.cg-edge.aff{stroke:#e8b662;opacity:.64;stroke-width:1.2}
+.cg-edge.on{stroke:#58dfb4;opacity:.96;stroke-width:2.2;filter:drop-shadow(0 0 3px rgba(88,223,180,.55))}
+.cg-edge-hit{stroke:transparent;stroke-width:12;cursor:pointer;pointer-events:stroke}
+.cgraph-canvas.has-sel .cg-edge:not(.on){opacity:.055}
+.cg-node{cursor:pointer;outline:none}
+.cg-node circle{fill:#0e1d16;stroke:#456c59;stroke-width:1.4;transition:fill .15s ease,stroke .15s ease,filter .15s ease}
+.cg-node.core circle{stroke:#c9a057;fill:#192016}
+.cg-node.aff circle{stroke:#3e7c68;fill:#0e1d19}
+.cg-node text{fill:#dcece4;font-size:11.5px;font-weight:700;text-anchor:middle;pointer-events:none;user-select:none;font-family:var(--sans)}
+.cg-node:hover circle,.cg-node:focus-visible circle{stroke:#58dfb4;stroke-width:2.1;filter:drop-shadow(0 0 8px rgba(88,223,180,.5))}
+.cg-node.on circle{fill:#1b3527;stroke:#58dfb4;stroke-width:2.5;filter:drop-shadow(0 0 12px rgba(88,223,180,.55))}
+.cg-node.on text{fill:#f6fffb}
+.cg-node .cg-node-pulse{fill:none;stroke:#58dfb4;stroke-width:1;opacity:0;pointer-events:none}
+.cg-node.on .cg-node-pulse{opacity:.55;animation:cgPulse 2.1s ease-out infinite}
+.cgraph-canvas.has-sel .cg-node:not(.on):not(.near){opacity:.3}
+@keyframes cgPulse{0%{r:27;opacity:.55}100%{r:45;opacity:0}}
+.cgraph-detail{border:1px solid #1e352a;background:#09130e;max-height:675px;display:flex;flex-direction:column;min-width:0}
+.cgraph-dhead{flex:none;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;font-weight:800;color:#dff4ea;display:flex;align-items:center;gap:8px}
+.cgraph-dhead small{font-family:var(--mono);font-size:9px;color:#e8b662;font-weight:400;margin-left:auto;white-space:nowrap}
+.cgraph-list{overflow:auto;padding:8px;display:flex;flex-direction:column;gap:7px;scrollbar-width:thin}
+.cg-card{text-align:left;border:1px solid #213c2f;background:#0d1913;padding:8px 10px;cursor:pointer;color:#dcece4;font-family:var(--sans);display:block;width:100%;transition:border-color .15s ease,background .15s ease}
+.cg-card:hover{border-color:#4c8a72;background:#10211a}
+.cg-card.on{border-color:#58dfb4;background:#10261d;box-shadow:0 0 0 1px rgba(88,223,180,.22)}
+.cg-card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.cg-card-pair{font-size:12.5px;font-weight:800;color:#eaf9f2}
+.cg-card-kind{font-size:9px;font-family:var(--mono);color:#8da99c;border:1px solid #2a4638;padding:1px 4px}
+.cg-card-kind.aff{color:#e8b662;border-color:rgba(232,182,98,.35)}
+.cg-card-op{font-size:10.5px;color:#9db7aa;line-height:1.55;margin-top:3px;word-break:break-word}
+.cg-card-op b{color:#d7eee3;font-weight:700;margin-right:4px}
+.cg-empty{padding:22px 12px;color:#8ca699;font-size:12px;line-height:1.8;text-align:center}
+@media(max-width:980px){.cgraph-layout{grid-template-columns:1fr}.cgraph-detail{max-height:360px}}
+@media(max-width:680px){.cgraph-shell{padding:8px}.cg-chip{font-size:10.5px;padding:3px 7px}.cgraph-canvas svg{min-width:720px}.cgraph-detail{max-height:330px}}
+
+/* ===================== 关系图谱 · 局部重排 + 舒适居中卡片 + 柔和过渡 ===================== */
+.cg-title-ic{display:inline-block;margin-right:5px;color:#58dfb4;font-family:var(--mono);font-size:14px;transform:translateY(-1px)}
+.cgraph-canvas.is-local .cg-edge:not(.on){opacity:.30}
+.cgraph-canvas.is-local .cg-edge.aff:not(.on){opacity:.56}
+.cgraph-canvas.is-pair .cg-edge.on{stroke-width:2.4}
+.cg-node.center circle:not(.cg-node-pulse){fill:#163326;stroke:#58dfb4;stroke-width:2.8;filter:drop-shadow(0 0 16px rgba(88,223,180,.55))}
+.cg-node.center text{fill:#f6fffb;letter-spacing:.02em}
+.cg-node.near:not(.center) circle:not(.cg-node-pulse){fill:#0f2019}
+.cg-node .cg-node-pulse{animation:none}
+.cg-node.center .cg-node-pulse{opacity:.55;animation:cgPulse 2.3s ease-out infinite}
+.cgraph-canvas.is-pair .cg-node circle:not(.cg-node-pulse){stroke:#58dfb4;stroke-width:2.2;filter:drop-shadow(0 0 10px rgba(88,223,180,.45))}
+.cgraph-canvas.is-pair .cg-node text{fill:#f5fffa}
+.cgraph-canvas svg{animation:cgStageIn .42s cubic-bezier(.22,.85,.3,1) backwards}
+@keyframes cgStageIn{from{opacity:.18;transform:scale(.975)}to{opacity:1;transform:none}}
+.cgraph-canvas .cg-node{transform-box:fill-box;transform-origin:center;animation:cgNodeIn .48s cubic-bezier(.2,.85,.3,1) backwards;animation-delay:calc(var(--ni,0) * 26ms)}
+@keyframes cgNodeIn{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:scale(1)}}
+.cgraph-detail{animation:cgPanelIn .38s cubic-bezier(.22,.85,.3,1) backwards}
+@keyframes cgPanelIn{from{opacity:.25;transform:translateX(10px)}to{opacity:1;transform:none}}
+.cgraph-list{gap:9px;padding:10px 10px 12px}
+.cg-card{text-align:center;border:1px solid #2b4a3a;background:linear-gradient(180deg,#0f2018,#0b1711);padding:13px 14px 14px;border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,.12);transition:border-color .22s ease,background .22s ease,transform .22s ease,box-shadow .22s ease;animation:cgCardIn .42s cubic-bezier(.22,.85,.3,1) backwards;animation-delay:calc(var(--ci,0) * 24ms)}
+@keyframes cgCardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cg-card:hover{border-color:#5b9e84;background:linear-gradient(180deg,#11261d,#0c1b14);transform:translateY(-1px);box-shadow:0 5px 16px rgba(0,0,0,.2)}
+.cg-card.on{border-color:#58dfb4;background:linear-gradient(180deg,#112a20,#0d1d15);box-shadow:0 0 0 1px rgba(88,223,180,.2),0 5px 18px rgba(0,0,0,.18)}
+.cg-card-pair{text-align:center;font-size:13px;font-weight:800;color:#f3ead8;letter-spacing:.03em;line-height:1.5}
+.cg-arrow{color:#e8b662;font-weight:400;padding:0 2px}
+.cg-card-op{text-align:center;margin-top:9px;line-height:1.5}
+.cg-op-link{appearance:none;background:none;border:0;border-bottom:1px dotted rgba(88,223,180,.48);padding:0 0 1px;color:#58dfb4;font:800 13px/1.5 var(--sans);cursor:pointer;transition:color .18s ease,border-color .18s ease,text-shadow .18s ease}
+.cg-op-link:hover,.cg-op-link:focus-visible{color:#ecfff7;border-bottom-color:#ecfff7;text-shadow:0 0 8px rgba(88,223,180,.45);outline:none}
+.cg-op-grade{color:#d3e1da;font-size:11.5px;margin-left:5px;white-space:nowrap}
+.cg-card-eff{text-align:center;margin:5px auto 0;max-width:330px;color:#b6c9be;font-size:11.5px;line-height:1.78;letter-spacing:.01em}
+.cg-eff-line{display:block}
+.cg-eff-line+.cg-eff-line{margin-top:2px;color:#a8bdb1;font-size:11px}
+.cg-bond{color:#e8b662;font-weight:700;letter-spacing:.01em}
+.cg-card-opsep{border-top:1px dashed rgba(255,255,255,.12);margin:11px auto 2px;width:72%}
+.cg-chip{transition:border-color .2s ease,color .2s ease,background .2s ease,box-shadow .2s ease,transform .2s ease}
+.cg-chip:hover{transform:translateY(-1px)}
+.cg-chip.on{box-shadow:0 0 15px rgba(88,223,180,.17)}
+@media(max-width:680px){.cg-card-eff{max-width:none;font-size:11px}.cgraph-detail{max-height:380px}}
+@media (prefers-reduced-motion:reduce){.cgraph-canvas svg,.cgraph-canvas .cg-node,.cgraph-detail,.cg-card{animation:none!important}}
+
+/* ===================== 关系图谱终版：固定全景 · 原地柔和聚光 · 干员卡片直进图鉴 ===================== */
+.cgraph-canvas svg,.cgraph-canvas .cg-node,.cgraph-detail,.cg-card{animation:none!important}
+.cg-edge{stroke:#a9beb3;stroke-width:1.15;opacity:.34;transition:stroke .36s ease,stroke-width .36s ease,opacity .36s ease,filter .36s ease;pointer-events:none}
+.cg-edge.aff{stroke:#e8b662;opacity:.60;stroke-width:1.2}
+.cg-edge.on{stroke:#58dfb4;opacity:.96;stroke-width:2.1;filter:drop-shadow(0 0 3px rgba(88,223,180,.5))}
+.cgraph-canvas.has-sel .cg-edge:not(.on){opacity:.075}
+.cgraph-canvas.has-sel .cg-edge.aff:not(.on){opacity:.10}
+.cg-node{transition:opacity .36s ease}
+.cg-node circle:not(.cg-node-pulse){transition:fill .36s ease,stroke .36s ease,stroke-width .36s ease,filter .36s ease}
+.cg-node text{transition:fill .3s ease}
+.cg-node .cg-node-pulse{display:none}
+.cg-node:hover circle:not(.cg-node-pulse),.cg-node:focus-visible circle:not(.cg-node-pulse){stroke:#7ceac4;stroke-width:2;filter:drop-shadow(0 0 9px rgba(88,223,180,.38))}
+.cg-node.near circle:not(.cg-node-pulse){stroke:#70bca0;fill:#12261d}
+.cg-node.on circle:not(.cg-node-pulse){fill:#163326;stroke:#58dfb4;stroke-width:2.6;filter:drop-shadow(0 0 14px rgba(88,223,180,.55))}
+.cg-node.on text{fill:#f6fffb}
+.cgraph-canvas.has-sel .cg-node:not(.on):not(.near){opacity:.24}
+.cgraph-canvas.has-sel .cg-node.near{opacity:.96}
+.cgraph-canvas.has-sel .cg-node.on{opacity:1}
+.cgraph-canvas.is-local,.cgraph-canvas.is-pair{}
+.cgraph-detail{transition:opacity .24s ease}
+.cgraph-list{gap:10px;padding:10px 10px 12px}
+.cg-card{appearance:none;display:block;width:100%;text-align:center;border:1px solid #2b4a3a;background:linear-gradient(180deg,#0f2119,#0b1711);padding:13px 14px 11px;border-radius:2px;cursor:pointer;color:#dcece4;font-family:var(--sans);box-shadow:0 2px 0 rgba(0,0,0,.1);transition:border-color .26s ease,background .26s ease,transform .26s cubic-bezier(.22,.85,.3,1),box-shadow .26s ease}
+.cg-card:hover,.cg-card:focus-visible{border-color:#5fa58b;background:linear-gradient(180deg,#12291f,#0d1d15);transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.22);outline:none}
+.cg-card:active{transform:translateY(0) scale(.995)}
+.cg-card-pair{text-align:center;font-size:13px;font-weight:800;color:#f3ead8;letter-spacing:.03em;line-height:1.5}
+.cg-card-op{text-align:center;margin-top:8px;line-height:1.5}
+.cg-op-name{color:#58dfb4;font-weight:800;font-size:13.5px;border-bottom:1px dotted rgba(88,223,180,.5);padding-bottom:1px}
+.cg-card:hover .cg-op-name{color:#b4ffe6;border-bottom-color:#b4ffe6}
+.cg-op-grade{color:#d3e1da;font-size:11.5px;margin-left:5px;white-space:nowrap}
+.cg-card-eff{text-align:center;margin:6px auto 0;max-width:330px;color:#b6c9be;font-size:11.5px;line-height:1.8;letter-spacing:.01em}
+.cg-card-go{margin-top:9px;font-size:10px;letter-spacing:.06em;color:#7f9e90;transition:color .24s ease,opacity .24s ease;opacity:.72}
+.cg-card-go span{display:inline-block;margin-left:3px;transition:transform .24s ease}
+.cg-card:hover .cg-card-go{color:#58dfb4;opacity:1}
+.cg-card:hover .cg-card-go span{transform:translateX(3px)}
+.cg-chip{transition:border-color .22s ease,color .22s ease,background .22s ease,box-shadow .22s ease}
+.cg-chip:hover{border-color:#72c7a8}
+.cg-chip.on{box-shadow:0 0 14px rgba(88,223,180,.15)}
+.cgraph-hint{transition:color .25s ease}
+@media(max-width:680px){.cg-card-eff{max-width:none;font-size:11px}.cgraph-detail{max-height:380px}}
+@media (prefers-reduced-motion:reduce){.cg-edge,.cg-node,.cg-node circle,.cg-node text,.cg-card,.cg-card-go,.cg-card-go span,.cg-chip{transition:none!important}}
+
+/* ===================== 关系图谱：全部盟约全景页 + 单盟约独立详情页 + 干员图鉴浮窗 ===================== */
+.cgraph-overview-page .cg-edge{stroke:#a9beb3;stroke-width:1.15;opacity:.34;transition:stroke .32s ease,opacity .32s ease,filter .32s ease;pointer-events:none}
+.cgraph-overview-page .cg-edge.aff{stroke:#e8b662;opacity:.60;stroke-width:1.2}
+.cgraph-canvas.is-bond .cg-edge{stroke:#a9beb3;stroke-width:1.15;opacity:.38;pointer-events:none;transition:stroke .32s ease,opacity .32s ease,stroke-width .32s ease,filter .32s ease}
+.cgraph-canvas.is-bond .cg-edge.aff{stroke:#e8b662;opacity:.68;stroke-width:1.25}
+.cgraph-canvas.is-bond .cg-edge.on{stroke:#58dfb4;opacity:.95;stroke-width:2.15;filter:drop-shadow(0 0 3px rgba(88,223,180,.45))}
+.cgraph-canvas.is-overview .cg-edge.on{stroke:#a9beb3;opacity:.34;stroke-width:1.15;filter:none}
+.cgraph-canvas.is-overview .cg-edge.aff.on{stroke:#e8b662;opacity:.60;stroke-width:1.2}
+.cg-node{transition:opacity .28s ease}
+.cg-node circle{transition:fill .28s ease,stroke .28s ease,stroke-width .28s ease,filter .28s ease}
+.cg-node text{transition:fill .26s ease}
+.cg-node:hover circle,.cg-node:focus-visible circle{stroke:#7ceac4;stroke-width:2.05;filter:drop-shadow(0 0 10px rgba(88,223,180,.4))}
+.cg-node.on circle{fill:#1b3a2a;stroke:#58dfb4;stroke-width:2.7;filter:drop-shadow(0 0 16px rgba(88,223,180,.5))}
+.cg-node.on text{fill:#f5fffa}
+.cgraph-back{appearance:none;display:inline-flex;align-items:center;gap:4px;margin-right:10px;border:1px solid #2b4a3a;background:#0e1b15;color:#a9c9ba;font:700 11.5px/1.5 var(--sans);padding:4px 10px;border-radius:2px;cursor:pointer;vertical-align:1px;transition:border-color .22s ease,color .22s ease,background .22s ease,transform .22s ease}
+.cgraph-back:hover,.cgraph-back:focus-visible{border-color:#58dfb4;color:#edfff8;background:#12261d;transform:translateX(-2px);outline:none}
+.cgraph-detail-page .cgraph-title{display:flex;align-items:center}
+.cgraph-shell{transition:opacity .26s ease}
+.cgraph-overview-page,.cgraph-detail-page{animation:cgPageIn .26s ease backwards}
+@keyframes cgPageIn{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:none}}
+.cgraph-detail svg,.cgraph-detail .cg-node,.cgraph-detail .cg-card{animation:none!important}
+.cgraph-list{gap:10px;padding:10px 10px 13px}
+.cg-group{display:flex;flex-direction:column;gap:9px}
+.cg-group+.cg-group{margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.cg-group-title{font-size:11px;font-weight:800;letter-spacing:.08em;color:#8eb3a1;text-align:center;padding:2px 0 1px;display:flex;align-items:center;justify-content:center;gap:7px}
+.cg-group-title:before,.cg-group-title:after{content:"";width:24px;height:1px;background:rgba(142,179,161,.35)}
+.cg-group-title small{font-family:var(--mono);font-size:9px;color:#e8b662;font-weight:400;letter-spacing:0}
+.cgraph-detail .cg-card{cursor:pointer}
+.cgraph-detail .cg-card:active{transform:translateY(0) scale(.994)}
+.cgraph-detail-page .cgraph-hint{color:#8da99c}
+@media (prefers-reduced-motion:reduce){.cgraph-overview-page,.cgraph-detail-page,.cg-edge,.cg-node,.cg-node circle,.cg-node text,.cg-card,.cg-card-go,.cg-card-go span,.cg-chip,.cgraph-back{animation:none!important;transition:none!important}}
+@media(max-width:680px){.cgraph-back{font-size:10.5px;padding:3px 7px;margin-right:6px}}
+
+.cgraph-back,.cg-chip{scroll-margin-top:92px}
+
+.cg-edge-hit{stroke:transparent;stroke-width:14;fill:none;cursor:pointer;pointer-events:stroke}
+.cg-edge-hit:hover+.cg-edge{stroke:#7ceac4!important;opacity:.95!important;stroke-width:2.15!important;filter:drop-shadow(0 0 4px rgba(88,223,180,.55))!important}
+.cgraph-canvas.is-overview:not(.has-sel) .cg-edge.on{stroke:#a9beb3;opacity:.34;stroke-width:1.15;filter:none}
+.cgraph-canvas.is-overview:not(.has-sel) .cg-edge.aff.on{stroke:#e8b662;opacity:.60;stroke-width:1.2}
+.cgraph-canvas.is-overview.has-sel .cg-edge:not(.on){opacity:.07}
+.cgraph-canvas.is-overview.has-sel .cg-edge.aff:not(.on){opacity:.09}
+.cgraph-canvas.is-overview.has-sel .cg-edge.on{stroke:#58dfb4;opacity:.96;stroke-width:2.2;filter:drop-shadow(0 0 4px rgba(88,223,180,.5))}
+.cgraph-canvas.is-bond.has-sel .cg-edge:not(.on){opacity:.07}
+.cgraph-canvas.is-bond.has-sel .cg-edge.aff:not(.on){opacity:.09}
+.cgraph-canvas.is-bond.has-sel .cg-edge.on{stroke:#58dfb4;opacity:.96;stroke-width:2.2;filter:drop-shadow(0 0 4px rgba(88,223,180,.5))}
+.cgraph-canvas.has-sel .cg-node:not(.on):not(.near){opacity:.24}
+.cg-node.near:not(.on) circle{fill:#132a20;stroke:#70c9a9;stroke-width:1.95;filter:drop-shadow(0 0 8px rgba(88,223,180,.32))}
+.cg-node.near:not(.on) text{fill:#e8fff7}
+@media (prefers-reduced-motion:reduce){.cg-edge-hit+.cg-edge{}
+}
+
+/* ===================== 全景页：节点原地聚光（保留图2效果+顶部标签高亮图3） ===================== */
+.cgraph-canvas.is-overview.has-sel .cg-edge:not(.on){opacity:.065}
+.cgraph-canvas.is-overview.has-sel .cg-edge.aff:not(.on){opacity:.085}
+.cgraph-canvas.is-overview.has-sel .cg-edge.on{stroke:#58dfb4;opacity:.96;stroke-width:2.15;filter:drop-shadow(0 0 4px rgba(88,223,180,.5))}
+.cgraph-canvas.is-overview.spot-sel .cg-node.on circle{fill:#1b3a2a;stroke:#58dfb4;stroke-width:2.7;filter:drop-shadow(0 0 15px rgba(88,223,180,.55))}
+.cgraph-canvas.is-overview.spot-sel .cg-node.near:not(.on) circle{fill:#132a20;stroke:#70c9a9;stroke-width:1.95;filter:drop-shadow(0 0 8px rgba(88,223,180,.32))}
+.cgraph-canvas.is-overview.spot-sel .cg-node.near:not(.on) text{fill:#e8fff7}
+.cgraph-canvas.is-overview.has-sel:not(.spot-sel) .cg-node.near:not(.on) circle{fill:#132a20;stroke:#70c9a9;stroke-width:1.95;filter:drop-shadow(0 0 8px rgba(88,223,180,.32))}
+.cgraph-canvas.is-overview.has-sel .cg-node:not(.on):not(.near){opacity:.24}
+.cgraph-canvas.is-overview.has-sel .cg-node.near{opacity:.96}
+.cgraph-canvas.is-overview.has-sel .cg-node.on{opacity:1}
 </style>
 </head>
 <body>
@@ -1843,7 +2238,7 @@ html[data-theme="ursus"] .lobby-pacts img:hover{opacity:1!important;filter:none!
     <button class="tab" id="tabAegir" type="button" role="tab">阿戈尔计算器</button>
     <button class="tab" id="tabTier" type="button" role="tab">夯拉榜</button>
   </div>
-  <span class="ver" id="ver">序列Ⅰ · v1.1.1</span>
+  <span class="ver" id="ver">序列Ⅰ · v1.1.2</span>
   <button class="themebtn" id="themeBtn" type="button">主题：卫戍终端</button>
 </header>
 <div class="pass-pet" id="passPet" role="button" tabindex="0" aria-label="个人通行证桌宠：按住拖动可挪位置，点击修改通行证" title="按住拖动挪位置 · 点击修改通行证"><div class="pass-pet-inner" id="passPetInner"></div></div>
@@ -2004,14 +2399,82 @@ html[data-theme="ursus"] .lobby-pacts img:hover{opacity:1!important;filter:none!
 <div class="lobby" id="viewLobby" hidden role="region" aria-label="卫戍协议规程 · 第一版本大厅">
   <img class="lobby-cover" id="lobbyCover" alt="卫戍协议：规程 第一版本主视觉">
   <div class="lobby-shade" aria-hidden="true"></div>
+  <div class="lobby-fx" id="lobbyFx" aria-hidden="true">
+    <div class="lobby-clouds"></div>
+    <div class="lobby-radar">
+      <svg viewBox="0 0 600 600" aria-hidden="true">
+        <defs>
+          <radialGradient id="lrGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e8b662" stop-opacity=".10"/><stop offset=".55" stop-color="#e8b662" stop-opacity=".035"/><stop offset="1" stop-color="#e8b662" stop-opacity="0"/></radialGradient>
+          <linearGradient id="lrBeamG" gradientUnits="userSpaceOnUse" x1="300" y1="300" x2="520" y2="110"><stop offset="0" stop-color="#58dfb4" stop-opacity=".30"/><stop offset="1" stop-color="#58dfb4" stop-opacity="0"/></linearGradient>
+        </defs>
+        <circle cx="300" cy="300" r="288" fill="url(#lrGlow)"/>
+        <g fill="none" stroke="#e8b662">
+          <circle cx="300" cy="300" r="283" stroke-opacity=".30" stroke-width="10" stroke-dasharray="1 9"/>
+          <circle cx="300" cy="300" r="286" stroke-opacity=".32" stroke-width=".8"/>
+          <circle cx="300" cy="300" r="225" stroke-opacity=".22" stroke-width=".9"/>
+          <circle cx="300" cy="300" r="170" stroke-opacity=".34" stroke-width="1" stroke-dasharray="11 7"/>
+          <circle cx="300" cy="300" r="110" stroke-opacity=".30" stroke-width=".9"/>
+          <circle cx="300" cy="300" r="52" stroke-opacity=".48" stroke-width="1.1"/>
+          <path d="M300 8V592M8 300H592" stroke-opacity=".16" stroke-width=".8"/>
+          <path d="M92 92L508 508M508 92L92 508" stroke-opacity=".07" stroke-width=".8"/>
+        </g>
+        <path d="M300 8V44M300 556V592M8 300H44M556 300H592" stroke="#e8b662" stroke-opacity=".55" stroke-width="1.3"/>
+        <g class="lr-sweep"><path d="M300 300 L300 15 A285 285 0 0 1 547 157.5 Z" fill="url(#lrBeamG)" opacity=".85"/><path d="M300 300 L300 15" stroke="#e8b662" stroke-opacity=".58" stroke-width="1.15"/></g>
+        <circle cx="300" cy="300" r="3.6" fill="#e8b662" opacity=".75"/>
+        <g fill="#e8b662"><circle class="lr-blip b1" cx="418" cy="176" r="3.2"/><circle class="lr-blip b2" cx="203" cy="391" r="2.6"/><circle class="lr-blip b3" cx="357" cy="438" r="2.2"/></g>
+      </svg>
+    </div>
+    <div class="lobby-particles" id="lobbyParticles"></div>
+    <div class="lobby-scan"></div>
+  </div>
   <div class="lobby-tagline">卫戍协议 · 规程 <b>序列Ⅰ · 第一版本大厅</b></div>
   <div class="lobby-lineup" id="lobbyLineup" aria-hidden="true"></div>
   <div class="lobby-footer">
     <div class="lobby-pacts" id="lobbyPacts" aria-hidden="true"></div>
     <div class="lobby-foottext"><b>阵容 · 策略 · 盟约查询</b><span>伤害计算 · 叠层计算 · 图鉴 · 阿戈尔计算器 · 夯拉榜，都在终端里等你</span></div>
+    <button type="button" class="lobby-bg-btn" id="lobbyBgBtn" data-tip="大厅背景与音乐" aria-label="大厅背景与音乐" title="大厅背景与音乐"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="1"/><circle cx="8.2" cy="9.5" r="1.4"/><path d="M4 17l5.2-5 4 3.6 2.6-2.2L20 17"/></svg></button>
+    <button type="button" class="lobby-guide-btn" id="lobbyGuide" data-tip="玩法说明" aria-label="玩法说明" title="玩法说明"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.6c2.8-.7 5.3-.3 7 1.2v12c-1.7-1.5-4.2-1.9-7-1.2z"/><path d="M21 5.6c-2.8-.7-5.3-.3-7 1.2v12c1.7-1.5 4.2-1.9 7-1.2z"/><path d="M12 6.8v12"/></svg></button>
     <button type="button" class="lobby-enter" id="lobbyEnter">进入终端 →</button>
   </div>
 </div>
+<div class="guide-mask" id="guideMask" hidden></div>
+<div class="guide-modal" id="guideModal" hidden role="dialog" aria-modal="true" aria-label="玩法说明">
+  <div class="guide-head">
+    <div class="guide-head-left"><div class="guide-kicker">HOW TO PLAY // STRONGHOLD PROTOCOL</div><div class="guide-title">玩法说明</div></div>
+    <div class="guide-tabs" id="guideTabs" role="tablist" aria-label="玩法说明分类">
+      <button type="button" class="guide-tab on" data-guide-tab="basics" role="tab" aria-selected="true"><b>基础规则</b><small>BASICS</small></button>
+      <button type="button" class="guide-tab" data-guide-tab="handbook" role="tab" aria-selected="false"><b>调度手册</b><small>HANDBOOK</small></button>
+      <button type="button" class="guide-tab" data-guide-tab="advanced" role="tab" aria-selected="false"><b>进阶图鉴</b><small>ADVANCED</small></button>
+    </div>
+    <button type="button" class="guide-close" id="guideClose" aria-label="关闭玩法说明">×</button>
+  </div>
+  <div class="guide-note"><i>ⓘ</i>玩法说明的图片来自第二期下半，「规程 · 序列Ⅰ」中部分规则不同</div>
+  <div class="guide-stage" id="guideStage" tabindex="0"></div>
+  <button type="button" class="guide-arrow prev" id="guidePrev" aria-label="上一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 L7.5 12 L15 19.5"/></svg></button>
+  <button type="button" class="guide-arrow next" id="guideNext" aria-label="下一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 L16.5 12 L9 19.5"/></svg></button>
+  <div class="guide-foot"><span class="guide-cat" id="guideCat">基础规则</span><span class="guide-stitle" id="guideSlideTitle"></span><span class="guide-dots" id="guideDots"></span><span class="guide-count" id="guideCount">1 / 19</span></div>
+</div>
+<div class="bg-mask" id="bgMask" hidden></div>
+<div class="bg-modal" id="bgModal" hidden role="dialog" aria-modal="true" aria-label="大厅背景与音乐">
+  <div class="bg-head"><div><div class="bg-kicker">LOBBY BACKDROP &amp; MUSIC</div><h2>大厅背景与音乐</h2></div><button type="button" class="bg-close" id="bgClose" aria-label="关闭大厅背景与音乐">×</button></div>
+  <div class="bg-body">
+    <div class="bg-grid" id="bgGrid"></div>
+    <div class="bg-options"><label class="bg-check"><input type="checkbox" id="bgMotion" checked> 动态效果（云层、粒子、雷达扫描）</label></div>
+    <div class="bg-music">
+      <div class="bg-music-head"><b>大厅音乐</b><small>MUSIC</small></div>
+      <div class="bg-track">
+        <div class="bg-track-name"><i>♫</i><span>卫戍协议 · 大厅主题（官方 intro + loop）</span></div>
+        <button type="button" class="bg-btn-toggle" id="bgBgmToggle">暂停音乐</button>
+        <label class="bg-slider-wrap">音量 <input type="range" id="bgVol" min="0" max="100" value="55" aria-label="大厅音乐音量"></label>
+        <span class="bg-state" id="bgState">已暂停</span>
+      </div>
+    </div>
+    <div class="bg-note"><i>ⓘ</i><span>背景与音乐均取自《明日方舟》官方「卫戍协议」资源。设置只保存在当前浏览器，不会上传；音乐进入大厅时播放、离开大厅或切到终端自动暂停，浏览器限制自动播放时可点任意位置或「播放音乐」开启。</span></div>
+  </div>
+  <div class="bg-foot"><button type="button" class="bg-done" id="bgDone">完成</button></div>
+</div>
+<audio id="lobbyBgmIntro" preload="auto" src="lobby-assets/audio/autochess-lobby-intro.mp3"></audio>
+<audio id="lobbyBgmLoop" preload="auto" src="lobby-assets/audio/autochess-lobby-loop.mp3" loop></audio>
 <div class="pass-mask" id="passMask" hidden></div>
 <div class="pass-modal" id="passModal" hidden role="dialog" aria-modal="true" aria-label="我的出战 · 自定义通行证">
   <div class="pm-head">
@@ -3625,7 +4088,7 @@ function renderStack(){ renderStage(); renderBoard(); renderOpBox(); renderRoste
 /* ===================== 图鉴（CODEX）v2：缩略卡片 + 独立详情页 + 图标 ===================== */
 var CX = JSON.parse(document.getElementById('CODEX').textContent);
 var CXI = JSON.parse(document.getElementById('CODEX_ICONS').textContent);
-var cx = { cat:'overview', q:'', f1:'', f2:'', gType:'bond', gName:'', detail:null };
+var cx = { cat:'overview', q:'', f1:'', f2:'', gType:'bond', gName:'', gTab:'all', gNode:'', gEdge:'', gSpot:'', detail:null };
 var CXCATS = [
   { k:'overview', n:'总览', em:'📖' },
   { k:'cov', n:'盟约', em:'🛡️' },
@@ -3708,7 +4171,7 @@ function cxGraphNames(type){
 /* ---- 工具栏 ---- */
 function renderCxTools(){
   var box = $('cxTools'), h = '';
-  if(cx.cat === 'overview' || cx.detail){ box.hidden = true; box.innerHTML = ''; return; }
+  if(cx.cat === 'overview' || cx.cat === 'graph' || cx.detail){ box.hidden = true; box.innerHTML = ''; return; }
   box.hidden = false;
   if(cx.cat === 'cov') h = cxInput('搜索盟约名 / 效果 / 成员…') + cxSegBtns('data-cx-covfilter', [['all','全部'],['核心','核心盟约'],['附加','附加盟约']], cx.f1 || 'all');
   else if(cx.cat === 'ops') h = cxInput('搜索干员：名称 / 外号 / 拼音 / 特质…') + cxSel('cxF1', [['','全部等阶']].concat(CX_GRADES.map(function(g){ return [g, g + ' 阶']; })), cx.f1) + cxSel('cxF2', [['','全部盟约']].concat(D.cov.map(function(c){ return [c.n, c.n]; })), cx.f2);
@@ -3987,50 +4450,201 @@ function cxOverview(){
     '<div class="cxhint">共收录：盟约 ' + D.cov.length + ' · 干员 ' + CX.roster.length + ' · 策略 ' + CX.strategies.length + ' · 装备 ' + CX.equips.length + ' · 自选 ' + CX.diy.length + ' · 领袖 ' + CX.enemies.leaders.length + '（均有独立机制页）· 特训 ' + CX.enemies.trained.length + ' · 仅悬赏 ' + CX.enemies.bounty.length + ' · 地图 ' + CX.maps.length + ' · 机变 ' + CX.events.length + ' · 模式 ' + CX.modeCount + ' 个。点任意卡片进入独立详情页。</div>';
 }
 
-/* ---- 关系图 ---- */
-function cxGraphHtml(){
-  var type = cx.gType, name = cx.gName || (cxGraphNames(type)[0] || '');
-  var groups = [], center = '';
-  function items(arr, cat){
-    if(!arr || !arr.length) return '<span class="cxdash">—</span>';
-    return arr.map(function(x){ return cxTag(x, cat, x); }).join('');
-  }
-  function group(title, arr, cat){ return '<div class="cxgrel"><h4>' + title + ' <small>' + (arr ? arr.length : 0) + '</small></h4><div class="cxtags">' + items(arr, cat) + '</div></div>'; }
-  if(type === 'bond'){
-    var c = covByName[name];
-    if(!c) return '<div class="cxempty">选择一个盟约开始</div>';
-    center = '<article class="cxcard cxcenter"><div class="cxrow"><span class="cxin">' + cxIcon('bond', c.n, 44) + '</span><div class="cxmain"><div class="cxhead"><b>' + cxEsc(c.n) + '</b>' + cxPtag(c.type + '盟约', c.type === '核心' ? 'acc' : 'gold') + '<span class="cxsp">' + c.act + ' 人激活</span></div><div class="cxtxt">' + cxHl(c.eff) + '</div></div></div></article>';
-    groups.push(group('成员干员', c.mem || [], 'ops'));
-    var stackers = CX.roster.filter(function(r){ return r.txt.indexOf('【' + name + '】') >= 0; }).map(function(r){ return r.n; });
-    groups.push(group('特质点名该盟约的干员', stackers, 'ops'));
-    groups.push(group('可转职到该盟约的装备', CX.equips.filter(function(e){ return e.cov === name; }).map(function(e){ return e.n; }), 'equip'));
-    groups.push(group('关联盟约策略', CX_STRAT_COV[name] || [], 'strat'));
-  } else if(type === 'op'){
-    var r = CX.roster.filter(function(x){ return x.n === name; })[0], op = opByName[name] || {};
-    var covs = r ? r.covs : (op.cov || []);
-    center = '<article class="cxcard cxcenter"><div class="cxrow"><span class="cxin">' + iconHTML(name, 52) + '</span><div class="cxmain"><div class="cxhead"><b>' + cxEsc(name) + '</b>' + (r ? cxPtag(r.g + ' 阶', 'gold') : '') + '<span class="cxsp">' + cxEsc((op.cls || '') + (op.sub ? ' · ' + op.sub : '')) + '</span></div><div class="cxtags">' + covs.map(cxCovTag).join('') + '</div>' + (r ? '<div class="cxtxt">' + cxHl(r.txt) + '</div>' : '') + '</div></div></article>';
-    groups.push(group('所属盟约', covs, 'cov'));
-    groups.push(group('由该干员发起的策略', CX.strategies.filter(function(s){ return s.by === name; }).map(function(s){ return s.n; }), 'strat'));
-    var peers = CX.roster.filter(function(x){ return x.n !== name && (x.covs || []).some(function(cv){ return covs.indexOf(cv) >= 0; }); }).map(function(x){ return x.n; });
-    groups.push(group('同盟约干员', peers, 'ops'));
-    groups.push(group('其盟约的转职装备', CX.equips.filter(function(e){ return covs.indexOf(e.cov) >= 0; }).map(function(e){ return e.n; }), 'equip'));
-  } else if(type === 'strat'){
-    var s = CX.strategies.filter(function(x){ return x.n === name; })[0];
-    if(!s) return '<div class="cxempty">选择一个策略开始</div>';
-    center = '<article class="cxcard cxcenter"><div class="cxrow"><span class="cxin">' + cxIcon('strat', s.n, 44) + '</span><div class="cxmain"><div class="cxhead"><b>' + cxEsc(s.n) + '</b>' + cxPtag(s.type) + cxPtag(s.skill, 'gold') + '<span class="cxsp">发起人 ' + cxEsc(s.by) + '</span></div><div class="cxtxt">' + cxHl(s.eff) + '</div></div></div></article>';
-    groups.push(group('关联盟约', s.cov || [], 'cov'));
-    if(s.by) groups.push('<div class="cxgrel"><h4>发起人 <small>' + (opByName[s.by] ? '可跳转' : '非干员') + '</small></h4><div class="cxtags">' + (opByName[s.by] ? cxTag(s.by, 'ops', s.by) : '<span class="cxtag">' + cxEsc(s.by) + '</span>') + '</div></div>');
-    groups.push(group('同类型策略', CX.strategies.filter(function(x){ return x.n !== s.n && x.type === s.type; }).map(function(x){ return x.n; }), 'strat'));
-  } else if(type === 'equip'){
-    var e = CX.equips.filter(function(x){ return x.n === name; })[0];
-    if(!e) return '<div class="cxempty">选择一件装备开始</div>';
-    center = '<article class="cxcard cxcenter"><div class="cxrow"><span class="cxin">' + cxIcon('equip', e.n, 48) + '</span><div class="cxmain"><div class="cxhead"><b>' + cxEsc(e.n) + '</b>' + cxPtag(e.rank + ' 阶', 'gold') + '<span class="cxsp">售价 ' + cxEsc(e.price) + '</span></div><div class="cxtxt"><div><span class="cxlab2">基础</span>' + cxHl(e.base) + '</div><div><span class="cxlab2 adv">进阶</span>' + cxHl(e.adv) + '</div></div></div></div></article>';
-    if(e.cov && covByName[e.cov]) groups.push(group('主题盟约', [e.cov], 'cov'));
-    groups.push(group('同主题装备', CX.equips.filter(function(x){ return x.n !== e.n && x.cov === e.cov; }).map(function(x){ return x.n; }), 'equip'));
-    groups.push(group('同阶装备', CX.equips.filter(function(x){ return x.n !== e.n && x.rank === e.rank; }).map(function(x){ return x.n; }), 'equip'));
-  }
-  return center + '<div class="cxgraphrel">' + groups.join('') + '</div>';
+/* ---- 关系图：全部盟约全景页（固定不动）+ 单个盟约独立详情页 + 干员图鉴浮窗 ---- */
+function cxGraphData(){
+  var nodes = D.cov.map(function(c){ return c.n; });
+  var order = {}; nodes.forEach(function(n, i){ order[n] = i; });
+  var byName = {}; D.cov.forEach(function(c){ byName[c.n] = c; });
+  var emap = {};
+  CX.roster.forEach(function(r){
+    var vs = []; (r.covs || []).forEach(function(v){ if(byName[v] && vs.indexOf(v) < 0) vs.push(v); });
+    for(var i=0;i<vs.length;i++) for(var j=i+1;j<vs.length;j++){
+      var a = order[vs[i]] < order[vs[j]] ? vs[i] : vs[j], b = order[vs[i]] < order[vs[j]] ? vs[j] : vs[i];
+      var key = a + '|' + b;
+      if(!emap[key]) emap[key] = { key:key, a:a, b:b, ops:[], hasCore:(byName[a].type === '核心' || byName[b].type === '核心') };
+      emap[key].ops.push({ n:r.n, g:r.g, txt:r.txt || '' });
+    }
+  });
+  var edges = Object.keys(emap).map(function(k){ return emap[k]; });
+  edges.sort(function(x, y){ return (y.ops.length - x.ops.length) || (order[x.a] - order[y.a]) || (order[x.b] - order[y.b]); });
+  return { nodes:nodes, byName:byName, edges:edges, order:order };
 }
+function cgEffectHtml(txt){
+  var raw = String(txt || '').replace(/\s+/g, ' ').trim();
+  var lines = raw.split(/(?=<[^>]+>)/).map(function(x){ return x.trim(); }).filter(Boolean);
+  if(!lines.length) lines = [raw];
+  return lines.map(function(line){ return '<div class="cg-eff-line">' + cxEsc(line).replace(/【([^】]+)】/g, '<span class="cg-bond">【$1】</span>') + '</div>'; }).join('');
+}
+function cgCardHtml(e, op){
+  return '<button type="button" class="cg-card" data-cg-op="' + cxEsc(op.n) + '" title="打开' + cxEsc(op.n) + '的干员图鉴浮窗"><div class="cg-card-pair">' + cxEsc(e.a) + ' <span class="cg-arrow">↔</span> ' + cxEsc(e.b) + '</div><div class="cg-card-op"><span class="cg-op-name">' + cxEsc(op.n) + '</span><span class="cg-op-grade">· ' + cxEsc(op.g) + ' 阶</span></div><div class="cg-card-eff">' + cgEffectHtml(op.txt) + '</div><div class="cg-card-go">打开干员图鉴 <span>→</span></div></button>';
+}
+function cgRows(edges){ var rows=[]; edges.forEach(function(e){ e.ops.forEach(function(op){ rows.push({ e:e, op:op }); }); }); return rows; }
+function cgGroupHtml(title, edges){
+  var rows = cgRows(edges), cards = rows.map(function(r){ return cgCardHtml(r.e, r.op); }).join('');
+  return '<div class="cg-group"><div class="cg-group-title">' + title + ' <small>' + rows.length + ' 位干员</small></div>' + (cards || '<div class="cg-empty">暂无</div>') + '</div>';
+}
+function cgAllDetailHtml(G){
+  var rows = cgRows(G.edges), cards = rows.map(function(r){ return cgCardHtml(r.e, r.op); }).join('');
+  return '<div class="cgraph-dhead">明细（初始）<small>' + rows.length + ' 条</small></div><div class="cgraph-list">' + (cards || '<div class="cg-empty">暂无联系</div>') + '</div>';
+}
+function cgSpotDetailHtml(G, name){
+  var direct = G.edges.filter(function(e){ return e.a === name || e.b === name; });
+  var rows = cgRows(direct), cards = rows.map(function(r){ return cgCardHtml(r.e, r.op); }).join('');
+  return '<div class="cgraph-dhead">明细（' + cxEsc(name) + '）<small>' + rows.length + ' 条</small></div><div class="cgraph-list">' + (cards || '<div class="cg-empty">该盟约没有由干员原生标签直接连接的盟约。</div>') + '</div>';
+}
+function cgBondDetailHtml(G, name, inducedEdges){
+  var direct = inducedEdges.filter(function(e){ return e.a === name || e.b === name; });
+  var secondary = inducedEdges.filter(function(e){ return e.a !== name && e.b !== name; });
+  var total = cgRows(direct).length + cgRows(secondary).length;
+  var html = '<div class="cgraph-dhead">' + cxEsc(name) + ' · 关联明细<small>' + total + ' 条</small></div><div class="cgraph-list">';
+  html += cgGroupHtml('与「' + cxEsc(name) + '」直接相关', direct);
+  if(secondary.length) html += cgGroupHtml('关联节点之间', secondary);
+  html += '</div>';
+  return html;
+}
+function cgPairDetailHtml(G, key){
+  var e = G.edges.filter(function(x){ return x.key === key; })[0]; if(!e) return '<div class="cgraph-dhead">明细<small>0 条</small></div><div class="cgraph-list"><div class="cg-empty">暂无联系</div></div>';
+  var rows = cgRows([e]), cards = rows.map(function(r){ return cgCardHtml(r.e, r.op); }).join('');
+  return '<div class="cgraph-dhead">联系明细（' + cxEsc(e.a + ' ↔ ' + e.b) + '）<small>' + rows.length + ' 条</small></div><div class="cgraph-list">' + cards + '</div>';
+}
+/* 干员图鉴浮窗：复用夯拉榜的 tierModal，可点 × / 遮罩 / Esc 关闭；“在图鉴中打开”仍可直达详情页 */
+function cxOpModalOpen(name){
+  var old = cx.detail; cx.detail = { t:'ops', n:name }; var html = '';
+  try{ html = cxDetailHtml(); }catch(e){ html = '<div class="cxempty">图鉴详情读取失败</div>'; }
+  cx.detail = old;
+  $('tierModalBody').innerHTML = html;
+  $('tierOpenCodex').setAttribute('data-open-type', 'ops'); $('tierOpenCodex').setAttribute('data-open-name', name);
+  $('tierMask').hidden = false; $('tierModal').hidden = false;
+  $('tierModalBody').scrollTop = 0;
+}
+function cxGraphHtml(){
+  var G = cxGraphData(), bondName = (cx.gNode && G.byName[cx.gNode]) ? cx.gNode : '', W = 840, H = 660;
+  var selEdge = (cx.gEdge && G.edges.some(function(e){ return e.key === cx.gEdge; })) ? cx.gEdge : '';
+  var spot = (!bondName && cx.gSpot && G.byName[cx.gSpot]) ? cx.gSpot : '';
+  var spotEdges = {}, spotNear = {};
+  if(spot){ G.edges.forEach(function(e){ if(e.a === spot || e.b === spot){ spotEdges[e.key] = true; spotNear[e.a] = true; spotNear[e.b] = true; } }); spotNear[spot] = true; }
+  var activeName = bondName || spot;
+  var chips = '<button type="button" class="cg-chip' + (!activeName ? ' on' : '') + '" data-cg-chip="all">全部盟约</button>' + G.nodes.map(function(name){ return '<button type="button" class="cg-chip' + (activeName === name ? ' on' : '') + '" data-cg-chip="' + cxEsc(name) + '">' + cxEsc(name) + '</button>'; }).join('');
+  var cxm = 420, cym = 330, pos = {}, visibleNodes = [], visibleEdges = [], titleHtml = '<div class="cgraph-title"><span class="cg-title-ic">⌘</span>盟约 · 干员联系图谱</div>';
+  var hint = selEdge ? ('当前筛选连线「' + cxEsc(selEdge.replace('|', ' ↔ ')) + '」：右侧只显示这对盟约对应的干员。点其他连线切换，点空白清除筛选。') : spot ? ('当前聚焦「' + cxEsc(spot) + '」：直接相关的连线和节点已亮起，其余淡出。再点它或点空白清除聚焦；点上方盟约标签进入独立详情页。') : '仅按干员原生标签连线，装备授予不计入。点节点原地聚焦，点上方盟约标签进入独立详情页；点连线筛选该对明细；右侧干员卡片打开图鉴浮窗。';
+  if(!bondName){
+    var n = G.nodes.length, rx = 350, ry = 272;
+    visibleNodes = G.nodes; visibleEdges = G.edges;
+    visibleNodes.forEach(function(name, i){ var ang = -Math.PI/2 + i * Math.PI * 2 / n; pos[name] = { x: cxm + rx * Math.cos(ang), y: cym + ry * Math.sin(ang) }; });
+  } else {
+    var neigh = []; G.edges.forEach(function(e){ if(e.a === bondName || e.b === bondName){ var o = e.a === bondName ? e.b : e.a; if(neigh.indexOf(o) < 0) neigh.push(o); } });
+    neigh.sort(function(x, y){ return G.order[x] - G.order[y]; });
+    visibleNodes = [bondName].concat(neigh);
+    var keep = {}; visibleNodes.forEach(function(nm){ keep[nm] = 1; });
+    visibleEdges = G.edges.filter(function(e){ return keep[e.a] && keep[e.b]; });
+    pos[bondName] = { x: cxm, y: cym };
+    var m = neigh.length, rxx = Math.min(300, Math.max(180, 135 + m * 18)), ryy = Math.min(238, Math.max(155, 105 + m * 13));
+    neigh.forEach(function(nm, i){ var ang = -Math.PI/2 + i * Math.PI * 2 / Math.max(1, m); pos[nm] = { x: cxm + rxx * Math.cos(ang), y: cym + ryy * Math.sin(ang) }; });
+    titleHtml = '<div class="cgraph-title"><button type="button" class="cgraph-back" data-cg-back="1">← 全部盟约</button><span class="cg-title-ic">⌘</span>' + cxEsc(bondName) + ' · 盟约联系</div>';
+    hint = selEdge ? ('当前筛选连线「' + cxEsc(selEdge.replace('|', ' ↔ ')) + '」：右侧只显示这对盟约对应的干员。点其他连线切换，点空白清除连线筛选。') : ('这里是「' + cxEsc(bondName) + '」的独立关系详情页。点连线筛选该对明细，点其他节点切换盟约；点「全部盟约」或左上角返回全景。');
+  }
+  var edgeSvg = '';
+  visibleEdges.forEach(function(e){
+    var p1 = pos[e.a], p2 = pos[e.b], isDirect = !!bondName && (e.a === bondName || e.b === bondName);
+    var isOn = selEdge ? (e.key === selEdge) : (isDirect || (!!spot && !!spotEdges[e.key]));
+    var cls = (e.hasCore ? '' : ' aff') + (isOn ? ' on' : '');
+    var lineCoords = 'x1="' + p1.x.toFixed(1) + '" y1="' + p1.y.toFixed(1) + '" x2="' + p2.x.toFixed(1) + '" y2="' + p2.y.toFixed(1) + '"';
+    edgeSvg += '<line class="cg-edge-hit" ' + lineCoords + ' data-cg-edge="' + cxEsc(e.key) + '"><title>' + cxEsc(e.a + ' ↔ ' + e.b + ' · 点击筛选这对联系') + '</title></line><line class="cg-edge' + cls + '" data-cg-key="' + cxEsc(e.key) + '" ' + lineCoords + '/>';
+  });
+  var nodeSvg = '';
+  visibleNodes.forEach(function(name){
+    var p = pos[name], c = G.byName[name], isCore = c.type === '核心', isCenter = name === bondName, isEnd = !!selEdge && (name === selEdge.split('|')[0] || name === selEdge.split('|')[1]);
+    var rr = isCenter ? 33 : 25;
+    var ncls = (isCore ? 'core' : 'aff') + (isCenter ? ' center' : '') + (selEdge ? (isEnd ? (isCenter ? ' on' : ' near') : '') : (isCenter ? ' on' : (!bondName && spot ? (name === spot ? ' on' : (spotNear[name] ? ' near' : '')) : '')));
+    nodeSvg += '<g class="cg-node ' + ncls + '" data-cg-node="' + cxEsc(name) + '" tabindex="0" role="button" aria-label="' + (bondName ? '打开' + cxEsc(name) + '的盟约联系' : '进入' + cxEsc(name) + '的盟约联系详情') + '"><title>' + cxEsc(name + ' · ' + c.type + '盟约 · ' + (c.act || '') + ' 人激活') + '</title><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + rr + '"/><text x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) + '" dy=".35em" style="font-size:' + (isCenter ? '13px' : '11.5px') + '">' + cxEsc(name) + '</text></g>';
+  });
+  var detailHtml = selEdge ? cgPairDetailHtml(G, selEdge) : (bondName ? cgBondDetailHtml(G, bondName, visibleEdges) : (spot ? cgSpotDetailHtml(G, spot) : cgAllDetailHtml(G)));
+  var shellCls = bondName ? 'cgraph-shell cgraph-detail-page' : 'cgraph-shell cgraph-overview-page';
+  return '<div class="' + shellCls + '">' +
+    '<div class="cgraph-top"><div class="cgraph-chips">' + chips + '</div></div>' +
+    '<div class="cgraph-layout"><div class="cgraph-left">' +
+      '<div class="cgraph-titlebar">' + titleHtml + '<div class="cgraph-stat">' + visibleNodes.length + ' 个节点 · ' + visibleEdges.length + ' 组联系</div></div>' +
+      '<div class="cgraph-legend"><span class="cg-legend-item"><i class="cg-legend-line"></i>包含核心盟约</span><span class="cg-legend-item"><i class="cg-legend-line aff"></i>附加盟约之间</span></div>' +
+      '<div class="cgraph-hint" id="cgHint">' + hint + '</div>' +
+      '<div class="cgraph-canvas' + (bondName ? ' is-bond' : ' is-overview') + ((selEdge || spot) ? ' has-sel' : '') + (selEdge ? ' edge-sel' : '') + (spot ? ' spot-sel' : '') + '"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (bondName ? cxEsc(bondName) + ' · 盟约联系' : '全部盟约 · 干员联系图谱') + '"><rect class="cg-bg" data-cg-back="1" x="0" y="0" width="' + W + '" height="' + H + '" fill="transparent"/>' + edgeSvg + nodeSvg + '</svg></div>' +
+    '</div><aside class="cgraph-detail">' + detailHtml + '</aside></div>' +
+  '</div>';
+}
+/* 连线筛选：只原地更新高亮与右侧明细，不重排、不跳页、不重建图谱 */
+function cxGraphRefreshAll(){
+  if(cx.cat !== 'graph' || cx.detail) return;
+  var G = cxGraphData(), key = cx.gEdge || '', bondName = (cx.gNode && G.byName[cx.gNode]) ? cx.gNode : '';
+  var selEdge = G.edges.filter(function(e){ return e.key === key; })[0] || null; if(!selEdge) key = '';
+  var spot = (!bondName && cx.gSpot && G.byName[cx.gSpot]) ? cx.gSpot : '';
+  var spotEdges = {}, spotNear = {};
+  if(spot){ G.edges.forEach(function(e){ if(e.a === spot || e.b === spot){ spotEdges[e.key] = true; spotNear[e.a] = true; spotNear[e.b] = true; } }); spotNear[spot] = true; }
+  var canvas = document.querySelector('.cgraph-canvas'); if(!canvas) return;
+  canvas.classList.toggle('has-sel', !!key || !!spot || !!bondName && false);
+  canvas.classList.toggle('edge-sel', !!key); canvas.classList.toggle('spot-sel', !!spot);
+  var endA = selEdge ? selEdge.a : '', endB = selEdge ? selEdge.b : '';
+  var nodes = canvas.querySelectorAll('.cg-node');
+  for(var i=0;i<nodes.length;i++){
+    var nm = nodes[i].getAttribute('data-cg-node'), isCenter = nm === bondName, isEnd = !!selEdge && (nm === endA || nm === endB);
+    var on = false, near = false;
+    if(key){ on = isCenter && isEnd; near = isEnd && !isCenter; }
+    else if(bondName){ on = isCenter; }
+    else if(spot){ on = nm === spot; near = nm !== spot && !!spotNear[nm]; }
+    nodes[i].classList.toggle('on', !!on); nodes[i].classList.toggle('near', !!near);
+  }
+  var edges = canvas.querySelectorAll('.cg-edge');
+  for(var j=0;j<edges.length;j++){
+    var ek = edges[j].getAttribute('data-cg-key'), on = false;
+    if(key) on = ek === key;
+    else if(bondName){ var ge = G.edges.filter(function(e){ return e.key === ek; })[0]; on = !!(ge && (ge.a === bondName || ge.b === bondName)); }
+    else if(spot) on = !!spotEdges[ek];
+    edges[j].classList.toggle('on', !!on);
+  }
+  var aside = document.querySelector('.cgraph-detail');
+  if(aside){
+    if(key) aside.innerHTML = cgPairDetailHtml(G, key);
+    else if(bondName){
+      var keep = {}; var involved = [bondName]; G.edges.forEach(function(e){ if(e.a === bondName || e.b === bondName){ var o = e.a === bondName ? e.b : e.a; if(involved.indexOf(o) < 0) involved.push(o); } }); involved.forEach(function(nm){ keep[nm] = 1; });
+      aside.innerHTML = cgBondDetailHtml(G, bondName, G.edges.filter(function(e){ return keep[e.a] && keep[e.b]; }));
+    } else if(spot) aside.innerHTML = cgSpotDetailHtml(G, spot);
+    else aside.innerHTML = cgAllDetailHtml(G);
+    var list = aside.querySelector('.cgraph-list'); if(list) list.scrollTop = 0;
+  }
+  // chips active sync
+  var activeName = bondName || spot, chips = document.querySelectorAll('.cg-chip');
+  for(var q=0;q<chips.length;q++){ var ck = chips[q].getAttribute('data-cg-chip'); var active = ck === 'all' ? !activeName : (activeName === ck); chips[q].classList.toggle('on', active); chips[q].setAttribute('aria-pressed', active ? 'true' : 'false'); }
+  var hint = $('cgHint');
+  if(hint){
+    if(key) hint.innerHTML = '当前筛选连线「' + cxEsc(key.replace('|', ' ↔ ')) + '」：右侧只显示这对盟约对应的干员。点其他连线切换，点空白清除筛选。';
+    else if(bondName) hint.innerHTML = '这里是「' + cxEsc(bondName) + '」的独立关系详情页。点连线筛选该对明细，点其他节点切换盟约；点「全部盟约」或左上角返回全景。';
+    else if(spot) hint.innerHTML = '当前聚焦「' + cxEsc(spot) + '」：直接相关的连线和节点已亮起，其余淡出。再点它或点空白清除聚焦；点上方盟约标签进入独立详情页。';
+    else hint.innerHTML = '仅按干员原生标签连线，装备授予不计入。点节点原地聚焦，点上方盟约标签进入独立详情页；点连线筛选该对明细；右侧干员卡片打开图鉴浮窗。';
+  }
+}
+function cxGraphEdgeRefresh(){ cxGraphRefreshAll(); }
+function cxGraphSpotRefresh(){ cxGraphRefreshAll(); }
+/* 关系图交互：全景页点节点/盟约标签 → 独立详情页；详情页点其他节点 → 切换详情页；全部盟约/返回 → 全景页；干员卡片 → 浮窗 */
+document.addEventListener('click', function(ev){
+  if(cx.cat !== 'graph' || cx.detail || !ev.target.closest) return;
+  var op = ev.target.closest('[data-cg-op]');
+  if(op){ cxOpModalOpen(op.getAttribute('data-cg-op')); return; }
+  var chip = ev.target.closest('[data-cg-chip]');
+  if(chip){ var k = chip.getAttribute('data-cg-chip'); cx.gEdge = ''; cx.gSpot = ''; cx.gNode = k === 'all' ? '' : k; cx.gTab = k === 'all' ? 'all' : k; renderCxList(); return; }
+  var edge = ev.target.closest('[data-cg-edge]');
+  if(edge){ var key = edge.getAttribute('data-cg-edge'); cx.gEdge = (cx.gEdge === key) ? '' : key; cxGraphEdgeRefresh(); return; }
+  var back = ev.target.closest('[data-cg-back]');
+  if(back){ if(cx.gEdge){ cx.gEdge = ''; cxGraphEdgeRefresh(); return; } if(cx.gNode){ cx.gNode = ''; cx.gSpot = ''; cx.gTab = 'all'; renderCxList(); return; } if(cx.gSpot){ cx.gSpot = ''; cxGraphSpotRefresh(); return; } return; }
+  var node = ev.target.closest('[data-cg-node]');
+  if(node){
+    var n = node.getAttribute('data-cg-node'); cx.gEdge = '';
+    if(cx.gNode){ cx.gNode = n; cx.gTab = n; cx.gSpot = ''; renderCxList(); return; }
+    cx.gSpot = (cx.gSpot === n) ? '' : n; cx.gTab = cx.gSpot || 'all'; cxGraphSpotRefresh(); return;
+  }
+});
+document.addEventListener('keydown', function(ev){
+  if(cx.cat !== 'graph' || cx.detail || (ev.key !== 'Enter' && ev.key !== ' ')) return;
+  var node = ev.target.closest && ev.target.closest('[data-cg-node]'); if(!node) return;
+  ev.preventDefault(); node.dispatchEvent(new MouseEvent('click', { bubbles:true }));
+});
 
 /* ---- 独立详情页 ---- */
 function cxOpenDetail(type, name){ cx.detail = { t:type, n:name }; renderCodex(); }
@@ -4217,7 +4831,7 @@ function cxJump(cat, q){
 }
 document.addEventListener('click', function(ev){
   var t = ev.target.closest ? ev.target.closest('[data-cxcat]') : null;
-  if(t){ var k = t.getAttribute('data-cxcat'); cx.cat = k; cx.q = ''; cx.f1 = ''; cx.f2 = ''; cx.detail = null; if(k === 'enemy') cx.f1 = 'leaders'; if(k === 'graph' && !cx.gType) cx.gType = 'bond'; renderCodex(); return; }
+  if(t){ var k = t.getAttribute('data-cxcat'); cx.cat = k; cx.q = ''; cx.f1 = ''; cx.f2 = ''; cx.detail = null; if(k === 'enemy') cx.f1 = 'leaders'; if(k === 'graph'){ if(!cx.gType) cx.gType = 'bond'; cx.gTab = 'all'; cx.gNode = ''; cx.gEdge = ''; cx.gSpot = ''; } renderCodex(); return; }
   var bk = ev.target.closest ? ev.target.closest('[data-cx-back]') : null;
   if(bk){ cx.detail = null; renderCodex(); return; }
   var op = ev.target.closest ? ev.target.closest('[data-cx-open]') : null;
@@ -4650,7 +5264,7 @@ function setView(v){
   if (S.tab === 'codex') renderCodex();
   if (S.tab === 'aegir') renderAegir();
   if (S.tab === 'tier') renderTier();
-  if (S.tab === 'lobby') initLobby();
+  if (S.tab === 'lobby'){ initLobby(); lobbyBgmEnter(); } else { lobbyBgmStop(); }
   save();
 }
 
@@ -5774,7 +6388,7 @@ function lobbyFillTroupe(tr){
 function initLobby(){
   if(LOBBY_READY || !LOBBY) return;
   LOBBY_READY = true;
-  var cover = $('lobbyCover'); if(cover) cover.src = LOBBY.bg || '';
+  var cover = $('lobbyCover'); if(cover) cover.src = LOBBY.bg || ''; lobbyApplyBg();
   lobbyBuildQueue();
   var span = (LOBBY_PER - 1) * LOBBY_GAP + LOBBY_SIZE, html = '';
   for(var ti=0; ti<LOBBY_LANES; ti++){
@@ -6029,6 +6643,9 @@ document.addEventListener('click', function(ev){
 });
 document.addEventListener('keydown', function(ev){
   if(ev.key !== 'Escape') return;
+  if($('tierModal') && !$('tierModal').hidden){ tierCloseModal(); return; }
+  if($('bgModal') && !$('bgModal').hidden){ bgModalClose(); return; }
+  if($('guideModal') && !$('guideModal').hidden){ guideClose(); return; }
   if($('passModal') && !$('passModal').hidden){ passCloseModal(); return; }
   if($('viewLobby') && !$('viewLobby').hidden) leaveLobby();
 });
@@ -6130,6 +6747,108 @@ $('passPet').addEventListener('dblclick', function(ev){ ev.preventDefault(); var
 window.addEventListener('resize', function(){ passPetClamp(); syncLobbyHeader(); });
 passLoad(); passPetRestore(); passPetClamp(); updatePassPetUI(); syncLobbyHeader(); requestAnimationFrame(petWindLoop);
 
+
+/* ===================== 玩法说明 · 官方 19 页图文（基础规则 9 / 调度手册 6 / 进阶图鉴 4） ===================== */
+var GUIDE_TABS = [ { k:'basics', n:'基础规则', en:'BASICS' }, { k:'handbook', n:'调度手册', en:'HANDBOOK' }, { k:'advanced', n:'进阶图鉴', en:'ADVANCED' } ];
+var GUIDE_PAGES = [
+ { key:'autochess_home_1', tab:'basics', title:'卫戍协议已运行' },
+ { key:'autochess_home_2', tab:'basics', title:'攻防战' },
+ { key:'autochess_home_3', tab:'basics', title:'休整期 · 区域' },
+ { key:'autochess_home_4', tab:'basics', title:'休整期 · 资金与调度' },
+ { key:'autochess_home_5', tab:'basics', title:'机变阶段' },
+ { key:'autochess_home_6', tab:'basics', title:'限时战斗' },
+ { key:'autochess_home_7', tab:'basics', title:'作战期' },
+ { key:'autochess_home_8', tab:'basics', title:'协同战斗' },
+ { key:'autochess_home_9', tab:'basics', title:'盟约' },
+ { key:'autochess_shop_1', tab:'handbook', title:'调度手册' },
+ { key:'autochess_shop_2', tab:'handbook', title:'干员晋级' },
+ { key:'autochess_shop_3', tab:'handbook', title:'加成情况' },
+ { key:'autochess_shop_4', tab:'handbook', title:'卫戍能力' },
+ { key:'autochess_shop_5', tab:'handbook', title:'盟约' },
+ { key:'autochess_shop_6', tab:'handbook', title:'助战及自选编队' },
+ { key:'autochess_handbook_1', tab:'advanced', title:'敌人类型' },
+ { key:'autochess_handbook_2', tab:'advanced', title:'盟约激活与叠加' },
+ { key:'autochess_handbook_3', tab:'advanced', title:'追加盟约' },
+ { key:'autochess_handbook_4', tab:'advanced', title:'策略与轮选' }
+];
+var GUIDE = { idx:0 };
+function guideImgSrc(key){ return 'lobby-assets/guide/' + key + '.webp'; }
+function guideTabLabel(tab){ var t = GUIDE_TABS.filter(function(x){ return x.k === tab; })[0]; return t ? t.n : '基础规则'; }
+function guideRender(){
+  var n = GUIDE_PAGES.length; GUIDE.idx = ((GUIDE.idx % n) + n) % n; var s = GUIDE_PAGES[GUIDE.idx];
+  var tabs = $('guideTabs').querySelectorAll('[data-guide-tab]');
+  for(var ti=0;ti<tabs.length;ti++){ var on = tabs[ti].getAttribute('data-guide-tab') === s.tab; tabs[ti].classList.toggle('on', on); tabs[ti].setAttribute('aria-selected', on ? 'true' : 'false'); }
+  $('guideStage').innerHTML = '<div class="guide-slide guide-official"><img class="guide-official-img" src="' + guideImgSrc(s.key) + '" alt="官方玩法说明：' + s.title + '" draggable="false"></div>';
+  $('guideCat').textContent = guideTabLabel(s.tab); $('guideSlideTitle').textContent = s.title; $('guideCount').textContent = (GUIDE.idx + 1) + ' / ' + n;
+  $('guideDots').innerHTML = GUIDE_PAGES.map(function(_, i){ return '<button type="button" class="guide-dot' + (i === GUIDE.idx ? ' on' : '') + '" data-guide-dot="' + i + '" aria-label="第 ' + (i + 1) + ' 页：' + GUIDE_PAGES[i].title + '"></button>'; }).join('');
+  var next = new Image(); next.src = guideImgSrc(GUIDE_PAGES[(GUIDE.idx + 1) % n].key);
+}
+function guideOpen(tab){
+  var start = 0;
+  if(tab){ for(var i=0;i<GUIDE_PAGES.length;i++){ if(GUIDE_PAGES[i].tab === tab){ start = i; break; } } }
+  GUIDE.idx = start; $('guideMask').hidden = false; $('guideModal').hidden = false; guideRender();
+}
+function guideClose(){ $('guideMask').hidden = true; $('guideModal').hidden = true; }
+function guideStep(delta){ GUIDE.idx += delta; guideRender(); }
+(function bindGuide(){
+  if(!$('guideModal')) return;
+  $('lobbyGuide').addEventListener('click', function(ev){ ev.preventDefault(); guideOpen('basics'); });
+  $('guideClose').addEventListener('click', guideClose); $('guideMask').addEventListener('click', guideClose);
+  $('guidePrev').addEventListener('click', function(){ guideStep(-1); }); $('guideNext').addEventListener('click', function(){ guideStep(1); });
+  $('guideTabs').addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('[data-guide-tab]'); if(!b) return; guideOpen(b.getAttribute('data-guide-tab')); });
+  $('guideDots').addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('[data-guide-dot]'); if(!b) return; GUIDE.idx = Number(b.getAttribute('data-guide-dot')) || 0; guideRender(); });
+  document.addEventListener('keydown', function(ev){ if(!$('guideModal') || $('guideModal').hidden) return; if(ev.key === 'ArrowLeft'){ ev.preventDefault(); guideStep(-1); } else if(ev.key === 'ArrowRight'){ ev.preventDefault(); guideStep(1); } });
+  /* 鼠标滚轮：下滑下一页、上滑上一页；节流 420ms，触控板一次手势不会连翻多页 */
+  var guideWheelLock = 0;
+  $('guideModal').addEventListener('wheel', function(ev){
+    if(!$('guideModal') || $('guideModal').hidden) return;
+    ev.preventDefault();
+    var now = Date.now(); if(now - guideWheelLock < 420) return;
+    var dy = ev.deltaY || 0; if(Math.abs(dy) < 1) return;
+    guideWheelLock = now; guideStep(dy > 0 ? 1 : -1);
+  }, { passive:false });
+})();
+
+
+/* ===================== 大厅背景与音乐（官方背景 + 官方 intro/loop BGM） ===================== */
+var BG_PRESETS = [
+  { k:'regulation', n:'规程主视觉', en:'REGULATION', src:'lobby-assets/cover-regulation.webp' },
+  { k:'terminal', n:'卫戍终端', en:'TERMINAL', src:'lobby-assets/backdrops/terminal.webp' },
+  { k:'closure', n:'可露希尔', en:'CLOSURE', src:'lobby-assets/backdrops/closure.webp' },
+  { k:'ursus', n:'乌萨斯齐心团', en:'URSUS', src:'lobby-assets/backdrops/ursus.webp' }
+];
+var BG_CFG = { bg:'regulation', motion:true, bgmOn:true, bgmVol:0.55 };
+try{ var bgRaw = JSON.parse(localStorage.getItem('wsxy-lobby-bg-music-v1') || 'null'); if(bgRaw && typeof bgRaw === 'object'){ if(BG_PRESETS.some(function(p){return p.k===bgRaw.bg;})) BG_CFG.bg=bgRaw.bg; if(typeof bgRaw.motion==='boolean') BG_CFG.motion=bgRaw.motion; if(typeof bgRaw.bgmOn==='boolean') BG_CFG.bgmOn=bgRaw.bgmOn; if(typeof bgRaw.bgmVol==='number' && bgRaw.bgmVol>=0 && bgRaw.bgmVol<=1) BG_CFG.bgmVol=bgRaw.bgmVol; } }catch(e){}
+var BG_PHASE='intro', BG_AUDIO_BOUND=false, BG_GESTURE_BOUND=false;
+function bgSaveCfg(){ try{ localStorage.setItem('wsxy-lobby-bg-music-v1', JSON.stringify(BG_CFG)); }catch(e){} }
+function bgPreset(){ return BG_PRESETS.filter(function(p){ return p.k===BG_CFG.bg; })[0] || BG_PRESETS[0]; }
+function lobbyApplyBg(){ var p=bgPreset(), c=$('lobbyCover'); if(c){ if(c.getAttribute('src')!==p.src) c.src=p.src; c.alt=p.n+' · 大厅背景'; } var lb=$('viewLobby'); if(lb) lb.classList.toggle('lobby-motion', !!BG_CFG.motion); }
+function bgmAudios(){ return { intro:$('lobbyBgmIntro'), loop:$('lobbyBgmLoop') }; }
+function bgmPlaying(){ var a=bgmAudios(); return !!((a.intro && !a.intro.paused) || (a.loop && !a.loop.paused)); }
+function bgmApplyVolume(){ var a=bgmAudios(); if(a.intro) a.intro.volume=BG_CFG.bgmVol; if(a.loop) a.loop.volume=BG_CFG.bgmVol; }
+function bgmSyncUi(){ var btn=$('bgBgmToggle'), st=$('bgState'); if(!btn || !st) return; btn.textContent = BG_CFG.bgmOn ? '⏸ 暂停音乐' : '▶ 播放音乐'; var inLobby = $('viewLobby') && !$('viewLobby').hidden; st.textContent = bgmPlaying() ? '播放中' : (!BG_CFG.bgmOn ? '已关闭' : (inLobby ? '等待点击' : '已暂停')); st.style.color = bgmPlaying() ? '#58dfb4' : '#9bb3a6'; }
+function bgmStopAudio(){ var a=bgmAudios(); if(a.intro) a.intro.pause(); if(a.loop) a.loop.pause(); }
+function bgmGestureRetry(){ if(BG_CFG.bgmOn && $('viewLobby') && !$('viewLobby').hidden && !bgmPlaying()) bgmPlayAttempt(); }
+function bgmPlayAttempt(){ var a=bgmAudios(); if(!a.intro || !a.loop) return; bgmApplyVolume(); if(!BG_CFG.bgmOn || !$('viewLobby') || $('viewLobby').hidden || bgmPlaying()){ bgmSyncUi(); return; } var target = BG_PHASE === 'loop' ? a.loop : a.intro; try{ var pr=target.play(); bgmSyncUi(); if(pr && pr.catch) pr.catch(function(){ bgmSyncUi(); }); }catch(e){ bgmSyncUi(); } }
+function bgmBindAudio(){ if(BG_AUDIO_BOUND) return; var a=bgmAudios(); if(!a.intro || !a.loop) return; BG_AUDIO_BOUND=true; ['play','playing','pause'].forEach(function(evt){ a.intro.addEventListener(evt,bgmSyncUi); a.loop.addEventListener(evt,bgmSyncUi); }); a.intro.addEventListener('ended', function(){ if(!BG_CFG.bgmOn || !$('viewLobby') || $('viewLobby').hidden) return; BG_PHASE='loop'; try{ a.loop.currentTime=0; var pr=a.loop.play(); if(pr && pr.catch) pr.catch(function(){}); }catch(e){} bgmSyncUi(); }); if(!BG_GESTURE_BOUND){ BG_GESTURE_BOUND=true; document.addEventListener('pointerdown', bgmGestureRetry, true); document.addEventListener('keydown', bgmGestureRetry, true); } }
+function lobbyBgmEnter(){ var a=bgmAudios(); if(!a.intro || !a.loop) return; bgmBindAudio(); BG_PHASE='intro'; try{ a.intro.currentTime=0; a.loop.pause(); a.loop.currentTime=0; }catch(e){} bgmApplyVolume(); bgmPlayAttempt(); }
+function lobbyBgmStop(){ bgmStopAudio(); bgmSyncUi(); }
+function bgRender(){ var g=$('bgGrid'); if(!g) return; g.innerHTML=BG_PRESETS.map(function(p){ return '<button type="button" class="bg-card'+(BG_CFG.bg===p.k?' on':'')+'" data-bg="'+p.k+'" aria-pressed="'+(BG_CFG.bg===p.k?'true':'false')+'"><span class="bg-thumb" style="background-image:url('+p.src+')"></span><span class="bg-card-txt"><b>'+p.n+'</b><small>'+p.en+'</small></span><span class="bg-card-check">✓</span></button>'; }).join(''); var m=$('bgMotion'), v=$('bgVol'); if(m) m.checked=!!BG_CFG.motion; if(v) v.value=Math.round(BG_CFG.bgmVol*100); bgmSyncUi(); }
+function bgModalOpen(){ if(!$('bgModal')) return; bgRender(); $('bgMask').hidden=false; $('bgModal').hidden=false; }
+function bgModalClose(){ if($('bgMask')) $('bgMask').hidden=true; if($('bgModal')) $('bgModal').hidden=true; bgmSyncUi(); }
+function lobbyBuildParticles(){ var host=$('lobbyParticles'); if(!host || host.children.length) return; var cols=['rgba(232,182,98,.78)','rgba(88,223,180,.66)','rgba(255,227,170,.6)']; var h=''; for(var i=0;i<34;i++){ var x=((i*29.7 + (i*i%11)*3.1)%100).toFixed(1); var sz=(1.1+((i*7)%13)/9).toFixed(1); var dur=(10+((i*11)%14)).toFixed(1); var dl=(-((i*13)%17)/2).toFixed(1); var dx=(((i*5)%9)-4)*7; var op=(0.25+((i*3)%7)/15).toFixed(2); h+='<span style="--x:'+x+'%;--s:'+sz+'px;--d:'+dur+'s;--dl:'+dl+'s;--dx:'+dx+'px;--o:'+op+';--c:'+cols[i%3]+'"></span>'; } host.innerHTML=h; }
+(function bindBgMusic(){
+  if(!$('bgModal')) return;
+  lobbyBuildParticles();
+  $('lobbyBgBtn').addEventListener('click', function(ev){ ev.preventDefault(); bgModalOpen(); });
+  $('bgClose').addEventListener('click', bgModalClose); $('bgDone').addEventListener('click', bgModalClose); $('bgMask').addEventListener('click', bgModalClose);
+  $('bgGrid').addEventListener('click', function(ev){ var b=ev.target.closest && ev.target.closest('[data-bg]'); if(!b) return; BG_CFG.bg=b.getAttribute('data-bg'); lobbyApplyBg(); bgSaveCfg(); bgRender(); });
+  $('bgMotion').addEventListener('change', function(){ BG_CFG.motion=!!this.checked; lobbyApplyBg(); bgSaveCfg(); });
+  $('bgBgmToggle').addEventListener('click', function(){ BG_CFG.bgmOn=!BG_CFG.bgmOn; bgSaveCfg(); if(BG_CFG.bgmOn){ bgmPlayAttempt(); } else { bgmStopAudio(); } bgmSyncUi(); });
+  $('bgVol').addEventListener('input', function(){ var v=Number(this.value); if(!isFinite(v)) v=55; BG_CFG.bgmVol=Math.max(0,Math.min(1,v/100)); bgmApplyVolume(); bgSaveCfg(); bgmSyncUi(); });
+  var a=bgmAudios(); if(a.intro) a.intro.volume=BG_CFG.bgmVol; if(a.loop) a.loop.volume=BG_CFG.bgmVol;
+})();
+
 /* ---------- 启动 ---------- */
 (function init(){
   /* 标签 + 清空地图 */
@@ -6187,7 +6906,7 @@ passLoad(); passPetRestore(); passPetClamp(); updatePassPetUI(); syncLobbyHeader
   if(!BOSS[S.boss.name]) S.boss.name = (D.boss[0] || {}).n || '';
 
   $('eDef').value = S.enemy.def; $('eRes').value = S.enemy.res; $('eHp').value = S.enemy.hp;
-  $('ver').textContent = '序列Ⅰ · v1.1.1';
+  $('ver').textContent = '序列Ⅰ · v1.1.2';
   renderAll();
 })();
 })();
