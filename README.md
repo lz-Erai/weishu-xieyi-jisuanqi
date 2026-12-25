@@ -15,7 +15,7 @@
 
 - 顶栏新增功能入口时才升级中间位。首位留给约一年一次的重大更新。现有入口内的功能和数据更新递增末位。
 - 日常只改本地网页，冻结期升版须经维护者同意。末位为 2 的倍数时同步 GitHub 网页，5 的倍数时同步网页、Windows、APK 与 GitHub，两者重合时以全端为准。
-- v1.1.3 冻结，特批同版本更新三主题感谢页、Windows 和网页离线包。安卓待原签名，暂保留 v1.1.0。下一次常规网页同步为 v1.1.4，全端为 v1.1.5。
+- v1.1.3 冻结，特批同版本更新三主题感谢页、Windows 和网页离线包。安卓已使用原签名补发 v1.1.3。下一次常规网页同步为 v1.1.4，全端为 v1.1.5。
 
 ## 下载
 
@@ -23,7 +23,7 @@
 |---|---|---|
 | 🌐 网页版 | [`卫戍协议计算器.html`](卫戍协议计算器.html) + `lobby-assets/` | HTML 双击打开、不联网；大厅的素材文件在 `lobby-assets/` 目录，必须与 HTML 放在同一级 |
 | 🪟 Windows 桌面版 | [`卫戍协议终端-桌面版.zip`](https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/download/v1.1.3/weishu-desktop-v1.1.3.zip) | 解压后双击 `卫戍协议终端.exe`（WebView2 内核，Win11 自带运行时） |
-| 📱 Android 手机版 | [`卫戍协议计算器-Android.apk`](https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/download/v1.1.0/weishu-calculator-android-v1.1.apk) | 约 221 MB（含大厅素材）；自签名安装包，安装时系统会提示「未知来源」，选「仍要安装」即可 |
+| 📱 Android 手机版 | [`卫戍协议计算器-Android.apk`](https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/download/v1.1.3/weishu-calculator-android-v1.1.3.apk) | 约 233 MiB（含大厅素材），使用原证书签名 |
 
 新版下载请使用 [v1.1.3 网页与桌面版](https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/tag/v1.1.3)。旧版清单见 [Releases v1.1.0](https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/tag/v1.1.0) 页面下载完整成品；历史 v1.0.0、v1.0.2–v1.0.4 的标签与 Releases 继续保留，可随时回看下载（Release 里的文件名用英文，方便各种系统识别）：
 
@@ -473,4 +473,4 @@ GPT（Codex）加入协作开发。顶栏五项不变。伤害计算中展开「
 
 ### v1.1.3 同版本补丁 · 三主题感谢页
 
-打赏窗口内由玩家点击「我已打赏」打开感谢页，返回时保留操作上下文。静态码没有支付回调，不核验到账。感谢页跟随当前主题，由 src/thanks.html 和 src/thanks.css 内联构建。Windows 运行 python desktop/package.py 输出目录 打包，首次升级刷新素材和说明页。Android versionCode 3 仅准备本地待签名包，不随本次发布。
+打赏窗口内由玩家点击「我已打赏」打开感谢页，返回时保留操作上下文。静态码没有支付回调，不核验到账。感谢页跟随当前主题，由 src/thanks.html 和 src/thanks.css 内联构建。Windows 运行 python desktop/package.py 输出目录 打包，首次升级刷新素材和说明页。Android versionCode 3 已补发至同一 Release，原证书一致，v1/v2/v3 验证通过。
