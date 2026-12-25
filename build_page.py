@@ -8,6 +8,8 @@ tpl = io.open(os.path.join(HERE, 'page.template.html'), encoding='utf-8').read()
 
 # Keep the generated page offline. Expand modules before their data slots.
 parts = {
+    '__THANKS_HTML__': 'src/thanks.html',
+    '__THANKS_CSS__': 'src/thanks.css',
     **{'__'+name.upper()+'_JS__': 'src/'+name+'.js'
        for name in ('damage','stack','codex','aegir','forecast','profile')},
     '__DESKTOP_CSS__': 'src/desktop.css',

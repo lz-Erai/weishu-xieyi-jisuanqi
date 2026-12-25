@@ -119,8 +119,8 @@ namespace WpcApp
         {
             string target = webDir;
             string lobby = Path.Combine(webDir, "lobby-assets");
-            string marker = Path.Combine(lobby, "manifest-v1.txt");
-            if (File.Exists(marker) && Directory.Exists(Path.Combine(lobby, "walk")) && Directory.Exists(Path.Combine(lobby, "skins")) && Directory.Exists(Path.Combine(lobby, "art"))) return;
+            string marker = Path.Combine(lobby, "manifest-v113-support.txt");
+            if (File.Exists(marker) && File.Exists(Path.Combine(lobby, "donate", "wechat-pay.jpg")) && Directory.Exists(Path.Combine(lobby, "walk")) && Directory.Exists(Path.Combine(lobby, "skins")) && Directory.Exists(Path.Combine(lobby, "art"))) return;
             Directory.CreateDirectory(lobby);
             try
             {

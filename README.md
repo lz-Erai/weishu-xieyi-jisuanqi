@@ -7,7 +7,7 @@
 
 > **当前网页版：v1.1.3（在线）** · GPT（Codex）加入协作开发，更新 12.23 模式资料、回合推演、盟约补全和桌面输出面板。
 >
-> **上一网页版：v1.1.2（小版本修订）**（官方 19 页玩法说明、大厅背景与音乐/雷达动态、图鉴全盟约联系图谱与干员图鉴浮窗、GitHub Pages SEO）。Windows / Android 目前仍是 v1.1.0 扩充完整版，未随本次网页小版本改动。
+> **上一网页版：v1.1.2（小版本修订）**（官方 19 页玩法说明、大厅背景与音乐/雷达动态、图鉴全盟约联系图谱与干员图鉴浮窗、GitHub Pages SEO）。该版本未同步 Windows / Android。
 >
 > **上一个正式版：v1.1.0（扩充版）**（包含大厅、个人通行证桌宠、夯拉榜、阶段公告、层数滑条、叠层与技能校准；网页 / Windows / Android 三端同步）
 
@@ -15,17 +15,17 @@
 
 - 顶栏新增功能入口时才升级中间位。首位留给约一年一次的重大更新。现有入口内的功能和数据更新递增末位。
 - 日常只改本地网页，冻结期升版须经维护者同意。末位为 2 的倍数时同步 GitHub 网页，5 的倍数时同步网页、Windows、APK 与 GitHub，两者重合时以全端为准。
-- v1.1.3 特批发布网页。下一次常规网页同步为 v1.1.4，全端为 v1.1.5。离线下载仍为原有版本。
+- v1.1.3 冻结，特批同版本更新三主题感谢页、Windows 和网页离线包。安卓待原签名，暂保留 v1.1.0。下一次常规网页同步为 v1.1.4，全端为 v1.1.5。
 
 ## 下载
 
 | 版本 | 文件 | 说明 |
 |---|---|---|
-| 🌐 网页版 | [`卫戍协议计算器.html`](卫戍协议计算器.html) + `lobby-assets/` | HTML 双击打开、不联网；大厅的 985 个素材文件在 `lobby-assets/` 目录，必须与 HTML 放在同一级 |
-| 🪟 Windows 桌面版 | [`卫戍协议终端-桌面版.zip`](卫戍协议终端-桌面版.zip) | 解压后双击 `卫戍协议终端.exe`（WebView2 内核，Win11 自带运行时） |
-| 📱 Android 手机版 | [`卫戍协议计算器-Android.apk`](卫戍协议计算器-Android.apk) | 约 221 MB（含大厅素材）；自签名安装包，安装时系统会提示「未知来源」，选「仍要安装」即可 |
+| 🌐 网页版 | [`卫戍协议计算器.html`](卫戍协议计算器.html) + `lobby-assets/` | HTML 双击打开、不联网；大厅的素材文件在 `lobby-assets/` 目录，必须与 HTML 放在同一级 |
+| 🪟 Windows 桌面版 | [`卫戍协议终端-桌面版.zip`](https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/download/v1.1.3/weishu-desktop-v1.1.3.zip) | 解压后双击 `卫戍协议终端.exe`（WebView2 内核，Win11 自带运行时） |
+| 📱 Android 手机版 | [`卫戍协议计算器-Android.apk`](https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/download/v1.1.0/weishu-calculator-android-v1.1.apk) | 约 221 MB（含大厅素材）；自签名安装包，安装时系统会提示「未知来源」，选「仍要安装」即可 |
 
-也可以到本仓库的 [Releases v1.1.0](https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/tag/v1.1.0) 页面下载完整成品；历史 v1.0.0、v1.0.2–v1.0.4 的标签与 Releases 继续保留，可随时回看下载（Release 里的文件名用英文，方便各种系统识别）：
+新版下载请使用 [v1.1.3 网页与桌面版](https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/tag/v1.1.3)。旧版清单见 [Releases v1.1.0](https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/tag/v1.1.0) 页面下载完整成品；历史 v1.0.0、v1.0.2–v1.0.4 的标签与 Releases 继续保留，可随时回看下载（Release 里的文件名用英文，方便各种系统识别）：
 
 - `weishu-calculator.html` —— 网页版 HTML（需搭配 `lobby-assets/`）
 - `weishu-web-v1.1.0.zip` —— 网页版整包（HTML + lobby-assets，解压即用）
@@ -470,3 +470,7 @@ GPT（Codex）加入协作开发。顶栏五项不变。伤害计算中展开「
 - [PRTS 调整记录](https://prts.wiki/w/卫戍协议·规程/更新记录)提供 12.23 变更范围。[实测视频第 13 秒](https://www.bilibili.com/video/BV1fDSnzaEtB/?t=13)提供终极模拟 15 回合表，见 src/rounds.json。采用显示精度，不套用到领袖。绝境 R11–15 暂无精确倍率。卡池经验数据未作为官方数据录入。
 - 编辑 page.template.html 和 src/ 下模块。运行 python build_page.py，再运行 node tests/regression.cjs。两个 HTML 入口由同一模板构建。
 - Halo 预留可选接口，宿主页可在初始化前提供 window.WeishuHalo.openAccount 函数。默认不显示账号按钮，不联网、不上传形象，原通行证存储保持不变。
+
+### v1.1.3 同版本补丁 · 三主题感谢页
+
+打赏窗口内由玩家点击「我已打赏」打开感谢页，返回时保留操作上下文。静态码没有支付回调，不核验到账。感谢页跟随当前主题，由 src/thanks.html 和 src/thanks.css 内联构建。Windows 运行 python desktop/package.py 输出目录 打包，首次升级刷新素材和说明页。Android versionCode 3 仅准备本地待签名包，不随本次发布。

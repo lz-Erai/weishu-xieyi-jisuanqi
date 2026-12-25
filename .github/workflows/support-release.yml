@@ -1,0 +1,24 @@
+name: v1.1.3 support page packages
+on:
+  push:
+    tags: ['v1.1.3']
+permissions:
+  contents: write
+jobs:
+  packages:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tests/regression.cjs
+      - run: python desktop/package.py dist
+      - name: Publish Windows and web only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          Copy-Item -LiteralPath index.html -Destination dist/weishu-calculator.html
+          gh release create v1.1.3 --verify-tag --title "卫戍协议 v1.1.3 · 三主题感谢页" --notes "卫戍终端、可露希尔、乌萨斯齐心团三套感谢页。扫码后点击「我已打赏」查看，支付结果以微信为准。Windows 和网页已更新，Android 仍提供 v1.1.0。网页版请下载 weishu-web-v1.1.3.zip 并完整解压。" dist/weishu-desktop-v1.1.3.exe dist/weishu-desktop-v1.1.3.zip dist/weishu-web-v1.1.3.zip dist/weishu-calculator.html
