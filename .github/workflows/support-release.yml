@@ -1,7 +1,9 @@
 name: v1.1.3 support page packages
 on:
   push:
-    tags: ['v1.1.3']
+    branches: [main]
+    paths: ['.github/workflows/support-release.yml']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -12,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: refs/tags/v1.1.3
           persist-credentials: false
       - run: node tests/regression.cjs
       - run: python desktop/package.py dist
