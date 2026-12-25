@@ -6,7 +6,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = '卫戍协议计算器.html'
 tpl = io.open(os.path.join(HERE, 'page.template.html'), encoding='utf-8').read()
 
+# Keep the generated page offline. Expand modules before their data slots.
 parts = {
+    **{'__'+name.upper()+'_JS__': 'src/'+name+'.js'
+       for name in ('damage','stack','codex','aegir','forecast','profile')},
+    '__DESKTOP_CSS__': 'src/desktop.css',
+    '__ROUNDS_JSON__': 'src/rounds.json',
     '__DATA_JSON__': 'data.json',
     '__ICONS_JSON__': 'icons.json',
     '__BRAND_JSON__': 'brand.json',

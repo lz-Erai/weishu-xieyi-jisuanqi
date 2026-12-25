@@ -1,0 +1,17 @@
+.ws-tools{margin:10px 0;padding:10px 12px;border:1px solid var(--line2);border-left:3px solid var(--accent);font-size:13px;line-height:1.65}
+.ws-tools summary,.ws-tools button,.ws-tools a{color:var(--accent);cursor:pointer}
+.ws-tools button,.ws-tools input,.ws-tools select{border:1px solid var(--line3);padding:5px 9px;background:transparent;color:inherit;margin:3px;border-radius:4px;font:inherit}
+.ws-tools button:hover,.ws-tools button:focus-visible{border-color:var(--accent);color:var(--accent)}
+.ws-tools input{max-width:110px}
+.ws-tools select option{background:var(--bg);color:var(--text)}
+.ws-tools strong{color:var(--gold);font-variant-numeric:tabular-nums}
+.ws-tools p{margin:6px 0}
+@media(min-width:1050px){
+#viewDmg .kpis{gap:8px}
+#viewDmg .kpi.hi,#viewDmg .kpi.gold{background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent);border-top:2px solid var(--accent);padding:13px}
+#viewDmg .kpi.gold{border-top-color:var(--gold);background:linear-gradient(115deg,color-mix(in srgb,var(--gold) 9%,transparent),transparent)}
+#viewDmg .kpi .k{font-size:13px;opacity:1}
+#viewDmg .kpi.hi .v,#viewDmg .kpi.gold .v{font-size:clamp(22px,1.8vw,34px);font-weight:700;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+}
+.ws-tools #wave{width:auto;display:inline-block}
+#durationHint:empty{display:none}

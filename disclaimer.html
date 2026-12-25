@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a09">
+<meta name="robots" content="index,follow">
+<title>免责声明 · 卫戍协议计算器</title>
+<meta name="description" content="卫戍协议计算器免责声明：非官方同人工具、版权归属、官方素材使用边界、原创内容 CC BY-NC-SA 4.0 与代码 MIT 许可、数据责任范围、微信打赏性质与联系方式。">
+<style>
+:root{--bg:#060a09;--bg2:#0a110e;--panel:#0d1712;--panel2:#101d16;--line:#21382d;--line2:#2f4c3d;--ink:#e6f0ea;--dim:#a9bdb2;--dim2:#7f9a8c;--accent:#58dfb4;--gold:#e8b662;--sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 12% -12%,#10231b 0%,transparent 62%),radial-gradient(900px 520px at 96% 112%,#182016 0%,transparent 62%),var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none;border-bottom:1px dotted rgba(88,223,180,.4)}a:hover,a:focus-visible{color:#fff;border-bottom-color:#fff;outline:none}
+.lp-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 22px;background:rgba(8,13,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.lp-brand{display:inline-flex;align-items:center;gap:8px;color:#edf7f1;font-weight:800;letter-spacing:.06em;border:0;font-size:14px}
+.lp-brand:before{content:"";width:9px;height:9px;background:var(--accent);box-shadow:0 0 10px rgba(88,223,180,.7);display:inline-block}
+.lp-nav{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lp-nav a{border:1px solid var(--line2);padding:5px 11px;border-radius:2px;color:#bfd6ca;font-size:12px;background:rgba(15,27,21,.65);transition:border-color .2s ease,color .2s ease,background .2s ease}
+.lp-nav a:hover,.lp-nav a.on{border-color:var(--accent);color:#effff9;background:rgba(22,44,34,.8)}
+.lp-wrap{max-width:1000px;margin:0 auto;padding:24px 18px 44px}
+.lp-crumb{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
+.lp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:clamp(24px,3.2vw,36px);line-height:1.25;letter-spacing:.05em;color:#f4fcf8}
+.lp-meta{font-family:var(--mono);font-size:10.5px;color:var(--dim2);white-space:nowrap}
+.lp-lead{margin:0 0 15px;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(232,182,98,.07);color:#e8dcc4;font-size:12.5px;line-height:1.85}
+.lp-toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.lp-toc a{font-size:11.5px;border:1px solid var(--line);background:rgba(13,26,20,.7);padding:4px 9px;color:#a9c7b8;border-radius:2px}
+.lp-toc a:hover{border-color:var(--accent);color:#fff}
+.lp-card{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--bg2));padding:16px 20px 18px;margin:0 0 12px;border-radius:2px;scroll-margin-top:76px}
+.lp-card h2{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-size:16px;line-height:1.45;color:#effaf4;letter-spacing:.03em}
+.lp-card h2 .n{font-family:var(--mono);font-size:10px;color:var(--gold);border:1px solid rgba(232,182,98,.35);padding:1px 5px;font-weight:400;letter-spacing:.04em}
+.lp-card p{margin:0 0 8px;color:#bdd0c6;font-size:12.5px;line-height:1.9}
+.lp-card p:last-child{margin-bottom:0}
+.lp-card ul{margin:0 0 8px;padding:0 0 0 18px;color:#bdd0c6;font-size:12.5px;line-height:1.9}
+.lp-card li{margin:0 0 5px}.lp-card li:last-child{margin-bottom:0}
+.lp-card strong,.lp-card b{color:#e9f5ef;font-weight:700}
+.lp-note{margin:10px 0 0;padding:9px 12px;border:1px dashed var(--line2);background:rgba(8,16,12,.6);color:#9db9aa;font-size:11.5px;line-height:1.8}
+.lp-cc{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:10px;border:1px solid rgba(232,182,98,.45);color:#f4d89c;padding:1px 6px;border-radius:2px;background:rgba(232,182,98,.08);vertical-align:1px}
+.lp-foot{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim2);font-size:11px}
+.lp-foot a{font-size:11px}
+@media(max-width:640px){.lp-top{padding:10px 12px;gap:8px}.lp-nav{margin-left:0;width:100%}.lp-nav a{font-size:11px;padding:4px 8px}.lp-wrap{padding:16px 10px 30px}.lp-card{padding:13px 13px 14px}.lp-card p,.lp-card ul{font-size:12px}.lp-meta{white-space:normal}.lp-cc{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="lp-top">
+  <a class="lp-brand" href="./卫戍协议计算器.html">卫戍协议 · 终端推演</a>
+  <nav class="lp-nav" aria-label="站点与法务页面">
+    <a href="./卫戍协议计算器.html">← 返回计算器</a>
+    <a class="on" href="disclaimer.html">免责声明</a>
+    <a class="" href="privacy.html">隐私政策</a>
+  </nav>
+</header>
+<main class="lp-wrap">
+
+<div class="lp-crumb">卫戍协议计算器 / LEGAL / DISCLAIMER</div>
+<div class="lp-head"><h1>免责声明</h1><div class="lp-meta">DISCLAIMER · 生效 / 更新：2026-12-23</div></div>
+<p class="lp-lead">本站是《明日方舟》爱好者 lz-Erai 个人制作并维护的免费、非商业性同人辅助工具，不是游戏官方网站，也不是 PRTS Wiki 的官方或合作站点。使用本站前，请先阅读以下声明；继续访问或使用即表示你理解并同意这些说明。</p>
+<div class="lp-toc"><a href="#unofficial">01 非官方声明</a><a href="#copyright">02 版权归属</a><a href="#materials">03 官方素材使用边界</a><a href="#license">04 原创内容许可</a><a href="#data">05 数据与责任范围</a><a href="#donate">06 微信打赏说明</a><a href="#links">07 外部链接与下载</a><a href="#contact">08 联系与调整</a></div>
+<section class="lp-card" id="unofficial"><h2><span class="n">01</span>非官方同人声明</h2><p>本站与上海鹰角网络科技有限公司及其关联公司（以下统称“鹰角网络”）、PRTS Wiki 运营方及任何游戏官方机构均<strong>没有隶属、合作、授权、赞助、认证或代言关系</strong>。本站的页面标题、版本号、玩法说明、资料整理与任何表述均不代表官方立场；任何官方名称、商标与标识仅用于识别游戏和说明内容。</p><p>本站不提供游戏客户端、账号交易、充值、代练、外挂或任何官方商业服务，也不以官方名义接受捐赠、合作或投稿。</p></section>
+<section class="lp-card" id="copyright"><h2><span class="n">02</span>版权归属</h2><p>《明日方舟》及相关游戏名称、标识、角色、立绘、头像、图片、动画、音频、玩法说明、技能与装备文本等内容，其著作权、商标权及其他相关权利归<strong>上海鹰角网络科技有限公司及其关联公司或原权利人</strong>所有。</p><p>本站不以任何方式主张对上述官方素材享有权利，也不保证站内展示的任何官方素材处于完整、最新或可商用状态。若你是权利人并认为某项内容的展示方式不妥，请通过页面底部 GitHub Issues 联系维护者，我们会根据具体情况及时调整或移除。</p></section>
+<section class="lp-card" id="materials"><h2><span class="n">03</span>官方素材使用边界</h2><p>本站使用的官方或公开资料主要包括：玩法说明图片（第二期下半官方玩法说明，供“规程 · 序列Ⅰ”参考）、大厅主题背景、官方大厅音乐、干员头像/模型与时装、游戏数据与文本原文，以及来自 PRTS Wiki 等公开站点的整理信息。</p><p>这些素材仅用于<strong>非商业同人展示、玩法说明、资料查询、学习交流与游戏辅助参考</strong>，不用于销售、付费下载、广告分成或冒充官方。本站不对官方素材主张著作权，并明确将官方素材排除在本站的开放内容许可之外。若相关权利人要求调整或撤下内容，请联系维护者处理。</p><p class="lp-note">提示：部分玩法说明来自“第二期下半”，与「规程 · 序列Ⅰ」实际规则可能不同；具体以游戏内说明与官方公告为准。</p></section>
+<section class="lp-card" id="license"><h2><span class="n">04</span>原创内容与程序代码许可</h2><p>除页面内另有声明外，本站<strong>原创的界面设计、整理说明、文案、图鉴结构与原创示意图</strong>采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer"><span class="lp-cc">CC BY-NC-SA 4.0</span></a>（知识共享 署名—非商业性使用—相同方式共享 4.0 国际）许可。转载、改编或分享时请遵守：</p><ul><li><strong>署名</strong>：注明原作者 lz-Erai 及本站 GitHub 仓库来源；</li><li><strong>非商业性使用</strong>：不得将原创内容用于商业盈利、付费墙或商业推广；</li><li><strong>相同方式共享</strong>：改编作品需采用相同的 CC BY-NC-SA 4.0 许可；</li><li><strong>不适用部分</strong>：官方游戏素材、第三方标识与从他人处获得的内容不在该 CC 许可范围内。</li></ul><p>本站<strong>程序代码</strong>按仓库根目录 <a href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a> 中的 MIT License 提供。MIT 许可仅适用于代码，不改变官方游戏素材或第三方内容的权利归属。</p></section>
+<section class="lp-card" id="data"><h2><span class="n">05</span>数据、计算结果与责任范围</h2><p>本站的图鉴、伤害计算、叠层计算、阿戈尔计算器、夯拉榜与关系图由社区依据公开资料整理或按公开规则推演，维护者会尽合理努力更新，但<strong>不对内容的准确性、完整性、及时性或对特定用途的适用性作保证</strong>。版本更新、装备调整、阈值变化或数据整理误差都可能造成计算结果与游戏实际存在差异。</p><p>请以<strong>游戏内规则、官方公告及实际对局表现</strong>为准。因使用、依赖或无法使用本站内容而产生的任何直接或间接损失，由使用者自行承担风险；法律另有强制规定的，从其规定。</p><p>本站按“现状”提供，不承诺服务永久不间断、无错误或兼容所有设备与浏览器。因维护升级、设备故障、网络问题、第三方托管故障、不可抗力或法律要求导致的中断或数据损失，本站不承担由此产生的责任。</p></section>
+<section class="lp-card" id="donate"><h2><span class="n">06</span>微信打赏说明</h2><p>页脚「微信打赏」展示的收款码由维护者本人提供。打赏<strong>完全自愿、量力而行</strong>，属于对维护者的无偿支持，不构成购买软件、订阅、会员、付费内容、付费服务、投资或向官方捐赠。</p><p>打赏不附带额外功能、优先回应、退款或售后等对价权益，也不影响本站功能的正常使用。未成年人应在监护人同意下进行打赏；如发生误操作或未成年人未经监护人同意的打赏，请通过 GitHub Issues 联系维护者并保留支付凭证，由维护者与微信支付渠道按平台规则协助处理。</p></section>
+<section class="lp-card" id="links"><h2><span class="n">07</span>外部链接、下载与第三方平台</h2><p>本站包含指向 GitHub 仓库、GitHub Releases 下载、PRTS Wiki、Creative Commons、微信支付等外部地址的链接。这些网站或服务由第三方提供并按其自身条款和隐私政策运行，本站无法控制其内容、可用性、下载安全或行为，请自行判断并核对来源。</p><p>桌面端、Android 与网页整包等成品按页面标示版本从 GitHub Releases 提供；下载后请自行核对文件名、来源与杀毒软件扫描结果。第三方链接仅作资料或下载入口，不代表本站对其全部内容的认可或担保。</p></section>
+<section class="lp-card" id="contact"><h2><span class="n">08</span>变更、联系与权利通知</h2><p>本站可能因功能调整、资料更新或合规要求修改本声明并在本页更新最后修改日期；重大变更会在页脚或页面中提示。若你是权利人、用户或普通访客，对内容使用、版权、数据或本站声明有异议，请通过 <a href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 联系维护者，并尽量附上具体页面、截图与权利依据，以便核实与处理。</p><p class="lp-note">本页为项目自行整理的声明与使用规则，不构成法律意见；如涉及具体权利主张或合规要求，请以有管辖权的法律与官方程序为准。相关个人数据处理规则请查看 <a href="privacy.html">隐私政策</a>。</p></section>
+  <div class="lp-foot"><span>维护者：lz-Erai（社区个人项目） · <a href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi" target="_blank" rel="noopener noreferrer">GitHub 仓库 / 问题反馈 ↗</a></span><span>最后更新：2026-12-25 · 网页版 v1.1.3</span></div>
+</main>
+</body>
+</html>

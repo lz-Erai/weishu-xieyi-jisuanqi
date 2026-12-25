@@ -818,6 +818,7 @@ button.ghost.active{border-color:var(--gold); color:var(--gold)}
   .tier-cats{grid-template-columns:repeat(3,1fr)}
   .tfchips.covlist{grid-template-columns:repeat(2,1fr)}
 }
+__DESKTOP_CSS__
 </style>
 <style id="wpc-mobile">
 /* ===== 手机端适配（APK / 移动浏览器） ===== */
@@ -2208,6 +2209,82 @@ html[data-theme="ursus"] .lobby-pacts img:hover{opacity:1!important;filter:none!
 .cgraph-canvas.is-overview.has-sel .cg-node:not(.on):not(.near){opacity:.24}
 .cgraph-canvas.is-overview.has-sel .cg-node.near{opacity:.96}
 .cgraph-canvas.is-overview.has-sel .cg-node.on{opacity:1}
+
+/* ===================== 全站页脚 · 非官方免责声明与版权说明 ===================== */
+.site-footer{position:relative;z-index:1;margin:0 12px 16px;padding:13px 18px 14px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--bg2));color:var(--dim);font-family:var(--sans);border-radius:2px}
+body.lobby-open .site-footer{display:none}
+.site-footer .sf-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:9px}
+.site-footer .sf-head b{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--ink)}
+.site-footer .sf-head span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--gold)}
+.site-footer .sf-main{margin:0 0 10px;color:var(--ink);opacity:.9;font-size:12px;line-height:1.8}
+.site-footer .sf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.site-footer .sf-grid p{margin:0;color:var(--dim);font-size:11.5px;line-height:1.8}
+.site-footer .sf-grid b{color:var(--ink);opacity:.86;font-weight:700;margin-right:4px}
+.site-footer .sf-bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--dim)}
+.site-footer .sf-bottom a{color:var(--accent);text-decoration:none;border-bottom:1px dotted rgba(88,223,180,.4)}
+.site-footer .sf-bottom a:hover,.site-footer .sf-bottom a:focus-visible{color:#fff;border-bottom-color:#fff;outline:none}
+@media(max-width:760px){.site-footer{margin:0 8px 12px;padding:12px 12px 13px}.site-footer .sf-grid{grid-template-columns:1fr;gap:7px}.site-footer .sf-main{font-size:11.5px}.site-footer .sf-grid p{font-size:11px}.site-footer .sf-bottom{flex-direction:column;gap:5px}}
+
+/* ===================== 页脚：软件下载与微信打赏 ===================== */
+.site-footer .sf-tools{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(240px,.85fr);gap:14px;margin:0 0 12px}
+.site-footer .sf-dl,.site-footer .sf-support{border:1px solid var(--line);background:rgba(0,0,0,.12);padding:10px 12px 11px;border-radius:2px;min-width:0}
+.site-footer .sf-sec-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.site-footer .sf-sec-head b{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--ink)}
+.site-footer .sf-sec-head small{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--gold)}
+.site-footer .sf-sec-head a{margin-left:auto;font-size:10px;color:var(--accent);text-decoration:none;white-space:nowrap;border-bottom:1px dotted rgba(88,223,180,.35)}
+.site-footer .sf-sec-head a:hover{color:#fff}
+.site-footer .sf-dl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.site-footer .sf-dl-btn{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 9px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(16,28,22,.65),rgba(8,15,12,.45));color:var(--ink);text-decoration:none;border-radius:2px;transition:border-color .22s ease,background .22s ease,transform .22s ease,box-shadow .22s ease}
+.site-footer .sf-dl-btn:hover,.site-footer .sf-dl-btn:focus-visible{border-color:var(--gold);background:linear-gradient(180deg,rgba(26,40,30,.8),rgba(11,22,16,.65));transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.18);outline:none}
+.site-footer .sf-dl-ic{flex:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(232,182,98,.3);color:var(--gold);border-radius:2px}
+.site-footer .sf-dl-ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.site-footer .sf-dl-txt{display:flex;flex-direction:column;min-width:0;gap:2px}
+.site-footer .sf-dl-txt b{font-size:11.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-footer .sf-dl-txt small{font-family:var(--mono);font-size:9px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-footer .sf-dl-arrow{margin-left:auto;flex:none;color:var(--accent);font-family:var(--mono);font-size:13px;opacity:.8;transition:transform .22s ease,opacity .22s ease}
+.site-footer .sf-dl-btn:hover .sf-dl-arrow{transform:translateY(2px);opacity:1}
+.site-footer .sf-dl-note{margin:7px 0 0;color:var(--dim);font-size:10.5px;line-height:1.65}
+.site-footer .sf-support{display:flex;flex-direction:column}
+.site-footer .sf-support p{margin:0 0 9px;color:var(--dim);font-size:11px;line-height:1.75}
+.site-footer .sf-donate-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid rgba(7,193,96,.65);background:rgba(7,193,96,.12);color:#59e6a1;font:800 12px/1.5 var(--sans);letter-spacing:.04em;border-radius:2px;cursor:pointer;transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+.site-footer .sf-donate-btn span{font-size:15px;line-height:1;font-weight:400;color:#77f0b4}
+.site-footer .sf-donate-btn:hover,.site-footer .sf-donate-btn:focus-visible{background:rgba(7,193,96,.22);border-color:#20d476;color:#ecfff6;transform:translateY(-1px);box-shadow:0 0 16px rgba(7,193,96,.18);outline:none}
+.donate-mask{position:fixed;inset:0;z-index:280;background:rgba(3,6,5,.82);backdrop-filter:blur(5px)}
+.donate-mask[hidden],.donate-modal[hidden]{display:none!important}
+.donate-modal{position:fixed;z-index:282;left:50%;top:50%;transform:translate(-50%,-50%);width:min(410px,92vw);max-height:94vh;overflow:auto;padding:22px 24px 20px;background:linear-gradient(180deg,#111d16,#0a130e);border:1px solid #3a5a48;box-shadow:0 30px 90px rgba(0,0,0,.75);border-radius:3px;color:#e4ede8;font-family:var(--sans);text-align:center;overscroll-behavior:contain;animation:donateIn .24s ease both}
+@keyframes donateIn{from{opacity:0;transform:translate(-50%,-48%) scale(.98)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.donate-close{position:absolute;right:10px;top:10px;width:32px;height:32px;border:1px solid #3a5247;background:#101b15;color:#cfe4da;font-size:20px;line-height:1;cursor:pointer;border-radius:2px}
+.donate-close:hover{border-color:#e8b662;color:#fff}
+.donate-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#58dfb4;margin-bottom:5px}
+.donate-modal h2{margin:0 0 7px;font-size:21px;letter-spacing:.04em;color:#f4fbf7}
+.donate-sub{margin:0 auto 12px;max-width:330px;color:#a9bfb3;font-size:12px;line-height:1.75}
+.donate-qr{margin:0 auto;width:min(290px,74vw);border:1px solid #3a5a48;background:#07c160;border-radius:5px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.donate-qr img{display:block;width:100%;height:auto;user-select:none}
+.donate-tip{margin:10px 0 12px;font-size:11px;color:#8faa9c;letter-spacing:.02em}
+.donate-done{border:1px solid #58dfb4;background:#58dfb4;color:#06130e;font:800 12.5px/1.5 var(--sans);padding:7px 28px;border-radius:2px;cursor:pointer;transition:filter .2s ease,transform .2s ease}
+.donate-done:hover,.donate-done:focus-visible{filter:brightness(1.08);transform:translateY(-1px);outline:none}
+@media(max-width:900px){.site-footer .sf-tools{grid-template-columns:1fr}.site-footer .sf-support{margin-top:0}}
+@media(max-width:560px){.site-footer .sf-dl-row{grid-template-columns:1fr}.site-footer .sf-dl-btn{padding:8px 8px}.donate-modal{padding:20px 16px 17px}.donate-qr{width:min(260px,74vw)}}
+@media (prefers-reduced-motion:reduce){.donate-modal{animation:none!important}.site-footer .sf-dl-btn,.site-footer .sf-dl-arrow,.site-footer .sf-donate-btn{transition:none!important}}
+
+/* ===================== 页脚许可徽标与免责声明链接 ===================== */
+.site-footer .sf-grid a{color:var(--accent);text-decoration:none;border-bottom:1px dotted rgba(88,223,180,.4)}
+.site-footer .sf-grid a:hover{color:#fff;border-bottom-color:#fff}
+.site-footer .sf-badges{display:flex;flex-wrap:wrap;gap:8px;margin:11px 0 0}
+.site-footer .sf-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line2);background:rgba(10,18,14,.55);text-decoration:none;color:var(--ink);border-radius:2px;line-height:1.2;transition:border-color .2s ease,transform .2s ease,background .2s ease}
+.site-footer a.sf-badge:hover,.site-footer a.sf-badge:focus-visible{border-color:var(--gold);background:rgba(28,43,33,.65);transform:translateY(-1px);outline:none}
+.site-footer .sf-badge-ic{width:28px;height:24px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:2px;font:800 9px/1 var(--mono);letter-spacing:-.02em;color:#08110d;background:#58dfb4}
+.site-footer .sf-badge.cc .sf-badge-ic{background:#e8b662;color:#1b1306}
+.site-footer .sf-badge.mit .sf-badge-ic{background:#9fc7ef;color:#081421}
+.site-footer .sf-badge.plain .sf-badge-ic{background:#273d31;color:#b9e8d4;border:1px solid #3c5c4a}
+.site-footer .sf-badge b{display:block;font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:.02em}
+.site-footer .sf-badge small{display:block;margin-top:2px;font-size:9px;color:var(--dim);white-space:nowrap}
+@media(max-width:560px){.site-footer .sf-badges{gap:6px}.site-footer .sf-badge{padding:5px 8px}.site-footer .sf-badge small{white-space:normal}}
+
+.site-footer .sf-legal-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:11px 0 0;font-size:12px;line-height:1.6}
+.site-footer .sf-legal-links a{color:var(--accent);text-decoration:none;border-bottom:1px dotted rgba(88,223,180,.42);font-weight:700}
+.site-footer .sf-legal-links a:hover,.site-footer .sf-legal-links a:focus-visible{color:#fff;border-bottom-color:#fff;outline:none}
+.site-footer .sf-legal-links span{color:var(--dim2);font-size:10px}
 </style>
 </head>
 <body>
@@ -2238,7 +2315,7 @@ html[data-theme="ursus"] .lobby-pacts img:hover{opacity:1!important;filter:none!
     <button class="tab" id="tabAegir" type="button" role="tab">阿戈尔计算器</button>
     <button class="tab" id="tabTier" type="button" role="tab">夯拉榜</button>
   </div>
-  <span class="ver" id="ver">序列Ⅰ · v1.1.2</span>
+  <span class="ver" id="ver" title="GPT（Codex）加入协作开发 · 新增回合推演与阵容补全">序列Ⅰ · v1.1.3</span>
   <button class="themebtn" id="themeBtn" type="button">主题：卫戍终端</button>
 </header>
 <div class="pass-pet" id="passPet" role="button" tabindex="0" aria-label="个人通行证桌宠：按住拖动可挪位置，点击修改通行证" title="按住拖动挪位置 · 点击修改通行证"><div class="pass-pet-inner" id="passPetInner"></div></div>
@@ -2292,9 +2369,20 @@ html[data-theme="ursus"] .lobby-pacts img:hover{opacity:1!important;filter:none!
     <div class="enemy">
       <label>目标防御<input type="number" id="eDef" value="600" min="0" max="9999" step="10"></label>
       <label>目标法抗<input type="number" id="eRes" value="30" min="0" max="120" step="5"></label>
-      <label>目标生命<input type="number" id="eHp" value="20000" min="0" max="99999999" step="500"></label>
+      <label>目标生命<input type="number" id="eHp" value="20000" min="0" max="99999999" step="1"></label>
     </div>
 
+    <details class="ws-tools" id="simulation">
+      <summary>回合推演　·　终极模拟 R1–15　 /　12.23 平衡调整</summary>
+      <p>v1.1.3　GPT（Codex）加入开发。叠层计算现可补全盟约、查看关系图和试算干员。</p>
+      <p>普通敌人 · 选择回合查看倍率。领袖生命保持原值，<button type="button" id="restoreBoss">恢复上方领袖预设</button></p>
+      <label>回合 <select id="wave"></select></label>
+      <label>基础生命 <input id="waveHp" type="number" value="10000" min="1" step="1"></label>
+      <button type="button" id="waveApply"></button>
+      <p><strong id="waveResult"></strong></p>
+      <p>绝境模拟 R11–15 生命提高，具体倍率待核实。终极模拟的表中倍率按视频显示精度估算。</p>
+      <a href="https://prts.wiki/w/卫戍协议·规程/更新记录" target="_blank" rel="noopener">PRTS 调整记录 ↗</a>　<a href="https://www.bilibili.com/video/BV1fDSnzaEtB/?t=13" target="_blank" rel="noopener">黑蓑影卫攻略组等 · 实测表 ↗</a>
+    </details>
     <div class="kpis">
       <div class="kpi"><div class="k">攻击力</div><div class="v" id="kAtk">—</div></div>
       <div class="kpi"><div class="k">攻击速度</div><div class="v" id="kAs">—</div></div>
@@ -2305,6 +2393,7 @@ html[data-theme="ursus"] .lobby-pacts img:hover{opacity:1!important;filter:none!
       <div class="kpi gold"><div class="k">技能总伤</div><div class="v" id="kTotal2">—</div></div>
     </div>
 
+    <div id="durationHint" class="bossnote"></div>
     <details class="detail" id="detailBox" open>
       <summary>加成明细 / 计算过程</summary>
       <div id="detail"></div>
@@ -2383,7 +2472,7 @@ html[data-theme="ursus"] .lobby-pacts img:hover{opacity:1!important;filter:none!
   <section class="panel covsum" aria-label="各盟约新增层数">
     <div class="ph"><b>各盟约新增层数</b>
       <span class="sp">回合 <input class="stimes" id="stTurns" type="number" min="1" max="20" value="1" aria-label="回合数">　投资人初始层数 <input class="stimes" id="stTouziL" type="number" min="0" max="999" value="0" title="投资人达到100层后『获得时』特质每次触发3次；未达到100层触发2次" aria-label="投资人初始层数">　调度中心等级 <input class="stimes" id="stShopLv" type="number" min="1" max="6" value="3" title="经济系统：调度中心等级，影响截云『获得时获得等同于调度中心等级的炎层数』等" aria-label="调度中心等级"></span></div>
-    <div class="covchips" id="covChips"></div>
+    <div class="ws-tools"><b>阵容推演</b> · 试算沿用伤害页的装备和增益，候选按盟约匹配，未过滤禁用干员。<div id="squadPlan"></div></div><div class="covchips" id="covChips"></div>
       <div class="stackdetail" id="stackDetail"></div>
     <div class="stnote">数值取自 PRTS 干员数据库（12-02 后）。持续叠加按回合累乘，单次 / 获得时只算一次；
       身前一格、周围 8 格、带「每次提升额外 +1」的加成已计入。</div>
@@ -2431,7 +2520,7 @@ html[data-theme="ursus"] .lobby-pacts img:hover{opacity:1!important;filter:none!
   <div class="lobby-lineup" id="lobbyLineup" aria-hidden="true"></div>
   <div class="lobby-footer">
     <div class="lobby-pacts" id="lobbyPacts" aria-hidden="true"></div>
-    <div class="lobby-foottext"><b>阵容 · 策略 · 盟约查询</b><span>伤害计算 · 叠层计算 · 图鉴 · 阿戈尔计算器 · 夯拉榜，都在终端里等你</span></div>
+    <div class="lobby-foottext"><b>阵容 · 策略 · 盟约查询</b><span>伤害计算 · 叠层计算 · 图鉴 · 阿戈尔计算器 · 夯拉榜 · 非官方同人工具</span></div>
     <button type="button" class="lobby-bg-btn" id="lobbyBgBtn" data-tip="大厅背景与音乐" aria-label="大厅背景与音乐" title="大厅背景与音乐"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="1"/><circle cx="8.2" cy="9.5" r="1.4"/><path d="M4 17l5.2-5 4 3.6 2.6-2.2L20 17"/></svg></button>
     <button type="button" class="lobby-guide-btn" id="lobbyGuide" data-tip="玩法说明" aria-label="玩法说明" title="玩法说明"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.6c2.8-.7 5.3-.3 7 1.2v12c-1.7-1.5-4.2-1.9-7-1.2z"/><path d="M21 5.6c-2.8-.7-5.3-.3-7 1.2v12c1.7-1.5 4.2-1.9 7-1.2z"/><path d="M12 6.8v12"/></svg></button>
     <button type="button" class="lobby-enter" id="lobbyEnter">进入终端 →</button>
@@ -2478,8 +2567,8 @@ html[data-theme="ursus"] .lobby-pacts img:hover{opacity:1!important;filter:none!
 <div class="pass-mask" id="passMask" hidden></div>
 <div class="pass-modal" id="passModal" hidden role="dialog" aria-modal="true" aria-label="我的出战 · 自定义通行证">
   <div class="pm-head">
-    <div><small>我的出战 · 跟随账号 · 点击下方名字可修改</small><input class="pm-name" id="passNameInput" type="text" maxlength="14" value="博士#0001" aria-label="修改通行证名字" spellcheck="false"></div>
-    <button type="button" class="pm-close" id="passClose" aria-label="关闭通行证设置">×</button>
+    <div><small>我的出战 · 本机保存 · 点击下方名字可修改</small><input class="pm-name" id="passNameInput" type="text" maxlength="14" value="博士#0001" aria-label="修改通行证名字" spellcheck="false"></div>
+    <button type="button" id="accountEntry" hidden>账号中心</button><button type="button" class="pm-close" id="passClose" aria-label="关闭通行证设置">×</button>
   </div>
   <div class="pm-body">
     <div class="pm-preview"><div id="passPreview"></div><div class="pm-previewhint">通行证实时预览<br>完成出战后会直接展示在大厅右侧，光效持续流动</div></div>
@@ -2537,7 +2626,7 @@ html[data-theme="ursus"] .lobby-pacts img:hover{opacity:1!important;filter:none!
   <section class="panel cxpanel" aria-label="图鉴">
     <div class="cxhero">
       <h2>图鉴</h2>
-      <p>盟约、干员、策略、装备、自选、敌人、地图、机变、模式、版本变化与关系图。数据以 PRTS 为准，对齐至 12.02 调整版；全部离线可查。</p>
+      <p>盟约、干员、策略、装备、自选、敌人、地图、机变、模式、版本变化与关系图。数据以 PRTS 为准，干员与装备沿用 12.02 数据，模式调整至 12.23；全部离线可查。</p>
     </div>
     <div class="cxcats" id="cxCats" role="tablist" aria-label="图鉴分类"></div>
     <div class="cxtools" id="cxTools" hidden></div>
@@ -2624,6 +2713,53 @@ html[data-theme="ursus"] .lobby-pacts img:hover{opacity:1!important;filter:none!
 
 <script type="application/json" id="DATA">__DATA_JSON__</script>
 <script type="application/json" id="ICONS">__ICONS_JSON__</script>
+<footer class="site-footer" id="siteFooter" aria-label="免责声明与版权说明">
+  <div class="sf-head"><b>非官方同人工具 · 免责声明</b><span>DISCLAIMER / 序列Ⅰ · v1.1.3</span></div>
+  <p class="sf-main">本站是《明日方舟》玩家制作的免费、非商业性同人辅助工具，不是鹰角网络官网，也不是 PRTS Wiki 官方或合作站点；与上海鹰角网络科技有限公司及其关联公司、PRTS Wiki 运营方均无隶属、合作、授权或代言关系。站内游戏内容仅供学习交流、玩法说明与游戏辅助参考。</p>
+  <div class="sf-tools">
+    <div class="sf-dl">
+      <div class="sf-sec-head"><b>软件下载</b><small>DOWNLOAD</small><a href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases" target="_blank" rel="noopener noreferrer">全部 Release ↗</a></div>
+      <div class="sf-dl-row">
+        <a class="sf-dl-btn" href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/download/v1.1.0/weishu-desktop-v1.1.exe" target="_blank" rel="noopener noreferrer"><span class="sf-dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg></span><span class="sf-dl-txt"><b>Windows 安装版</b><small>EXE · v1.1.0 · 约 226 MB</small></span><span class="sf-dl-arrow" aria-hidden="true">↓</span></a>
+        <a class="sf-dl-btn" href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/download/v1.1.0/weishu-desktop-v1.1.zip" target="_blank" rel="noopener noreferrer"><span class="sf-dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2M5 7h14l1 12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M12 7v3M12 13v2M12 17v1"/></svg></span><span class="sf-dl-txt"><b>Windows 桌面压缩包</b><small>ZIP · v1.1.0 · 约 222 MB</small></span><span class="sf-dl-arrow" aria-hidden="true">↓</span></a>
+        <a class="sf-dl-btn" href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/download/v1.1.0/weishu-calculator-android-v1.1.apk" target="_blank" rel="noopener noreferrer"><span class="sf-dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4M11 19h2"/></svg></span><span class="sf-dl-txt"><b>Android 手机版</b><small>APK · v1.1.0 · 约 221 MB</small></span><span class="sf-dl-arrow" aria-hidden="true">↓</span></a>
+        <a class="sf-dl-btn" href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi/releases/download/v1.1.2/weishu-web-v1.1.2.zip" target="_blank" rel="noopener noreferrer"><span class="sf-dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="sf-dl-txt"><b>网页版离线整包</b><small>ZIP · v1.1.2 · 约 233 MB</small></span><span class="sf-dl-arrow" aria-hidden="true">↓</span></a>
+      </div>
+      <p class="sf-dl-note">Windows 与 Android 成品目前对应 v1.1.0 扩充完整版（未重建）；在线网页版为 v1.1.3，离线整包仍为 v1.1.2。压缩包为 ZIP 格式，网页整包解压后请保留同目录 lobby-assets/。</p>
+    </div>
+    <div class="sf-support">
+      <div class="sf-sec-head"><b>微信打赏</b><small>SUPPORT</small></div>
+      <p>如果这个小工具帮到了你，可以请维护者喝杯咖啡。打赏完全自愿，不影响任何功能使用，感谢每一份支持。</p>
+      <button type="button" class="sf-donate-btn" id="sfDonateBtn" aria-haspopup="dialog"><span aria-hidden="true">♡</span> 微信打赏</button>
+    </div>
+  </div>
+  <div class="sf-grid">
+    <p><b>版权归属</b>：《明日方舟》及相关名称、标识、角色、立绘、图片、动画、音频、玩法说明与文本原文等，版权归上海鹰角网络科技有限公司及其关联公司或原权利人所有。本站不以任何方式主张对上述官方素材享有权利，相关名称与标识仅用于识别、说明与介绍。</p>
+    <p><b>官方素材使用边界</b>：玩法说明图片、大厅主题背景、官方大厅音乐与部分游戏数据整理自官方公开资源及 PRTS Wiki 等公开资料，仅用于非商业同人展示、玩法说明、资料查询与游戏辅助参考；本站不将官方游戏素材纳入开放许可，也未获得官方赞助、认证或背书。如权利人认为使用不当，可联系维护者调整或移除。</p>
+    <p><b>原创内容许可</b>：除另有声明，本站原创的界面设计、整理说明与文案采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>（署名—非商业性使用—相同方式共享）许可；转载或改编请署名维护者、注明来源并保持相同方式共享，且不得用于商业用途。程序代码按仓库 <a href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a> 中的 MIT 许可提供；官方游戏素材不在此许可范围内。</p>
+    <p><b>数据与责任范围</b>：图鉴、伤害 / 叠层 / 阿戈尔计算与关系图谱由社区根据公开资料整理或按规则推演，本站尽合理努力维护，但不对其准确性、完整性、及时性或对特定用途的适用性作保证；版本更新可能导致计算与游戏实际存在差异，请以游戏内规则、官方公告及实际表现为准。因使用或依赖本站内容产生的风险由使用者自行承担，法律另有强制规定的从其规定；外部链接由第三方提供，其内容与可用性不在本站控制范围。</p>
+    <p><b>打赏说明</b>：微信打赏完全自愿，属于对维护者的无偿支持，不构成购买软件、订阅、付费服务或官方捐赠，不提供对应付费权益，也不影响任何功能的使用；请量力而行，未成年人应在监护人同意后进行。打赏款项由微信支付及其收款方处理，本站静态页面不接触银行卡或支付密码。</p>
+    <p><b>本机数据与隐私</b>：本站是纯静态前端，没有账号系统、后台数据库或自有统计脚本；主题、通行证、大厅背景与音乐设置、夯拉榜等仅保存在当前浏览器本地，不会由本站代码上传。托管平台可能按其自身规则记录常规访问日志；点击外部链接、下载软件或进入微信打赏后会受对应平台隐私政策约束。本站不提供游戏下载、充值、代练等商业服务，也不收集个人信息。</p>
+  </div>
+  <nav class="sf-legal-links" aria-label="法律与隐私页面"><a href="disclaimer.html">免责声明</a><span>·</span><a href="privacy.html">隐私政策</a><span>·</span><a href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi" target="_blank" rel="noopener noreferrer">关于与反馈 ↗</a></nav>
+  <div class="sf-badges" aria-label="本站许可与声明徽标">
+    <a class="sf-badge cc" href="disclaimer.html#license"><span class="sf-badge-ic">CC</span><span><b>BY-NC-SA 4.0</b><small>原创内容许可</small></span></a>
+    <a class="sf-badge mit" href="disclaimer.html#license"><span class="sf-badge-ic">MIT</span><span><b>MIT License</b><small>程序代码许可</small></span></a>
+    <span class="sf-badge plain"><span class="sf-badge-ic">!</span><span><b>非官方同人</b><small>与鹰角 / PRTS 无关联</small></span></span>
+    <span class="sf-badge plain"><span class="sf-badge-ic">◎</span><span><b>纯静态前端</b><small>无追踪 · 数据仅存本机</small></span></span>
+  </div>
+  <div class="sf-bottom"><span>维护者：lz-Erai（社区个人项目） · <a href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi" target="_blank" rel="noopener noreferrer">GitHub 仓库 / 问题反馈 ↗</a></span><span>2026-12-25 · 网页版 v1.1.3 · GPT（Codex）加入协作开发</span></div>
+</footer>
+<div class="donate-mask" id="donateMask" hidden></div>
+<div class="donate-modal" id="donateModal" hidden role="dialog" aria-modal="true" aria-label="微信打赏">
+  <button type="button" class="donate-close" id="donateClose" aria-label="关闭微信打赏">×</button>
+  <div class="donate-kicker">SUPPORT // WECHAT PAY</div>
+  <h2>请维护者喝杯咖啡</h2>
+  <p class="donate-sub">如果这个小工具帮到了你，欢迎微信扫码打赏；完全自愿，感谢每一份支持。</p>
+  <div class="donate-qr"><img src="lobby-assets/donate/wechat-pay.jpg" alt="微信打赏收款码" width="1171" height="1594" draggable="false"></div>
+  <div class="donate-tip">打开微信「扫一扫」或长按识别二维码</div>
+  <button type="button" class="donate-done" id="donateDone">关闭</button>
+</div>
 <script type="application/json" id="STACK">__STACK_JSON__</script>
 <script type="application/json" id="RULES">__RULES_JSON__</script>
 <script type="application/json" id="ACT">__ACT_JSON__</script>
@@ -3038,228 +3174,7 @@ function attributes(){
   return A;
 }
 
-/* ---------- 伤害（按 PRTS 游戏数据基础）----------
-   物理 = max(5%·A, A − (1−穿透%)·max(0, 防御−穿透点))
-   法术 = max(5%·A, A × (100 − max(0, (1−穿透%)·max(0, 法抗−穿透点)))/100)
-   法抗为负时按 0 处理，不给额外增伤 */
-function hit(atkVal, type, def, res, penDef, penRes){
-  if(type === '真实') return atkVal;
-  if(type === '法术'){
-    var er = Math.max(0, Math.min(100, (1 - penRes) * Math.max(0, res)));
-    return Math.max(atkVal * 0.05, atkVal * (1 - er/100));
-  }
-  var ed = Math.max(0, (1 - penDef) * Math.max(0, def));
-  return Math.max(atkVal * 0.05, atkVal - ed);
-}
-function calc(){
-  var op = curOp(), A = attributes();
-  var B = A.buff || { atkPct:0, flat:0, as:0, defFlat:0, defPct:0, resFlat:0, resPct:0, flatAdd:0, weakAll:0, weakPhys:0, weakMag:0, list:[] };
-  var def = Math.max(0, ((Number(S.enemy.def) || 0) - B.defFlat) * (1 - B.defPct));
-  var res = Math.max(0, ((Number(S.enemy.res) || 0) + A.enemyResDown - B.resFlat) * (1 - B.resPct));
-  var hp = Number(S.enemy.hp) || 0;
-  var type = op.dt || '物理';
-
-  var list = op.sk || [];
-  var idx = Math.min(S.skill, list.length - 1);
-  var selS = (idx >= 0 && list[idx]) ? list[idx] : null;
-  var selD = (selS && selS.d) || {};
-  /* 治疗位：只有选到带「伤害类型 / 倍率」的输出技能时才算出伤 */
-  var offensive = !!(selD['伤害类型'] || selD['倍率']);
-  if(type === '治疗' && !offensive) return { A: A, heal: true, op: op, type: type };
-  var healType = (type === '治疗');
-
-  var weak = function(t){
-    return 1 + B.weakAll + (t === '法术' ? B.weakMag : t === '物理' ? B.weakPhys : 0);
-  };
-  /* 弱点伤害：物理与法术各算一次，取较高值（双模机械臂 / 山 / 杰克 / 伺夜 / 水灯心等） */
-  var dmgFinal = function(amount, t){
-    if(A.weakness && (t === '物理' || t === '法术')){
-      var hpWeak = hit(amount, '物理', def, res, A.penDef, A.penRes) * weak('物理');
-      var hmWeak = hit(amount, '法术', def, res, A.penDef, A.penRes) * weak('法术');
-      return Math.max(hpWeak, hmWeak);   /* 转换后按实际生效类型匹配脆弱 */
-    }
-    return hit(amount, t, def, res, A.penDef, A.penRes) * weak(t);
-  };
-  /* 奥术附伤：每一段伤害独立附加一次「攻击力 × (20% + 0.4%×层数)」的法术伤害（附伤本身不再触发） */
-  var arcRate = A.arcaneRate || 0;
-  var arcOf = function(atkMoment, hits){
-    if(!(arcRate > 0) || !(hits > 0)) return 0;
-    return dmgFinal(atkMoment * arcRate / 100, '法术') * A.dmgScale * hits;
-  };
-
-  /* 攻击附伤：装备 / 模组 / 伊比利亚骨刺刀等的额外法术 / 真实伤害；每个伤害实例触发一次 */
-  var extraOf = function(a){
-    var z = 0;
-    if(A.extraMagic) z += dmgFinal(a * A.extraMagic/100, '法术') * A.dmgScale;
-    if(A.extraTrue) z += a * A.extraTrue/100;
-    return z;
-  };
-  var noNormal = (op.sub === '解放者' || op.sub === '吟游者');
-  var per = 0;
-  if(!healType && !noNormal){
-    per = dmgFinal(A.atk, type) * A.dmgScale;
-    per += extraOf(A.atk);
-    if(B.flatAdd && type === '法术') per += B.flatAdd;
-    per += arcOf(A.atk, 1);
-  } else if(noNormal){
-    A.notes.push('职业特性｜' + op.sub + '通常不进行普通攻击，普攻 DPS 记 0；只计算技能期伤害');
-  } else {
-    A.notes.push('治疗位｜普通攻击为治疗，不计输出；下面只算所选输出技能的伤害');
-  }
-  /* 伊比利亚盟约持续伤害：干员在场时为法术流失，不吃脆弱等伤害增减益（不受 weak() 影响） */
-  var dot = A.dotPct ? hit(A.atk * A.dotPct/100, '法术', def, res, A.penDef, A.penRes) * A.dmgScale : 0;
-  /* 塑灵循环（白铁 3 技能装置）：每次撞击 50% 攻击力法术伤害 + 固定法抗穿透 */
-  var morphDps = 0;
-  if(B.morph){
-    var mres = Math.max(0, res - (B.morphPen || 0));
-    var mhit = hit(A.atk * (B.morphScale || 0.5), '法术', def, mres, A.penDef, A.penRes) * A.dmgScale * weak('法术');
-    morphDps = mhit * (B.morphPerSec || 2);
-  }
-  var dps = noNormal ? 0 : per / A.interval + dot + morphDps;
-
-  var sk = null;
-  if(idx >= 0 && list[idx]){
-    var s = list[idx], d = s.d || {};
-    var eqNames = []; for(var qi = 0; qi < maxEq(op, S.elite); qi++){ var qE = eqOf(qi); if(qE) eqNames.push(qE.n); }
-    var hasScythe = eqNames.indexOf('汲取者之镰') >= 0 || (eqNames.indexOf('汲取者之心') >= 0 && eqNames.indexOf('汲取者之喙') >= 0);
-    var hasWatch = eqNames.indexOf('可靠怀表') >= 0;
-    var atkGain = Number(d['攻击力']) || 0;
-    var eyjaFirst = (op.n === '艾雅法拉' && s.n === '二重咏唱');
-    if(eyjaFirst) atkGain = 0;                         /* 第一次开启只加攻速；第二次及以后才追加攻击力 +45% */
-    var atkS = A.atk * (1 + atkGain) + (hasScythe ? 0.3 * A.baseAtk * A.atkMul : 0);   /* 镰：技能期再加 30 个百分点（合计 +60%，不乘算装备本身） */
-    var mul = d['倍率'] || 1, seg = d['段数'] || 1;
-    var huangRamp = (op.n === '煌' && s.n === '沸腾爆裂');
-    var atkPeriod = huangRamp ? A.atk * (1 + atkGain * 0.5) : atkS;   /* 煌：攻击力渐增按平均 +30% 估算普通攻击，收尾爆发按满额 */
-    var skAS = A.asEff + (Number(d['攻速']) || 0) + (hasScythe ? 30 : 0);
-    if(hasWatch) skAS = skAS * 0.75;   /* 可靠怀表：技能期间攻速 ×75%，不是减 25 点 */
-    skAS = Math.max(20, Math.min(600, skAS));
-    var periodicOnly = (d['持续伤害'] === undefined && d['持续伤害间隔'] !== undefined && d['倍率'] === undefined && d['攻击力'] === undefined && d['段数'] === undefined && d['间隔加'] === undefined && d['间隔乘'] === undefined && d['攻速'] === undefined);
-    var itvS = Math.max(0.05, (A.baseItv + (d['间隔加'] || 0)) * (d['间隔乘'] || 1)) / (skAS / 100);
-    if(periodicOnly) itvS = Math.max(0.05, Number(d['持续伤害间隔']) || 0.5);
-    if(op.n === '塔露拉' && s.n === '日冕重烈'){ itvS = Math.max(0.05, (A.baseItv + (d['间隔加'] || 0)) * (d['间隔乘'] || 1)); }
-    var sType = d['伤害类型'] || (healType ? '物理' : type);
-    var hasMain = !(d['持续伤害'] !== undefined && d['倍率'] === undefined && d['攻击力'] === undefined && d['段数'] === undefined && d['间隔加'] === undefined && d['间隔乘'] === undefined && d['攻速'] === undefined && d['伤害类型'] === undefined);
-    var dotAmt = d['持续伤害'] !== undefined ? Number(d['持续伤害']) : null;
-    var dotType = d['持续伤害类型'] || '法术';
-    var dotInterval = Math.max(0.05, Number(d['持续伤害间隔']) || 1.0);
-    var sustainedDirect = (s.dur > 0) || (s.dur < 0 && s.trig === '手动');
-    var windowDur = sustainedDirect ? (s.dur > 0 ? s.dur : 30) : 0;   /* 手动无限持续：按 30 秒窗口预演 */
-    var dotOnlySkill = (dotAmt !== null && !hasMain);
-    if(dotOnlySkill && d['持续伤害时长']) windowDur = Number(d['持续伤害时长']);
-    var hS = 0, perS = 0;
-    if(hasMain){
-      hS = dmgFinal(atkPeriod * mul, sType) * A.dmgScale * (d['伤害倍增'] || 1);
-      hS += extraOf(atkPeriod * mul);
-      if(B.flatAdd && sType === '法术') hS += B.flatAdd;
-      perS = hS * seg + arcOf(atkPeriod, seg);
-    }
-    var dotTick = 0, dotTicks = 0;
-    if(dotAmt !== null){
-      dotTick = dmgFinal(atkS * mul * dotAmt, dotType) * A.dmgScale * (d['伤害倍增'] || 1);
-      dotTicks = windowDur > 0 ? Math.max(1, Math.round(windowDur / dotInterval)) : 1;
-    }
-    var mainTotal = (hasMain && !dotOnlySkill) ? (windowDur > 0 ? perS / itvS * windowDur : perS) : 0;
-    var dotTotal = dotTick * dotTicks;
-    var addBurst = function(v, atkMoment){
-      var bb = dmgFinal(atkMoment * v, sType) * A.dmgScale * (d['伤害倍增'] || 1);
-      bb += extraOf(atkMoment * v);
-      if(B.flatAdd && sType === '法术') bb += B.flatAdd;
-      return bb;
-    };
-    var openHit = 0, endHit = 0;
-    if(Number(d['开局伤害']) > 0) openHit = addBurst(Number(d['开局伤害']), atkS);
-    if(Number(d['收尾伤害']) > 0) endHit = addBurst(Number(d['收尾伤害']), atkS);
-    var coreTotal = mainTotal + dotTotal + openHit + endHit + morphDps * (windowDur || 1);
-    var total = coreTotal + (windowDur > 0 ? dot * windowDur : dot * itvS);
-    var skDps = (windowDur > 0 ? coreTotal / windowDur : coreTotal / itvS) + dot;
-    var shownPer = hasMain ? perS : (dotAmt !== null ? dotTick : 0);
-    var shownItv = (dotOnlySkill || periodicOnly) ? dotInterval : itvS;
-    sk = { s: s, idx: idx, per: shownPer, itv: shownItv, dps: skDps, targets: d['目标'] || 1, dur: windowDur,
-           total: total, atkS: atkS, seg: seg, sType: sType, healOp: healType, custom: false };
-    if(d['攻速'] !== undefined || hasWatch || hasScythe || Math.abs(skAS - A.asEff) > 0.01) A.notes.push('技能｜' + s.n + '：技能攻速 ' + Math.round(skAS) + '（基础 ' + Math.round(A.asEff) + (d['攻速'] ? '，技能 +' + d['攻速'] : '') + (hasWatch ? '，可靠怀表技能期 ×75%' : '') + (hasScythe ? '，汲取者之镰技能期攻击 +30 个百分点 / 攻速 +30' : '') + '）→ 攻击间隔 ' + itvS.toFixed(2) + 's');
-    if(huangRamp) A.notes.push('技能｜' + s.n + '：攻击力渐增按平均 +' + (atkGain * 50) + '% 估算普通攻击，收尾爆发按满额 +' + (atkGain * 100) + '% × ' + Math.round(Number(d['收尾伤害']) * 100) + '% 计算');
-    if(dotAmt !== null) A.notes.push('技能持续伤害｜' + s.n + '：每 ' + dotInterval + 's 一跳，每跳 ' + Math.round(dotAmt * 1000) / 10 + '% 攻击力（' + dotType + '），共 ' + dotTicks + ' 跳 ≈ ' + n0(dotTotal));
-    if(openHit > 0 || endHit > 0) A.notes.push('技能爆发｜' + s.n + (openHit > 0 ? ' 开启瞬间 ' + Math.round(Number(d['开局伤害']) * 100) + '% ≈ ' + n0(openHit) : '') + (endHit > 0 ? ' 结束时 ' + Math.round(Number(d['收尾伤害']) * 100) + '% ≈ ' + n0(endHit) : ''));
-    if(eyjaFirst) A.notes.push('技能｜二重咏唱：按首次开启计算 — 仅攻速 +45%；第二次及以后使用才追加攻击力 +45%');
-    if(op.n === '逻各斯' && s.n === '提喻'){
-      var nTicks = Math.max(1, Math.round(windowDur / itvS));
-      var sumM = 0;
-      for(var ti = 1; ti <= nTicks; ti++){ sumM += 0.5 + 2.5 * Math.min(1, (ti * itvS) / 5); }
-      sk.per = hS * 0.5; sk.total = hS * sumM + dot * windowDur; sk.dps = sk.total / windowDur; sk.custom = true;
-      sk.note = '每 ' + itvS + 's 一跳，倍率 50% 线性提升至 300%（锁定 5 秒达上限后保持），' + nTicks + ' 跳合计倍率 ' + sumM.toFixed(2);
-      A.notes.push('技能｜提喻：' + sk.note);
-    }
-    if(op.n === '假日威龙陈' && s.n === '“假日风暴”'){
-      var hitG = dmgFinal(atkS, sType) * A.dmgScale + extraOf(atkS); if(B.flatAdd && sType === '法术') hitG += B.flatAdd;
-      var attacksG = 16, hitsG = 2, totalG = attacksG * hitsG * hitG, durG = attacksG * itvS;
-      sk.per = hitG * hitsG; sk.itv = itvS; sk.dur = durG; sk.dps = totalG / durG + dot; sk.total = totalG + dot * durG; sk.seg = 1; sk.custom = true;
-      sk.note = '32 发弹药，每次攻击消耗 2 发 → 16 次攻击 × 每次 2 段 = 32 段';
-      A.notes.push('技能｜' + s.n + '：' + sk.note + '；按 32 段完整打完计算（' + n0(durG) + ' 秒）');
-    }
-  }
-
-  /* ---------- 维什戴尔：投掷手多段 + 余震 + 残影爆炸，每段独立吃护甲并各自触发奥术 ---------- */
-  if(op.n === '维什戴尔' && !healType){
-    var ewElite = !!S.elite, ewMod = !!(S.mod && ewElite && curForm().mod);
-    var ewMain = ewElite ? (ewMod ? 1.25 : 1.15) : 1.0;      /* 好礼：主目标 115% / 模组 3 级 125% */
-    var ewBoom = ewElite ? (ewMod ? 1.75 : 1.50) : 0;        /* 残影爆炸 150% / 模组 175%，15% 概率 */
-    var ewSeg = ewMod ? 3 : 2;                               /* 模组「祖宗发射器」：后两次为余震 50% */
-    var ewRest = ewSeg - 1;
-    var ewCnt = ewSeg + 0.15 * ewRest;                       /* 每次攻击触发的奥术段数期望 */
-    var ewPhys = function(v){ return dmgFinal(v, '物理') * A.dmgScale; };
-    var ewDmg = function(a, sc){
-      var main = ewPhys(a * sc * ewMain);
-      var aft = ewRest * ewPhys(a * sc * 0.5);
-      var boom = ewBoom ? ewRest * 0.15 * ewPhys(a * sc * ewBoom) : 0;
-      return main + aft + boom;
-    };
-    var ewAtk = function(a, sc){ return ewDmg(a, sc) + extraOf(a * sc) + arcOf(a, ewCnt); };
-    per = ewAtk(A.atk, 1.0);
-    dps = per / A.interval + dot + morphDps;
-    A.notes.push('维什戴尔｜投掷手：' + ewSeg + ' 段（主目标 ' + (ewMain*100) + '%' + (ewRest ? ' + 余震 50% ×' + ewRest : '') + '）' +
-      (ewBoom ? '；残影爆炸 ' + Math.round(ewBoom*100) + '% × 15% 期望' : '') + '；每段独立吃护甲，未合并减甲');
-    if(arcRate > 0) A.notes.push('奥术｜每段伤害独立触发：主 ' + ewSeg + ' 段 + 残影爆炸期望 ' + (0.15*ewRest).toFixed(2) + ' 段 = 每次攻击 ' + ewCnt.toFixed(2) + ' 段附伤');
-    if(sk && idx === 1){
-      var aS = sk.atkS;
-      var half = Math.floor(12.5 / sk.itv);
-      var hitsAll = Math.floor(25 / sk.itv);
-      var after = Math.max(0, hitsAll - half);
-      var p1 = half * ewAtk(aS, 1.0);
-      var p2 = after * 4 * ewAtk(aS, 0.70);
-      var total = p1 + p2;
-      sk.per = ewAtk(aS, 1.0);
-      sk.dps = total / 25 + dot + morphDps;
-      sk.total = total + dot * 25 + morphDps * 25;
-      sk.targets = 3;
-      sk.custom = true;
-      sk.note = '前 12.5s：' + half + ' 次普通投掷（主 ' + (ewMain*100) + '% + 余震 ×' + ewRest + '）；过载 12.5s：' + after + ' 次 × 4 连发（每发 70% 攻击力，同样带余震）；单目标期望';
-      A.notes.push('维什戴尔｜饱和复仇：' + sk.note);
-      if(arcRate > 0) A.notes.push('奥术｜过载每发都是独立攻击，每发 ' + ewCnt.toFixed(2) + ' 段附伤；一次过载攻击 4 发 = ' + (4*ewCnt).toFixed(2) + ' 段');
-    }
-  }
-
-  /* ---------- 莫菲丝：卡尔顿撞击每 0.1s 一跳，每跳独立触发奥术 ---------- */
-  if(op.n === '莫菲丝' && !healType){
-    var up = (S.mfCrash === undefined || S.mfCrash === null) ? 0.5 : Number(S.mfCrash);
-    if(up > 0){
-      var crashDps = function(a){
-        var perTick = hit(a * 0.10, '法术', def, res, A.penDef, A.penRes) * A.dmgScale * weak('法术') + arcOf(a, 1);
-        return 10 * up * perTick;
-      };
-      var cn = crashDps(A.atk);
-      dps += cn;
-      A.notes.push('莫菲丝｜卡尔顿撞击：每 0.1 秒 10% 攻击力法伤，' + (up >= 1 ? '一直触发（10 跳/秒）' : '半数触发（5 跳/秒）') + '；每跳独立触发奥术附伤');
-      if(sk && sk.dur > 0){
-        var cs = crashDps(sk.atkS);
-        sk.dps += cs; sk.total += cs * sk.dur;
-        A.notes.push('莫菲丝｜技能期撞击改用技能攻击力，已计入技能 DPS 与总伤');
-      }
-    }
-  }
-
-  return { A: A, per: per, dot: dot, dps: dps, morph: morphDps, skill: sk, type: type, op: op, hp: hp, def: def, res: res };
-}
-
+__DAMAGE_JS__
 /* ---------- 渲染 ---------- */
 var RANK = ['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ'];
 var SKNUM = ['一','二','三','四','五'];
@@ -3386,6 +3301,8 @@ function renderCov(){
 
 function renderOut(){
   var r = calc();
+  $('durationHint').textContent = r.hp>0 && r.dps>0 && !r.heal ?
+    '按持续普攻 DPS 估算 · 目标生命 ÷ DPS ≈ '+(r.hp/r.dps).toFixed(1)+' 秒（不含技能与转火）' : '';
   if(r.heal){
     $('kAtk').textContent = n0(r.A.atk);
     $('kAs').textContent = Math.round(r.A.asEff);
@@ -3432,1819 +3349,17 @@ function renderOut(){
 
 
 /* ================= 叠层计算 v2 ================= */
-var STACK = JSON.parse(document.getElementById('STACK').textContent);
-var RULES = JSON.parse(document.getElementById('RULES').textContent);
-var RN = {}, STACKN = {};
-RULES.forEach(function (r) { RN[r.n] = r; });
-STACK.forEach(function (x) { STACKN[x.n] = x; });
-
-var GRID = 9, CELLS = GRID * GRID;
-var ST_GRADE = { 'Ⅰ': 1, 'Ⅱ': 2, 'Ⅲ': 3, 'Ⅳ': 4, 'Ⅴ': 5, 'Ⅵ': 6 };
-var ACT = JSON.parse(document.getElementById('ACT').textContent);
-var COVEQ = JSON.parse(document.getElementById('COVEQ').textContent);
-var EQST = JSON.parse(document.getElementById('EQST').textContent);
-var EQLIST = JSON.parse(document.getElementById('EQLIST').textContent);
-var STAGES = ['自由布阵 9×9', '战场 01', '战场 02', '战场 03', '战场 04', '战场 05', '战场 06',
-              '战场 09', '战场 10', '战场 11', '战场 12', '战场 07', '战场 08'];
-
-function colOf(i){ return i % GRID; }
-function rowOf(i){ return Math.floor(i / GRID); }
-function labelOf(i){ return String.fromCharCode(65 + colOf(i)) + (rowOf(i) + 1); }
-
-function stackState(){
-  if (!Array.isArray(S.board) || S.board.length !== CELLS) {
-    var old = Array.isArray(S.board) ? S.board : [];
-    S.board = [];
-    for (var i = 0; i < CELLS; i++) {
-      var o = old[i] && old[i].op && (STACKN[old[i].op] || RN[old[i].op]) ? old[i] : null;
-      S.board.push(o ? { op: o.op, elite: o.elite ? 1 : 0, facing: o.facing || 'right', job: o.job || '', eq1: o.eq1 || '', eq2: o.eq2 || '', t1: o.t1 || 'base', t2: o.t2 || 'base', kills: o.kills || 1, deploys: o.deploys || 1 }
-                     : null);
-    }
-  }
-  if (typeof S.stackTurns !== 'number') S.stackTurns = 1;
-  if (typeof S.stShopLv !== 'number') S.stShopLv = 3;
-  if (typeof S.sel !== 'number') S.sel = -1;
-  if (!S.stage) S.stage = STAGES[0];
-  return S.board;
-}
-/* ===== 叠层计算器 · 战场地图（与阿戈尔计算器共用 AG_RAW_MAPS / AG_TERRAIN） ===== */
-function stMap(){
-  if(!S.stage || S.stage.indexOf('自由布阵')===0) return null;
-  for(var i=0;i<AG_RAW_MAPS.length;i++){ if(AG_RAW_MAPS[i].name===S.stage) return AG_RAW_MAPS[i]; }
-  return null;
-}
-function stWhy(i,name){
-  var m=stMap(); if(!m) return '';
-  var x=colOf(i), y=rowOf(i);
-  if(y>=4) return '该格在当前战场地图之外';
-  var t=AG_TERRAIN[(m.tiles[y]||'').charAt(x)]||AG_TERRAIN['-'];
-  if(!t.deployable) return '该格为'+t.label+'，不可部署';
-  if(t.elevated && agIsMelee(name)) return '该格为高台，近战干员无法部署（仅远程可上高台）';
-  return '';
-}
-function stAllowed(i,name){ return !stWhy(i,name); }
-function stSetStage(stage){
-  S.stage=stage; var board=stackState(), m=stMap(), removed=0;
-  if(m){ for(var i=0;i<CELLS;i++){ if(board[i] && (!stAllowed(i,board[i].op))){ board[i]=null; removed++; } } }
-  if(S.sel>=0 && !board[S.sel]) S.sel=-1;
-  save(); renderStack(); return removed;
-}
-function stRenderMapModal(){
-  var box=$('stMapGrid'); if(!box) return; var cur=stMap()?stMap().id:'';
-  var blank='<button type="button" class="agmapcard'+(cur===''?' on':'')+'" data-stmap="">'+agMiniMapHTML('01',false).replace('agmini','agmini stblankmini')+'<b>自由布阵 9×9</b><small>保留原本的 9×9 空白棋盘 · 全 81 格可部署</small></button>';
-  box.innerHTML=blank+AG_RAW_MAPS.map(function(m){
-    var c={}; m.tiles.join('').split('').forEach(function(ch){ var k=(AG_TERRAIN[ch]||{}).kind||'void'; c[k]=(c[k]||0)+1; });
-    return '<button type="button" class="agmapcard'+(cur===m.id?' on':'')+'" data-stmap="'+m.id+'">'+agMiniMapHTML(m.id,false)+'<b>'+cxEsc(m.name)+'</b><small>9 × 4 · 地面 '+(c.ground||0)+' · 高台 '+(c.high||0)+' · 围栏 '+(c.fence||0)+' · 特殊 '+(c.special||0)+' · 障碍 '+(c.obstacle||0)+(m.devices?' · 装置':'')+'</small></button>';
-  }).join('');
-}
-
-function covsOf(cell){
-  if (!cell || !cell.op) return [];
-  var r = RN[cell.op], st = STACKN[cell.op];
-  var list = (r && r.covs0 ? r.covs0.slice() : (st ? [st.cov] : []));
-  if (cell.job && list.indexOf(cell.job) < 0) list.push(cell.job);
-  if (cell.elite && list.indexOf('绝技') < 0) list.push('绝技');
-  return list;
-}
-
-function stepIdx(i, facing, forward){
-  var d = 1;
-  if (!forward) d = -1;
-  if (facing === 'left')  { var c = colOf(i) - d; return (c < 0 || c >= GRID) ? -1 : rowOf(i) * GRID + c; }
-  if (facing === 'right') { var c2 = colOf(i) + d; return (c2 < 0 || c2 >= GRID) ? -1 : rowOf(i) * GRID + c2; }
-  if (facing === 'up')    { var r = rowOf(i) - d; return (r < 0 || r >= GRID) ? -1 : r * GRID + colOf(i); }
-  var r2 = rowOf(i) + d;   return (r2 < 0 || r2 >= GRID) ? -1 : r2 * GRID + colOf(i);
-}
-function frontIdx(i, facing){ return stepIdx(i, facing, true); }
-function near8(i){
-  var out = [i], r0 = rowOf(i), c0 = colOf(i);
-  for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
-    if (!dr && !dc) continue;
-    var r = r0 + dr, c = c0 + dc;
-    if (r >= 0 && r < GRID && c >= 0 && c < GRID) out.push(r * GRID + c);
-  }
-  return out;
-}
-
-function covCounts(){
-  var board = stackState(), cnt = {}, names = {};
-  board.forEach(function (c) {
-    if (!c || !c.op) return;
-    covsOf(c).forEach(function (k) {
-      names[k] = names[k] || {};
-      names[k][c.op] = 1;
-    });
-  });
-  Object.keys(names).forEach(function (k) { cnt[k] = Object.keys(names[k]).length; });
-  return cnt;
-}
-
-function litMap(){
-  var cnt = covCounts(), lit = {};
-  var he = (cnt['调和'] || 0) >= (ACT['调和'] || 1);   /* 调和给核心盟约 +1 人 */
-  COV.forEach(function (c) {
-    var need = ACT[c.n] || 3;
-    var have = cnt[c.n] || 0;
-    if (c.n === '绝技') have = stackState().filter(function(x){ return x && x.op && x.elite; }).length; /* 精锐均可激活，同名复数也计数 */
-    if (he && c.type === '核心') have += 1;
-    lit[c.n] = have >= need;
-  });
-  return lit;
-}
-
-function stackCalc(){
-  var board = stackState(), lit = litMap();
-  var covCnt = covCounts();
-  var invMult = lit['投资人'] ? ((Number(S.stTouziL) || 0) >= 100 ? 3 : 2) : 1;   /* 投资人：获得时特质触发 2 次 / 初始层数≥100 后 3 次 */
-  var tot = {}, detail = [], turns = Math.max(1, Math.min(20, S.stackTurns || 1));
-  COV.forEach(function (c) { tot[c.n] = 0; });
-
-  function row(i){ return rowOf(i); }
-  function gain(cv, v, ignoreLit, meta){
-    if (!cv || NO_LAYER[cv]) return;   /* 协防干员 / 调和 / 绝技 / 独行 / 投资人没有层数，只参与激活或受益 */
-    if (!ignoreLit && !lit[cv]) return;
-    tot[cv] = (tot[cv] || 0) + v;
-    if (meta) detail.push({ cov: cv, v: v, src: meta.src, kind: meta.kind, per: meta.per,
-                            trig: meta.trig, amy: meta.amy, phase: meta.phase });
-  }
-
-  /* 干员当前售出价格：基准 1；铸铁 2/4、温蒂 3/6；海沫每个休整期结束 +1/+2（上限 4/8 售价） */
-  function salePriceOf(u, roundIdx){
-    if (!u || !u.op) return 0;
-    var over = (u.saleBase !== undefined && u.saleBase !== null && u.saleBase !== '' && isFinite(Number(u.saleBase))) ? Math.max(0, Math.floor(Number(u.saleBase))) : null;
-    var base = over !== null ? over : (u.op === '铸铁' ? (u.elite ? 4 : 2) : (u.op === '温蒂' ? (u.elite ? 6 : 3) : 1));
-    if (u.op === '海沫') { var grow = u.elite ? 2 : 1; return Math.min((over !== null ? over : 1) + (u.elite ? 7 : 3), base + grow * (roundIdx - 1)); }
-    if (u.op === '宴') { var grow2 = u.elite ? 2 : 1; return Math.min((over !== null ? over : 1) + (u.elite ? 5 : 2), base + grow2 * (roundIdx - 1)); }
-    return base;
-  }
-  /* ---- 1. 收集「宿主特质」：自身 + 被授予的 ---- */
-  var host = board.map(function () { return []; });
-  var granters = [];
-
-  board.forEach(function (cell, i) {
-    if (!cell || !cell.op) return;
-    var r = RN[cell.op];
-    if (!r || r.kind === 'capBoost') return;
-    if (cell.op === '铃兰') {
-      /* 铃兰：进入休整期时触发身前一格（精锐两格）其他干员的「获得时」特质，相当于再触发一次 */
-      var lnCur = i, lnLim = cell.elite ? 2 : 1;
-      for (var lnD = 1; lnD <= lnLim; lnD++) {
-        lnCur = stepIdx(lnCur, cell.facing, true);
-        if (lnCur < 0 || !board[lnCur] || !board[lnCur].op) break;
-        var lnTarget = board[lnCur]; if (lnTarget.op === '铃兰') continue;
-        var lnR = RN[lnTarget.op]; if (!lnR) continue;
-        (lnR.effects || []).forEach(function (fe) {
-          if (fe.phase === 'gain' || (fe.trig && fe.trig.indexOf('获得时') >= 0)) host[lnCur].push({ e: fe, src: lnCur, granted: false, merged: 1, extraFrom: '铃兰' });
-        });
-      }
-    }
-    if (cell.op === '荒芜拉普兰德' && cell.elite) {
-      /* 精锐：使所有【叙拉古】干员获得「每击倒一名敌人 +4 层叙拉古，每场战斗至多 +40」 */
-      var lpEff = (RN[cell.op].effects || []).filter(function (x) { return x.tk === 'kill' && (x.onlyCov || []).indexOf('叙拉古') >= 0; })[0];
-      if (lpEff) board.forEach(function (c2, j) {
-        if (j === i || !c2 || !c2.op) return;
-        if (covsOf(c2).indexOf('叙拉古') < 0) return;
-        var m = Object.assign({}, lpEff); m.nv = 4; m.ev = 4; m.nc = 40; m.ec = 40;
-        host[j].push({ e: m, src: i, granted: true, srcElite: true, merged: 1, fromLappland: true });
-      });
-    }
-    if (cell.op === '塞雷娅') {
-      /* 塞雷娅：复制身前一格干员的「休整期结束时」特质（数值按被复制者当前普通/精锐；不递归复制） */
-      var fs = stepIdx(i, cell.facing, true);
-      if (fs >= 0 && board[fs] && board[fs].op && board[fs].op !== '塞雷娅' && RN[board[fs].op]) {
-        (RN[board[fs].op].effects || []).forEach(function (fe) {
-          if (fe.trig && fe.trig.indexOf('休整期结束时') >= 0 && fe.kind !== 'grantFront' && fe.kind !== 'grantBehind' && fe.kind !== 'buffFront') {
-            host[i].push({ e: fe, src: i, granted: true, srcElite: !!board[fs].elite, merged: 1, copiedFrom: board[fs].op });
-          }
-        });
-      }
-      return;
-    }
-    (r.effects || []).forEach(function (e) {
-      if (e.kind === 'grantFront' || e.kind === 'grantBehind') {
-        granters.push({ from: i, cell: cell, e: e, dir: e.kind === 'grantFront' ? 1 : -1 });
-      } else if (e.kind === 'buffFront') {
-        granters.push({ from: i, cell: cell, e: e, buff: true });
-      } else {
-        host[i].push({ e: e, src: i, granted: false });
-      }
-    });
-  });
-
-  /* ---- 2. 授予型：把效果挂到目标干员身上 ----
-     华法琳同品质 bug：同品质多只只把「每次层数」相加，上限仍按单只；
-     不同品质（基础 / 进阶）才各自生效。 */
-  var gr = [];
-  granters.forEach(function (g) {
-    if (g.buff) return;
-    var j = stepIdx(g.from, g.cell.facing, g.dir > 0);
-    if (j < 0 || !board[j] || !board[j].op) return;
-    gr.push({ j: j, g: g, used: false });
-  });
-  gr.forEach(function (x) {
-    if (x.used) return;
-    var g = x.g;
-    if (g.cell.op === '华法琳') {
-      var same = gr.filter(function (y) {
-        return !y.used && y.j === x.j && y.g.cell.op === '华法琳' &&
-               (!!y.g.cell.elite) === (!!g.cell.elite);
-      });
-      same.forEach(function (y) { y.used = true; });
-      var m = {};
-      for (var k in g.e) m[k] = g.e[k];
-      m.nv = same.reduce(function (a, y) { return a + (y.g.e.nv || 0); }, 0);
-      m.ev = same.reduce(function (a, y) { return a + (y.g.e.ev || 0); }, 0);
-      m.nc = g.e.nc;                         /* 上限取单只，不随数量叠加 */
-      m.ec = g.e.ec;
-      host[x.j].push({ e: m, src: g.from, granted: true, srcElite: !!g.cell.elite, merged: same.length });
-    } else {
-      x.used = true;
-      host[x.j].push({ e: g.e, src: g.from, granted: true, srcElite: !!g.cell.elite, merged: 1 });
-    }
-  });
-
-  /* ---- 3. 上限加成（M3 类）：按宿主周围八格 ---- */
-  var capBoost = {}, flatCap = {};
-  board.forEach(function (cell, i) {
-    if (!cell || !cell.op) return;
-    var r = RN[cell.op];
-    if (!r || cell.op !== 'Mon3tr') return;   /* 周围八格 +30%/60%，对所有相邻干员生效（不受转职影响） */
-    var pct = cell.elite ? 60 : 30;
-    near8(i).forEach(function (j) { if (j !== i) capBoost[j] = (capBoost[j] || 0) + pct / 100; });
-  });
-
-  /* ---- 3b. 其它上限加成类（非 Mon3tr）：按 PRTS 原文条件指定受益者 ---- */
-  board.forEach(function (cell, i) {
-    if (!cell || !cell.op) return;
-    if (cell.op === '薇薇安娜') {
-      /* <战斗中>场上其他与自身拥有相同盟约的干员在本回合战斗期的叠层上限 +7 / +14 */
-      var vib = cell.elite ? 14 : 7;   /* 固定层数 +7 / +14，不是百分比 */
-      var mineCov = covsOf(cell);
-      board.forEach(function (c2, j) {
-        if (!c2 || !c2.op) return;
-        var hit = covsOf(c2).some(function (cv) { return mineCov.indexOf(cv) >= 0; });
-        if (hit) flatCap[j] = (flatCap[j] || 0) + vib;
-      });
-    } else if (cell.op === '凛御银灰') {
-      /* <战斗中>自身及身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限 +75% / +150% */
-      var sv = cell.elite ? 1.5 : 0.75;
-      capBoost[i] = (capBoost[i] || 0) + sv;
-      var ff = stepIdx(i, cell.facing, true);
-      if (ff >= 0 && board[ff] && board[ff].op) {
-        var fc = covsOf(board[ff]);
-        if (fc.indexOf('谢拉格') >= 0 || fc.indexOf('灵巧') >= 0) capBoost[ff] = (capBoost[ff] || 0) + sv;
-      }
-    }
-  });
-
-  /* ---- 4. 逐宿主结算 ---- */
-  var equipped = board.filter(function (c) { if (!c || !c.op) return false; for (var ei = 1; ei <= stMaxEq(c); ei++) { if (c['eq' + ei]) return true; } return false; }).length;
-
-  board.forEach(function (cell, i) {
-    if (!cell || !cell.op || !host[i].length) return;
-    var r = RN[cell.op];
-
-    host[i].forEach(function (h) {
-      var e = h.e;
-      var el = h.granted ? (h.srcElite ? 1 : 0) : cell.elite;   /* 授予效果按『授予者』的精英化取值 */
-      var amt = el ? e.ev : e.nv;
-      if (!amt) return;
-      var srcOp = h.copiedFrom || cell.op;
-      /* ---- 特殊休整期叠层：海沫/棘刺/旅骨/维娜·维多利亚 ---- */
-      if (e.kind === 'priceGrowth') return;   /* 海沫/宴只提升自身售价，层数由棘刺/旅骨等按售价受益 */
-      if (e.kind === 'convertTempByUrsus') {
-        var ucN = 0; board.forEach(function (u) { if (u && u.op && covsOf(u).indexOf('乌萨斯') >= 0) ucN++; });
-        var ucV = amt * ucN * turns;
-        (e.onlyCov || ['乌萨斯']).forEach(function (cv) { if (lit[cv]) { tot[cv] = (tot[cv] || 0) + ucV; detail.push({ cov: cv, v: ucV, src: srcOp, kind: '转化临时层数为固定（场上 ' + ucN + ' 名乌萨斯）', per: amt, trig: ucN * turns, amy: 0, phase: 'rest' }); } });
-        return;
-      }
-      if (e.kind === 'convertTemp') {
-        var ctV = amt * turns;
-        (e.onlyCov || ['乌萨斯']).forEach(function (cv) { if (lit[cv]) { tot[cv] = (tot[cv] || 0) + ctV; detail.push({ cov: cv, v: ctV, src: srcOp, kind: '转化临时层数为固定', per: amt, trig: turns, amy: 0, phase: 'rest' }); } });
-        return;
-      }
-      if (e.kind === 'shopLv') {
-        var slv = Math.max(1, Math.min(6, Math.floor(Number(S.stShopLv) || 3))), sv = amt * slv * invMult;
-        (e.onlyCov || []).forEach(function (cv) { if (lit[cv]) { tot[cv] = (tot[cv] || 0) + sv; detail.push({ cov: cv, v: sv, src: srcOp, kind: '调度中心等级 ' + slv, per: amt, trig: slv * invMult, amy: 0, phase: 'gain' }); } });
-        return;
-      }
-      if (e.kind === 'saleBoard') {
-        var sbMulti = el ? (e.multiE || 2) : (e.multiN || 1), sbMax = el ? (e.maxE || 32) : (e.maxN || 16), sbTotal = 0, sbFirst = 0;
-        for (var sbr = 1; sbr <= turns; sbr++) {
-          var sumPrice = 0; board.forEach(function (u, ui) { if (u && u.op) sumPrice += salePriceOf(u, sbr); });
-          var sbGain = Math.min(sbMax, Math.floor(sumPrice * sbMulti)); if (sbr === 1) sbFirst = sbGain; sbTotal += sbGain;
-        }
-        (e.onlyCov || []).forEach(function (cv) { if (lit[cv]) { tot[cv] = (tot[cv] || 0) + sbTotal; detail.push({ cov: cv, v: sbTotal, src: srcOp, kind: '全场售价叠层（首回合 +' + sbFirst + '，' + turns + ' 回合合计）', per: 0, trig: 1, amy: 0, phase: 'rest' }); } });
-        return;
-      }
-      if (e.kind === 'salePos') {
-        var spMulti = el ? (e.multiE || 2) : (e.multiN || 1), spIdx = [i], spFront = stepIdx(i, cell.facing, true);
-        if (spFront >= 0 && board[spFront] && board[spFront].op) spIdx.push(spFront);
-        spIdx.forEach(function (sj) {
-          var su = board[sj], sGain = 0; for (var spr = 1; spr <= turns; spr++) sGain += salePriceOf(su, spr) * spMulti;
-          covsOf(su).forEach(function (cv) { if (lit[cv]) { tot[cv] = (tot[cv] || 0) + sGain; detail.push({ cov: cv, v: sGain, src: (sj === i ? srcOp + ' · 自身' : srcOp + ' · 身前 ' + su.op), kind: '按售价叠层（' + turns + ' 回合）', per: 0, trig: 1, amy: 0, phase: 'rest' }); } });
-        });
-        return;
-      }
-      if (e.kind === 'diffTier') {
-        var dtSet = {}; board.forEach(function (u) { if (u && u.op && covsOf(u).indexOf('维多利亚') >= 0) dtSet[agTier(u.op)] = 1; });
-        var dtN = Object.keys(dtSet).length, dtEach = amt * dtN, dtV = dtEach * turns;
-        (e.onlyCov || []).forEach(function (cv) { if (lit[cv]) { tot[cv] = (tot[cv] || 0) + dtV; detail.push({ cov: cv, v: dtV, src: srcOp, kind: '不同阶【维多利亚】' + dtN + ' 名', per: dtEach, trig: turns, amy: 0, phase: 'rest' }); } });
-        return;
-      }
-
-      var cp = el ? (e.ec || 0) : (e.nc || 0);
-      var perVal = amt;                       /* 每次叠加的层数（原始） */
-
-      var boost = (e.phase === 'battle') ? (capBoost[i] || 0) : 0;
-      var capNow = cp > 0 ? Math.round(cp * (1 + boost) + (flatCap[i] || 0)) : 0;   /* 百分比上限（M3/凛御银灰）+ 固定上限（薇薇安娜 +7/+14） */
-
-      /* 阿米娅类：身前一格干员每次提升 +N（可叠加，多个阿米娅各自 +1） */
-      var amy = 0;
-      granters.forEach(function (g) {
-        if (!g.buff) return;
-        var f = stepIdx(g.from, g.cell.facing, true);
-        if (f !== i) return;
-        amy += (g.cell.elite ? (g.e.ev || 1) : (g.e.nv || 1));
-      });
-      if (e.phase !== 'battle') amy = 0;      /* 只加战斗中的叠层 */
-
-      var manual = (e.tk === 'kill') ? (cell.kills || 1) : ((e.tk === 'deploy') ? (cell.deploys || 1) : 0);
-      var maxTrig = capNow > 0 ? Math.max(1, Math.round(capNow / perVal)) : (manual ? manual : 1);   /* 次数四舍五入：7/2=3.5→4；无上限的手动次数按输入值 */
-      /* 未改动过的默认满次数随上限加成自动抬高（M3 / 凛御银灰 / 薇薇安娜）；手动改过则尊重玩家输入 */
-      if (manual && capNow > 0 && manual === maxTrigOf(r, cell.elite ? 1 : 0) && maxTrig > manual) manual = maxTrig;
-      var trig = manual ? (capNow > 0 ? Math.min(manual, maxTrig) : manual) : maxTrig;
-
-      if (amy > 0) {
-        /* 每次 = 原值 + 阿米娅加成；原值部分受上限约束（最后一次可只加剩余量），
-           阿米娅的额外层数不受上限影响：总量 = min(每次×次数, 上限) + 阿米娅×次数 */
-        var basePart = capNow > 0 ? Math.min(perVal * trig, capNow) : perVal * trig;
-        amt = basePart + amy * trig;
-      } else if (capNow > 0) {
-        amt = Math.min(perVal * trig, capNow);   /* 按实际触发次数计算，不再无条件按满层 */
-      }
-
-      var mul = (e.phase === 'gain') ? invMult : ((r.mode === 'turn') ? turns : 1);   /* 获得时按投资人次数（默认1），不随模拟回合倍增 */
-      var times = e.times || 1;                 /* 休整期开始+结束 = 2 次 */
-      var v = amt * mul * times;
-      if(e.scale === 'equipped'){ v = v * equipped; }
-      else if(e.scale === 'row'){ var rowN = 0; board.forEach(function(c3, ci3){ if(c3 && c3.op && rowOf(ci3) === rowOf(i)) rowN++; }); v = v * rowN; }
-      var ign = e.ignoreLit;
-
-      switch (e.kind) {
-        case 'front': {
-          var j1 = stepIdx(i, cell.facing, true);
-          if (j1 >= 0) covsOf(board[j1]).forEach(function (cv) { gain(cv, v, ign, {src: cell.op, kind: '身前', per: perVal, trig: trig, amy: amy, phase: e.phase}); });
-          break;
-        }
-        case 'behind': {
-          var j2 = stepIdx(i, cell.facing, false);
-          if (j2 >= 0) covsOf(board[j2]).forEach(function (cv) { gain(cv, v, ign, {src: cell.op, kind: '身后', per: perVal, trig: trig, amy: amy, phase: e.phase}); });
-          break;
-        }
-        case 'selfFront': {
-          covsOf(cell).forEach(function (cv) { gain(cv, v, ign, {src: cell.op, kind: '自身', per: perVal, trig: trig, amy: amy, phase: e.phase}); });
-          var j3 = stepIdx(i, cell.facing, true);
-          if (j3 >= 0) covsOf(board[j3]).forEach(function (cv) {
-            gain(cv, v, ign, {src: cell.op, kind: '身前', per: perVal, trig: trig, amy: amy, phase: e.phase});
-          });
-          break;
-        }
-        case 'selfBehind': {
-          covsOf(cell).forEach(function (cv) { gain(cv, v, ign, {src: cell.op, kind: '自身', per: perVal, trig: trig, amy: amy, phase: e.phase}); });
-          var j4 = stepIdx(i, cell.facing, false);
-          if (j4 >= 0) covsOf(board[j4]).forEach(function (cv) {
-            gain(cv, v, ign, {src: cell.op, kind: '身后', per: perVal, trig: trig, amy: amy, phase: e.phase});
-          });
-          break;
-        }
-        case 'near8':
-          near8(i).forEach(function (j) {
-            if (board[j]) covsOf(board[j]).forEach(function (cv) {
-              gain(cv, v, ign, {src: cell.op, kind: '周围八格', per: perVal, trig: trig, amy: amy, phase: e.phase});
-            });
-          });
-          break;
-        case 'all':
-          board.forEach(function (c2) {
-            if (c2) covsOf(c2).forEach(function (cv) { gain(cv, v, ign); });
-          });
-          break;
-        case 'allAddon':
-          /* 镜匠：使已激活的『附加』类盟约层数 +N（不含核心盟约） */
-          COV.forEach(function (c2) {
-            if (c2.type === '附加' && lit[c2.n]) {
-              gain(c2.n, v, false, {src: cell.op, kind: '附加盟约', per: perVal, trig: trig, amy: amy, phase: e.phase});
-            }
-          });
-          break;
-        default:
-          var targets = (e.scope === 'activeCore') ? COV.filter(function(c2){ return c2.type === '核心' && lit[c2.n]; }).map(function(c2){ return c2.n; }) : (e.onlyCov ? e.onlyCov.slice() : covsOf(cell));
-          targets.forEach(function (cv) {
-            var cvAmt = null;
-            if (e.covAmt) { var mp = el ? (e.covAmtElite || e.covAmt) : e.covAmt; cvAmt = (mp && mp[cv] !== undefined) ? Number(mp[cv]) : null; }
-            var cvV = cvAmt !== null ? cvAmt * mul * times : v;
-            gain(cv, cvV, ign, {src: cell.op, kind: h.granted ? ('被授予' + ((h.merged || 1) > 1 ? '×' + h.merged : '')) : '自身', per: cvAmt !== null ? cvAmt : perVal, trig: cvAmt !== null ? 1 : trig, amy: cvAmt !== null ? 0 : amy, phase: e.phase});
-          });
-      }
-    });
-  });
-
-  /* ---- 5. 装备叠层 ---- */
-  board.forEach(function (cell, i) {
-    if (!cell || !cell.op) return;
-    for (var n = 1; n <= stMaxEq(cell); n++) (function (n) {
-      var nm = cell['eq' + n] || '';
-      var tr = cell['t' + n] || 'base';
-      if (!nm) return;
-      EQST.forEach(function (x) {
-        if (x.n !== nm || x.tier !== (tr === 'adv' ? 'adv' : 'base')) return;
-        var v = x.v * ((x.mode === 'turn') ? turns : 1);
-        if (x.cap) v = Math.min(v, Math.round(x.cap * (1 + (capBoost[i] || 0))));
-        covsOf(cell).forEach(function (cv) {
-          if (NO_LAYER[cv]) return;
-          if (x.ignoreLit || lit[cv]) {
-            tot[cv] = (tot[cv] || 0) + v;
-            detail.push({ cov: cv, v: v, src: nm + (tr === 'adv' ? '（进阶）' : '（基础）') + ' · ' + cell.op, kind: '装备', per: x.v, trig: (x.mode === 'turn' ? turns : 1), amy: 0, phase: 'equip' });
-          }
-        });
-      });
-    })(n);
-  });
-
-  /* ---- 6. 盟约被动：助力（休整期结束时使当前所有已激活盟约 +2，3 名不同助力干员时改为 +4） ---- */
-  if(lit['助力']){
-    var zhuliN = covCnt['助力'] || 0, zhuliEach = (zhuliN >= 3) ? 4 : 2, zhuliV = zhuliEach * turns;
-    COV.forEach(function(c){ if(lit[c.n]){ tot[c.n] = (tot[c.n] || 0) + zhuliV; detail.push({ cov: c.n, v: zhuliV, src: '助力', kind: '盟约效果', per: zhuliEach, trig: turns, amy: 0, phase: 'rest' }); } });
-  }
-
-  return { tot: tot, turns: turns, lit: lit, detail: detail, covCnt: covCnt };
-}
-
-function renderBoard(){
-  var board = stackState(), map=stMap(), rows=map?4:GRID, shown=rows*GRID;
-  var axis = '<div class="axis">' + Array.from({ length: GRID }, function (_, c) {
-    return '<span>' + String.fromCharCode(65 + c) + '</span>'; }).join('') + '</div>';
-  var cells = board.slice(0,shown).map(function (cell, i) {
-    var t=map?(AG_TERRAIN[(map.tiles[rowOf(i)]||'').charAt(colOf(i))]||AG_TERRAIN['-']):null;
-    var tc=t?(' t-'+t.kind+(t.elevated?' t-elev':'')):'';
-    var cls = 'bc'+tc + (cell && cell.op ? ' has' : '') + (S.sel === i ? ' sel' : '');
-    if (!cell || !cell.op) return '<div class="' + cls + '" data-cell="' + i + '" title="'+(t?cxEsc((t.label||'')+(t.deployable?(t.elevated?'（仅远程可部署）':'（可部署）'):'（不可部署）')):'')+'">'+(t&&t.short?'<span class="stterr">'+cxEsc(t.short)+'</span>':'')+(t&&t.mark?'<span class="sttmark">'+t.mark+'</span>':'')+'</div>';
-    return '<div class="' + cls + '" data-cell="' + i + '" draggable="true" title="'+(t?cxEsc(cell.op+' · '+t.label):cxEsc(cell.op))+'">' +
-      iconHTML(cell.op, 40) +
-      '<span class="fa">' + ({left:'◀', right:'▶', up:'▲', down:'▼'}[cell.facing] || '▶') + '</span>' +
-      (cell.elite ? '<span class="el">精</span>' : '') + '</div>';
-  }).join('');
-  var grid=$('boardGrid'); grid.classList.toggle('mapped',!!map); grid.innerHTML = axis + cells;
-  var n = board.slice(0,shown).filter(function (x) { return x; }).length;
-  $('boardCount').textContent = n + ' / ' + shown + (map?'（'+map.name+'）':'');
-  $('selHint').textContent = S.sel >= 0 ? '已选 ' + labelOf(S.sel) + '（拖到下方垃圾桶可移除）'
-                                        : (map?'点格子查看 / 拖目录或名单到可部署格 · 拖到下方垃圾桶移除':'点格子查看 / 拖到格子外可移除');
-  var btn=$('stMapBtn'); if(btn) btn.textContent='地图：'+(map?map.name:'自由布阵 9×9');
-}
-
-function renderStage(){ /* 只用 9×9 自由布阵，无战场选择 */ }
-
-function stMaxEq(cell){ return (cell && cell.op === '“暴躁铁皮”') ? (cell.elite ? 6 : 4) : 2; }
-function eqSelect(n, cell){
-  var cur = cell['eq' + n] || '';
-  var opts = '<option value="">（空）</option>' + EQLIST.map(function (x) {
-    return '<option value="' + x + '"' + (cur === x ? ' selected' : '') + '>' + x + '</option>'; }).join('');
-  return '<select data-eqslot="' + n + '">' + opts + '</select>';
-}
-
-function traitText(r, elite){
-  if (!r) return '（无特质数据）';
-  var t = r.txt || '';
-  var m = t.match(/<[^>]{1,24}>/);
-  var head = m ? m[0] : '';
-  if (head) {
-    var i1 = t.indexOf(head);
-    var i2 = t.indexOf(head, i1 + head.length);
-    if (i2 > 0) t = elite ? t.slice(i2) : t.slice(0, i2);
-  }
-  return t.replace(/<([^>]{1,24})>/g, '【$1】').trim();
-}
-
-/* 计算用的摘要（不影响原文展示） */
-function traitSummary(r, elite){
-  if (!r) return '';
-  if (r.kind === 'capBoost') {
-    var e0 = (r.effects && r.effects[0]) || {};
-    var n0v = (e0.nv !== undefined) ? e0.nv : (r.nv || 0);
-    var e0v = (e0.ev !== undefined) ? e0.ev : (r.ev || 0);
-    return '计算：只改「叠层上限」（基础 +' + n0v + '%，进阶 +' + e0v + '%），不产生层数';
-  }
-  var effs = r.effects || [];
-  if (!effs.length) return '';
-  return '计算：' + effs.map(function (e) {
-    var v = elite ? e.ev : e.nv;
-    var cp = elite ? e.ec : e.nc;
-    var ph = e.phase === 'rest' ? '休整期' : (e.phase === 'gain' ? '获得时' : '战斗中');
-    var tm = (e.times && e.times > 1) ? ' ×' + e.times : '';
-    return ph + tm + ' +' + v + (cp ? '（上限 ' + cp + '）' : '') + (e.ignoreLit ? '（无需激活）' : '');
-  }).join('　');
-}
-
-function maxTrigOf(r, elite){
-  var best = 0;
-  ((r && r.effects) || []).forEach(function (e) {
-    var per = elite ? e.ev : e.nv;
-    var cp = elite ? (e.ec || 0) : (e.nc || 0);
-    if (cp > 0 && per > 0) best = Math.max(best, Math.floor(cp / per));
-  });
-  return best || 1;
-}
-
-function renderOpBox(){
-  var board = stackState();
-  var i = S.sel, cell = i >= 0 ? board[i] : null;
-  if (!cell || !cell.op) {
-    $('opTag').textContent = '未选中';
-    $('opBox').innerHTML = '<div class="stnote">先在左边点一个已放置的干员。</div>';
-    return;
-  }
-  var r = RN[cell.op], st = STACKN[cell.op];
-  var g = (r && r.g) || (st && st.g) || '';
-  $('opTag').textContent = labelOf(i) + ' · ' + cell.op;
-  $('opBox').innerHTML =
-    '<h4>' + cell.op + ' <em>' + labelOf(i) + ' · ' + g + ' 阶 · ' +
-      (r && r.kind === 'buffFront' ? '加成型' : '叠层型') + '</em>' +
-      (cell.op === '华法琳' ? '<span class="ffbadge" title="游戏内 bug：同品质（都基础或都进阶）的华法琳并存时，每次叠层数相加，但叠层上限仍按单只计算；只有不同品质（基础 + 进阶）才能各自生效。">⚠ 同品质只加速叠层，上限不叠加</span>' : '') + '</h4>' +
-    '<p class="optrait">' + traitText(r, cell.elite) + '</p>' +
-    (traitSummary(r, cell.elite) ? '<p class="opcalc">' + traitSummary(r, cell.elite) + '</p>' : '') +
-    '<div class="optrow"><label>精英化</label>' +
-      '<select data-op-elite><option value="0"' + (cell.elite ? '' : ' selected') + '>基础</option>' +
-      '<option value="1"' + (cell.elite ? ' selected' : '') + '>进阶</option></select></div>' +
-    '<div class="optrow"><label>朝向</label>' +
-      '<select data-op-facing>' +
-        ['right', 'left', 'up', 'down'].map(function (f) {
-          var lab = { right: '朝右 ▶', left: '朝左 ◀', up: '朝上 ▲', down: '朝下 ▼' }[f];
-          return '<option value="' + f + '"' + ((cell.facing || 'right') === f ? ' selected' : '') + '>' + lab + '</option>';
-        }).join('') + '</select></div>' +
-    '<div class="optrow"><label>转职盟约</label>' +
-      '<select data-op-job><option value="">（不转职）</option>' +
-      COV.map(function (c) { return '<option value="' + c.n + '"' + (cell.job === c.n ? ' selected' : '') + '>' + c.n + '</option>'; }).join('') +
-      '</select></div>' +
-    (function () {
-      var eqHtml = '';
-      for (var en = 1; en <= stMaxEq(cell); en++) {
-        var et = cell['t' + en] || 'base';
-        eqHtml += '<div class="optrow"><label>装备 ' + en + '</label>' + eqSelect(en, cell) +
-          '<span class="selite"><button type="button" data-eqtier="' + en + '" data-v="base" class="' + (et !== 'adv' ? 'on' : '') + '">基础</button>' +
-          '<button type="button" data-eqtier="' + en + '" data-v="adv" class="' + (et === 'adv' ? 'on' : '') + '">进阶</button></span></div>';
-      }
-      return eqHtml;
-    })() +
-    '<div class="optrow"><label>售出价格</label><input class="stimes" type="number" min="0" max="99" data-op-price placeholder="自动（基准售价）" value="' + (cell.saleBase === undefined || cell.saleBase === null ? '' : cell.saleBase) + '" title="经济系统：默认基准售价 1，铸铁/温蒂/海沫/宴按特质自动计算；可手动覆盖基准售价"></div>' +
-    (cell.job ? '<p class="optrait" style="border-color:var(--accent)">已自动配装：<b>变形同构体</b>' +
-      (COVEQ[cell.job] ? ' + <b>' + COVEQ[cell.job] + '</b>' : '') + '</p>' : '') +
-    (function () {
-      var effs = (r && r.effects) || [];
-      var hasKill = !!r.tkHint && r.tkHint === 'kill' || effs.some(function (x) { return x.tk === 'kill'; });
-      var hasDep = !!r.tkHint && r.tkHint === 'deploy' || effs.some(function (x) { return x.tk === 'deploy'; });
-      var extra = '';
-      var defN = maxTrigOf(r, cell.elite);
-      var capHint = defN > 1 ? '（满层 ' + defN + ' 次）' : '（无上限）';
-      if (hasKill) extra += '<div class="optrow"><label>击杀数' + capHint + '</label>' +
-        '<input class="stimes" type="number" min="1" max="99" value="' + (cell.kills || defN) + '" data-op-kills aria-label="击杀数"></div>';
-      if (hasDep) extra += '<div class="optrow"><label>部署次数' + capHint + '</label>' +
-        '<input class="stimes" type="number" min="1" max="99" value="' + (cell.deploys || defN) + '" data-op-deploys aria-label="部署次数"></div>';
-      return extra + '<div class="optrow"><button class="ghost" data-op-remove type="button">移除</button></div>';
-    })();
-}
-
-function fuzzyHit(q, x){
-  /* 与伤害页 matchOp 完全同一套规则：名称 / 名字拼音（首字母+全拼）/ 外号（含外号拼音）/ 错字 */
-  if (!q) return true;
-  var name = x.n, n = norm(name);
-  if (n.indexOf(q) >= 0) return true;
-  var toks = (String(x.py || '') + ' ' + String(x.pyf || '')).toLowerCase().split(/\s+/);
-  for (var i = 0; i < toks.length; i++) { if (toks[i] && typoHit(toks[i], q)) return true; }
-  if (aliasHit(name, q)) return true;
-  if ((x.covs0 || []).join('').toLowerCase().indexOf(q) >= 0) return true;
-  if (q.length >= 2 && lev(n, q) <= 1) return true;
-  return false;
-}
-
-function renderRoster(){
-  var q = norm($('stq').value), mode = $('stMode').value;
-  var list = RULES.filter(function (x) {
-    if (mode && x.mode !== mode) return false;
-    return fuzzyHit(q, x);
-  }).sort(function (a, b) {
-    if (q) { var d = nameScore(b, q) - nameScore(a, q); if (d) return d; }
-    return (ST_GRADE[a.g] - ST_GRADE[b.g]) || a.n.localeCompare(b.n, 'zh');
-  });
-
-  $('stackRoster').innerHTML = list.map(function (x) {
-    return '<div class="ritem" draggable="true" data-op="' + x.n + '" title="' + x.n +
-      '｜' + (x.covs && x.covs.length ? x.covs.join('、') : (x.covs0 || []).join('、')) +
-      '｜普通 +' + x.nv + '｜进阶 +' + x.ev + '">' +
-      iconHTML(x.n, 52) + '<span class="rn">' + x.n + '</span>' +
-      ((x.effects && x.effects.length) ? '' : '<span class="rnone">·</span>') + '</div>';
-  }).join('') || '<div class="stnote">没找到</div>';
-  $('stackCount').textContent = list.length + ' / ' + RULES.length + ' 名';
-}
-
-function renderCovChips(){
-  var r = stackCalc();
-  var ti = $('stTurns');
-  if (ti && String(ti.value) !== String(r.turns)) ti.value = r.turns;
-  var tz = $('stTouziL'); if (tz) tz.value = Number(S.stTouziL) || 0;
-  var slvEl = $('stShopLv'); if (slvEl) slvEl.value = Math.max(1, Math.min(6, Math.floor(Number(S.stShopLv) || 3)));
-
-  var det = (r.detail || []).filter(function (d) { return d.v > 0; });
-  var dbox = $('stackDetail');
-  if (dbox) {
-    dbox.innerHTML = det.length ? '<div class="dhead">来源明细</div>' + det.map(function (d) {
-      var ph = d.phase === 'rest' ? '休整期' : (d.phase === 'gain' ? '获得时' : (d.phase === 'equip' ? '装备' : '战斗中'));
-      return '<div class="drow"><span class="dc">' + d.cov + '</span>' +
-        '<span class="ds">' + d.src + ' · ' + d.kind + '</span>' +
-        '<span class="dm">' + ph + (d.per ? ' 每次 ' + d.per + (d.amy ? '+' + d.amy : '') : '') +
-          (d.trig > 1 ? ' ×' + d.trig : '') + '</span>' +
-        '<span class="dv">+' + n0(d.v) + '</span></div>';
-    }).join('') + '<div class="drow" style="border-top:1px solid var(--line);margin-top:4px;padding-top:4px">' +
-      '<span class="dc"></span><span class="ds">明细合计</span><span class="dm"></span>' +
-      '<span class="dv">' + n0(det.reduce(function (a, d) { return a + d.v; }, 0)) + '</span></div>' : '';
-  }
-
-  $('covChips').innerHTML = COV.map(function (c) {
-    var v = r.tot[c.n] || 0;
-    var lit = r.lit[c.n];
-    var noStack = !!NO_LAYER[c.n];
-    var over = !noStack && c.cap && v > c.cap;
-    var need = ACT[c.n] || 3;
-    return '<span class="cchip' + (lit ? ' on' : (v ? ' has-unlit' : '')) + (over ? ' over' : '') + (noStack ? ' nostack' : '') + '" title="' +
-      c.n + '：需要 ' + need + ' 人' + (lit ? '（已点亮）' : '（未点亮）') + (noStack ? ' · 不可叠层（只参与激活/受益）' : '') + '">' +
-      c.n + ' <b>' + (noStack ? '—' : (v ? n0(v) : (lit ? '0' : '—'))) + '</b></span>';
-  }).join('');
-}
-
-function renderStack(){ renderStage(); renderBoard(); renderOpBox(); renderRoster(); renderCovChips(); }
+__FORECAST_JS__
+__PROFILE_JS__
+__STACK_JS__
 
 
 
-/* ===================== 图鉴（CODEX）v2：缩略卡片 + 独立详情页 + 图标 ===================== */
-var CX = JSON.parse(document.getElementById('CODEX').textContent);
-var CXI = JSON.parse(document.getElementById('CODEX_ICONS').textContent);
-var cx = { cat:'overview', q:'', f1:'', f2:'', gType:'bond', gName:'', gTab:'all', gNode:'', gEdge:'', gSpot:'', detail:null };
-var CXCATS = [
-  { k:'overview', n:'总览', em:'📖' },
-  { k:'cov', n:'盟约', em:'🛡️' },
-  { k:'ops', n:'干员', em:'👥' },
-  { k:'strat', n:'策略', em:'🎲' },
-  { k:'equip', n:'装备', em:'⚙️' },
-  { k:'diy', n:'自选干员', em:'⭐' },
-  { k:'enemy', n:'敌人', em:'👹' },
-  { k:'map', n:'地图', em:'🗺️' },
-  { k:'event', n:'机变', em:'🌀' },
-  { k:'mode', n:'模式', em:'🎮' },
-  { k:'change', n:'版本变化', em:'📝' },
-  { k:'graph', n:'关系图', em:'🕸️' }
-];
-var CX_GRADES = ['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ'];
-var CX_STACKERS = {};
-var CX_STRAT_COV = {};
-CX.strategies.forEach(function(s){ (s.cov || []).forEach(function(c){ (CX_STRAT_COV[c] = CX_STRAT_COV[c] || []).push(s.n); }); });
-CX.roster.forEach(function(r){
-  if(!r.txt || r.txt.indexOf('叠加') < 0) return;
-  var seen = {};
-  (r.txt.match(/【[^】]+】/g) || []).forEach(function(x){
-    var nm = x.slice(1, -1);
-    if(covByName[nm] && !seen[nm]){ seen[nm] = 1; CX_STACKERS[nm] = (CX_STACKERS[nm] || 0) + 1; }
-  });
-});
-function cxEsc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function cxHl(s){
-  return cxEsc(s)
-    .replace(/&lt;([^&<>]{1,40}?)&gt;/g, '<span class="cxq">‹$1›</span>')
-    .replace(/【([^】]{1,30})】/g, '<span class="cxh2">【$1】</span>');
-}
-function cxHas(text, q){ if(!q) return true; return String(text || '').toLowerCase().indexOf(String(q).toLowerCase()) >= 0; }
-function cxHit(arr, q){ return cxHas((arr || []).join(' '), q); }
-function cxIcon(type, name, size){
-  var u = CXI[type + ':' + name];
-  if(u) return '<img class="cxi cxi-' + type + '" src="' + u + '" width="' + size + '" height="' + size + '" alt="" loading="lazy">';
-  var ch = type === 'bond' ? '盟' : type === 'strat' ? '策' : type === 'equip' ? '装' : type === 'enemy' ? '敌' : type === 'map' ? '图' : '·';
-  return '<span class="cxino" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.max(10, Math.round(size * 0.44)) + 'px" aria-hidden="true">' + ch + '</span>';
-}
-function cxMapIcon(no){
-  var u = CXI['map:' + no];
-  if(u) return '<img class="cximg" src="' + u + '" alt="" loading="lazy">';
-  return '<span class="cxino cximg" style="aspect-ratio:16/9;height:auto;width:100%">图</span>';
-}
-function cxEventIcon(e){
-  var tags = e.tags || [];
-  for(var i = 0; i < tags.length; i++){ if(CXI['enemy:' + tags[i]]) return cxIcon('enemy', tags[i], 30); }
-  for(var j = 0; j < tags.length; j++){ if(CXI['bond:' + tags[j]]) return cxIcon('bond', tags[j], 30); }
-  return '<span class="cxino" style="width:30px;height:30px;font-size:13px" aria-hidden="true">机</span>';
-}
-function cxPtag(text, cls){ return '<span class="cxtag ' + (cls || '') + '">' + cxEsc(text) + '</span>'; }
-function cxTag(text, cat, q, cls){
-  return '<button type="button" class="cxtag ' + (cls || '') + '" data-cx-jump="' + cat + '" data-cx-q="' + cxEsc(q || text) + '">' + cxEsc(text) + '</button>';
-}
-function cxOpenBtn(type, name, label, cls){
-  return '<button type="button" class="cxtag ' + (cls || '') + '" data-cx-open="' + type + '" data-cx-name="' + cxEsc(name) + '">' + cxEsc(label || name) + '</button>';
-}
-function cxCovTag(n){ return covByName[n] ? cxTag(n, 'cov', n, 'acc') : cxPtag(n); }
-function cxSel(id, opts, cur){
-  return '<select id="' + id + '" aria-label="筛选"><option value="">' + cxEsc(opts[0][1]) + '</option>' +
-    opts.slice(1).map(function(o){ return '<option value="' + cxEsc(o[0]) + '"' + (cur === o[0] ? ' selected' : '') + '>' + cxEsc(o[1]) + '</option>'; }).join('') + '</select>';
-}
-function cxInput(ph){
-  return '<input type="search" id="cxQ" autocomplete="off" spellcheck="false" placeholder="' + cxEsc(ph) + '" value="' + cxEsc(cx.q || '') + '" aria-label="' + cxEsc(ph) + '">';
-}
-function cxSegBtns(attr, items, cur){
-  return '<span class="cxseg">' + items.map(function(it){
-    return '<button type="button" class="cxbtn' + (cur === it[0] ? ' on' : '') + '" ' + attr + '="' + cxEsc(it[0]) + '">' + cxEsc(it[1]) + '</button>';
-  }).join('') + '</span>';
-}
-function cxGraphNames(type){
-  if(type === 'bond') return D.cov.map(function(c){ return c.n; });
-  if(type === 'op') return CX.roster.map(function(r){ return r.n; });
-  if(type === 'strat') return CX.strategies.map(function(s){ return s.n; });
-  if(type === 'equip') return CX.equips.map(function(e){ return e.n; });
-  return [];
-}
-
-/* ---- 工具栏 ---- */
-function renderCxTools(){
-  var box = $('cxTools'), h = '';
-  if(cx.cat === 'overview' || cx.cat === 'graph' || cx.detail){ box.hidden = true; box.innerHTML = ''; return; }
-  box.hidden = false;
-  if(cx.cat === 'cov') h = cxInput('搜索盟约名 / 效果 / 成员…') + cxSegBtns('data-cx-covfilter', [['all','全部'],['核心','核心盟约'],['附加','附加盟约']], cx.f1 || 'all');
-  else if(cx.cat === 'ops') h = cxInput('搜索干员：名称 / 外号 / 拼音 / 特质…') + cxSel('cxF1', [['','全部等阶']].concat(CX_GRADES.map(function(g){ return [g, g + ' 阶']; })), cx.f1) + cxSel('cxF2', [['','全部盟约']].concat(D.cov.map(function(c){ return [c.n, c.n]; })), cx.f2);
-  else if(cx.cat === 'strat') h = cxInput('搜索策略 / 发起人 / 效果…') + cxSel('cxF1', [['','全部类型'],['通用分队','通用分队'],['盟约关联','盟约关联']], cx.f1) + cxSel('cxF2', [['','全部技能'],['被动','被动'],['主动','主动'],['无','无']], cx.f2);
-  else if(cx.cat === 'equip'){
-    var ranks = [], seenR = {}; CX.equips.forEach(function(e){ if(!seenR[e.rank]){ seenR[e.rank] = 1; ranks.push(e.rank); } });
-    var covs = [], seenC = {}; CX.equips.forEach(function(e){ if(e.cov && e.cov !== '—' && !seenC[e.cov]){ seenC[e.cov] = 1; covs.push(e.cov); } });
-    h = cxInput('搜索装备 / 效果 / 盟约…') + cxSel('cxF1', [['','全部等阶']].concat(ranks.map(function(r){ return [r, r + ' 阶']; })), cx.f1) + cxSel('cxF2', [['','全部盟约']].concat(covs.map(function(c){ return [c, c]; })), cx.f2);
-  }
-  else if(cx.cat === 'diy'){
-    var clss = [], s1 = {}; CX.diy.forEach(function(d){ if(!s1[d.cls]){ s1[d.cls] = 1; clss.push(d.cls); } });
-    h = cxInput('搜索自选干员 / 昵称…') + cxSel('cxF1', [['','全部盟约']].concat(D.cov.map(function(c){ return [c.n, c.n]; })), cx.f1) + cxSel('cxF2', [['','全部职业']].concat(clss.map(function(c){ return [c, c]; })), cx.f2);
-  }
-  else if(cx.cat === 'enemy') h = cxInput('搜索敌人 / 领袖…') + cxSegBtns('data-cx-enemytab', [['leaders','领袖 ' + CX.enemies.leaders.length],['trained','特训敌人 ' + CX.enemies.trained.length],['bounty','仅悬赏 ' + CX.enemies.bounty.length]], cx.f1 || 'leaders');
-  else if(cx.cat === 'map') h = cxInput('搜索地图名 / 出现模式…');
-  else if(cx.cat === 'event'){
-    var gs = [], sg = {}; CX.events.forEach(function(e){ if(!sg[e.g]){ sg[e.g] = 1; gs.push(e.g); } });
-    h = cxInput('搜索引擎 / 效果 / 关联敌人…') + cxSel('cxF1', [['','全部机变']].concat(gs.map(function(g){ return [g, g + '（' + CX.events.filter(function(e){ return e.g === g; }).length + '）']; })), cx.f1);
-  }
-  else if(cx.cat === 'mode') h = cxInput('搜索模式名 / 代码…');
-  else if(cx.cat === 'change') h = cxInput('在版本变化里搜索…');
-  else if(cx.cat === 'graph'){
-    var names = cxGraphNames(cx.gType);
-    if(!cx.gName || names.indexOf(cx.gName) < 0) cx.gName = names[0] || '';
-    h = '<label class="cxlab">中心类型 <select id="cxF1" aria-label="中心类型">' +
-      [['bond','盟约'],['op','干员'],['strat','策略'],['equip','装备']].map(function(o){ return '<option value="' + o[0] + '"' + (cx.gType === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
-      '<label class="cxlab">中心节点 <select id="cxF2" aria-label="中心节点">' + names.map(function(n){ return '<option value="' + cxEsc(n) + '"' + (cx.gName === n ? ' selected' : '') + '>' + cxEsc(n) + '</option>'; }).join('') + '</select></label>';
-  }
-  h += '<span class="cxmeta" id="cxMeta"></span>';
-  box.innerHTML = h;
-  var q = $('cxQ');
-  if(q) q.addEventListener('input', function(){ cx.q = this.value; renderCxList(); });
-  var f1 = $('cxF1'), f2 = $('cxF2');
-  if(f1) f1.addEventListener('change', function(){
-    if(cx.cat === 'graph'){ cx.gType = this.value; cx.gName = ''; renderCxTools(); renderCxList(); return; }
-    cx.f1 = this.value; renderCxList();
-  });
-  if(f2) f2.addEventListener('change', function(){
-    if(cx.cat === 'graph'){ cx.gName = this.value; } else { cx.f2 = this.value; }
-    renderCxList();
-  });
-}
-
-/* ---- 列表（缩略卡片） ---- */
-function renderCxList(){
-  if(cx.detail){ $('cxTools').hidden = true; $('cxBody').innerHTML = cxDetailHtml(); return; }
-  var body = $('cxBody'), html = '', q = (cx.q || '').trim();
-  var meta = $('cxMeta'); function setMeta(t){ if(meta) meta.textContent = t; }
-  if(cx.cat === 'overview'){ body.innerHTML = cxOverview(); return; }
-  if(cx.cat === 'cov'){
-    var tf = cx.f1 || 'all';
-    var list = D.cov.filter(function(c){
-      if(tf !== 'all' && c.type !== tf) return false;
-      return cxHit([c.n, c.type, c.eff, (c.mem || []).join(' ')], q);
-    });
-    body.innerHTML = '<div class="cxgrid">' + list.map(function(c){
-      var mem = c.mem || [];
-      var names = mem.slice(0, 5).map(function(n){ return '<span class="cxtag">' + cxEsc(n) + '</span>'; }).join('') + (mem.length > 5 ? '<span class="cxdash">+' + (mem.length - 5) + '</span>' : '');
-      return '<button type="button" class="cxclick" data-cx-open="cov" data-cx-name="' + cxEsc(c.n) + '"><div class="cxrow"><span class="cxin">' + cxIcon('bond', c.n, 42) + '</span><div class="cxmain">' +
-        '<div class="cxhead"><b>' + cxEsc(c.n) + '</b>' + cxPtag(c.type + '盟约', c.type === '核心' ? 'acc' : 'gold') + '<span class="cxsp">' + c.act + ' 人激活 · 成员 ' + mem.length + '</span></div>' +
-        '<div class="cxtags">' + names + '</div><div class="cxtxt cxsum">' + cxHl(c.eff) + '</div>' +
-        '<div class="cxmore">叠层提名 ' + (CX_STACKERS[c.n] || 0) + ' 人 · 关联策略 ' + ((CX_STRAT_COV[c.n] || []).length) + ' 条 · 查看详情 →</div>' +
-        '</div></div></button>';
-    }).join('') + '</div>' || '<div class="cxempty">没有匹配的盟约</div>';
-    setMeta('显示 ' + list.length + ' / ' + D.cov.length); return;
-  }
-  if(cx.cat === 'ops'){
-    var order = {}; CX_GRADES.forEach(function(g, i){ order[g] = i; });
-    var list = CX.roster.filter(function(r){
-      if(cx.f1 && r.g !== cx.f1) return false;
-      if(cx.f2 && (r.covs || []).indexOf(cx.f2) < 0) return false;
-      if(!q) return true;
-      var op = opByName[r.n];
-      if(op && matchOp(op, q)) return true;
-      return cxHit([r.n, r.txt, (r.covs || []).join(' ')], q);
-    }).slice().sort(function(a, b){ return (order[a.g] - order[b.g]) || a.n.localeCompare(b.n, 'zh'); });
-    body.innerHTML = '<div class="cxgrid">' + list.map(function(r){
-      var op = opByName[r.n] || {}, aliases = (ALIAS[r.n] || []).slice(0, 3).join(' / ');
-      return '<button type="button" class="cxclick" data-cx-open="ops" data-cx-name="' + cxEsc(r.n) + '"><div class="cxrow"><span class="cxin">' + iconHTML(r.n, 48) + '</span><div class="cxmain">' +
-        '<div class="cxhead"><b>' + cxEsc(r.n) + '</b>' + cxPtag(r.g + ' 阶', 'gold') + '<span class="cxsp">' + cxEsc((op.cls || '') + (op.sub ? ' · ' + op.sub : '')) + '</span></div>' +
-        '<div class="cxtags">' + (r.covs || []).map(function(n){ return cxPtag(n, covByName[n] ? 'acc' : ''); }).join('') + (aliases ? '<span class="cxalias">外号：' + cxEsc(aliases) + '</span>' : '') + '</div>' +
-        '<div class="cxtxt cxsum l2">' + cxHl(r.txt) + '</div>' +
-        '<div class="cxmore">点击查看完整特质与关联 →</div></div></div></button>';
-    }).join('') + '</div>';
-    if(!list.length) body.innerHTML = '<div class="cxempty">没有匹配的干员</div>';
-    setMeta('显示 ' + list.length + ' / ' + CX.roster.length); return;
-  }
-  if(cx.cat === 'strat'){
-    var list = CX.strategies.filter(function(s){
-      if(cx.f1 && s.type !== cx.f1) return false;
-      if(cx.f2 && s.skill !== cx.f2) return false;
-      return cxHit([s.n, s.by, s.eff, s.type, s.skill, s.usage, s.cov.join(' ')], q);
-    });
-    body.innerHTML = '<div class="cxgrid">' + list.map(function(s){
-      return '<button type="button" class="cxclick" data-cx-open="strat" data-cx-name="' + cxEsc(s.n) + '"><div class="cxrow"><span class="cxin">' + cxIcon('strat', s.n, 36) + '</span><div class="cxmain">' +
-        '<div class="cxhead"><b>' + cxEsc(s.n) + '</b>' + cxPtag(s.type) + cxPtag(s.skill + (s.usage ? ' · ' + s.usage : ''), 'gold') + '<span class="cxsp">' + cxEsc(s.by) + '</span></div>' +
-        '<div class="cxtxt cxsum l2">' + cxHl(s.eff) + '</div>' +
-        '<div class="cxmore">生命 ' + cxEsc(s.hp) + ' · 消耗 ' + cxEsc(s.cost) + (s.cov.length ? ' · ' + cxEsc(s.cov.join(' / ')) : '') + ' · 查看详情 →</div></div></div></button>';
-    }).join('') + '</div>';
-    if(!list.length) body.innerHTML = '<div class="cxempty">没有匹配的策略</div>';
-    setMeta('显示 ' + list.length + ' / ' + CX.strategies.length); return;
-  }
-  if(cx.cat === 'equip'){
-    var list = CX.equips.filter(function(e){
-      if(cx.f1 && e.rank !== cx.f1) return false;
-      if(cx.f2 && e.cov !== cx.f2) return false;
-      if(eqByName[e.n] && eqHit(eqByName[e.n], q)) return true;
-      return cxHit([e.n, e.base, e.adv, e.cov, e.tags, e.cls || ''], q);
-    });
-    body.innerHTML = '<div class="cxgrid cxeqgrid">' + list.map(function(e){
-      return '<button type="button" class="cxclick" data-cx-open="equip" data-cx-name="' + cxEsc(e.n) + '"><div class="cxrow"><span class="cxin">' + cxIcon('equip', e.n, 44) + '</span><div class="cxmain">' +
-        '<div class="cxhead"><b>' + cxEsc(e.n) + '</b>' + cxPtag(e.rank + ' 阶', 'gold') + '<span class="cxsp">售价 ' + cxEsc(e.price) + '</span></div>' +
-        '<div class="cxtxt cxsum l2"><span class="cxlab2">基础</span>' + cxHl(e.base || '—') + '<br><span class="cxlab2 adv">进阶</span>' + cxHl(e.adv || '—') + '</div>' +
-        '<div class="cxtags">' + (e.cov && e.cov !== '—' ? cxPtag(e.cov, covByName[e.cov] ? 'acc' : '') : '') + (e.tags ? cxPtag(e.tags) : '') + '</div></div></div></button>';
-    }).join('') + '</div>';
-    if(!list.length) body.innerHTML = '<div class="cxempty">没有匹配的装备</div>';
-    setMeta('显示 ' + list.length + ' / ' + CX.equips.length); return;
-  }
-  if(cx.cat === 'diy'){
-    var list = CX.diy.filter(function(d){
-      if(cx.f1 && d.covs.indexOf(cx.f1) < 0) return false;
-      if(cx.f2 && d.cls !== cx.f2) return false;
-      var dop = opByName[d.n];
-      if(q && dop && matchOp(dop, q)) return true;
-      return cxHit([d.n, d.en, d.nick, d.faction, d.note, d.cls, d.pos, d.covs.join(' ')], q);
-    });
-    body.innerHTML = '<div class="cxhint">自选六星候选：第Ⅴ、Ⅵ阶各有自选槽位，每局每阶最多带 2 名。名单为可能被自选的全部 6★（含系统特派干员），实际可选取决于持有情况。</div>' +
-      '<div class="cxgrid">' + list.map(function(d){
-      var op = opByName[d.n];
-      return '<button type="button" class="cxclick" data-cx-open="diy" data-cx-name="' + cxEsc(d.n) + '"><div class="cxrow"><span class="cxin">' + (op ? iconHTML(d.n, 44) : '<i class="ico" style="width:44px;height:44px"></i>') + '</span><div class="cxmain">' +
-        '<div class="cxhead"><b>' + cxEsc(d.n) + '</b>' + cxPtag(d.cls + ' · ' + d.pos) + '<span class="cxsp">' + cxEsc(d.en) + '</span></div>' +
-        '<div class="cxtags">' + (d.covs || []).map(function(n){ return cxPtag(n, covByName[n] ? 'acc' : ''); }).join('') + (d.nick && d.nick !== '—' ? '<span class="cxalias">昵称：' + cxEsc(d.nick) + '</span>' : '') + '</div>' +
-        '<div class="cxmore">' + cxEsc(d.faction) + ' · 查看详情 →</div></div></div></button>';
-    }).join('') + '</div>';
-    if(!list.length) body.innerHTML = '<div class="cxempty">没有匹配的自选干员</div>';
-    setMeta('显示 ' + list.length + ' / ' + CX.diy.length); return;
-  }
-  if(cx.cat === 'enemy'){
-    var tab = cx.f1 || 'leaders', E = CX.enemies, inner = '', count = 0, total = 0;
-    if(tab === 'leaders'){
-      var lds = E.leaders.filter(function(l){ return cxHit([l.n, l.hp, l.core], q); });
-      total = E.leaders.length; count = lds.length;
-      inner = '<div class="cxgrid">' + lds.map(function(l){
-        return '<button type="button" class="cxclick" data-cx-open="enemy" data-cx-name="' + cxEsc(l.n) + '"><div class="cxrow"><span class="cxin">' + cxIcon('enemy', l.n, 52) + '</span><div class="cxmain">' +
-          '<div class="cxhead"><b>' + cxEsc(l.n) + '</b>' + cxPtag('领袖', 'acc') + '<span class="cxsp">查看机制 →</span></div>' +
-          '<div class="cxkv"><span>生命值 <b>' + cxEsc(l.hp) + '</b></span>' + (l.core && l.core !== '—' ? '<span>隐秘核心 <b>' + cxEsc(l.core) + '</b></span>' : '') + '</div>' +
-          '<div class="cxmore">能力条目 ' + ((CX.enemyDetail[l.n] || {}).abil || []).length + ' 条 · 点击查看完整机制与属性</div></div></div></button>';
-      }).join('') + '</div>';
-      if(!lds.length) inner = '<div class="cxempty">没有匹配的领袖</div>';
-    } else if(tab === 'trained'){
-      /* 按游戏内「特训类型」分组：主敌人卡片 + 随行敌人小标签 */
-      total = E.trained.length;
-      var matched = {};
-      inner = (E.trainedGroups || []).map(function(g){
-        var mains = (g.main || []).filter(function(x){ return cxHit([x.n, x.sub, g.type, g.desc], q); });
-        var folls = (g.followers || []).filter(function(n){ return !q || cxHas(n, q) || cxHas([g.type, g.desc, g.count, g.extra].join(' '), q) || cxHas(n + g.type, q); });
-        if(!mains.length && !folls.length) return '';
-        var cards = mains.map(function(x){
-          matched[x.n] = 1;
-          return '<button type="button" class="cxmcard" data-cx-open="enemy" data-cx-name="' + cxEsc(x.n) + '">' + cxIcon('enemy', x.n, 46) + '<span class="cxmcardtxt"><b>' + cxEsc(x.n) + '</b>' + (x.sub ? '<small>' + cxEsc(x.sub) + '</small>' : '') + '</span></button>';
-        }).join('');
-        var fchips = folls.map(function(n){
-          matched[n] = 1;
-          return '<button type="button" class="cxchip cxchipbtn cxfollow" data-cx-open="enemy" data-cx-name="' + cxEsc(n) + '">' + cxIcon('enemy', n, 24) + '<span class="cxchipn">' + cxEsc(n) + '</span></button>';
-        }).join('');
-        return '<section class="cxgroup"><div class="cxghead"><h3>' + cxEsc(g.type) + '</h3><span>' + cxEsc(g.desc || '') + '</span><small>' + cxEsc(g.count || '') + (g.extra ? ' · ' + cxEsc(g.extra) : '') + '</small></div>' +
-          (cards ? '<div class="cxmgrid">' + cards + '</div>' : '') +
-          (fchips ? '<div class="cxfollowrow"><span class="cxfollowlab">随行：</span><div class="cxchips">' + fchips + '</div></div>' : '') + '</section>';
-      }).join('');
-      count = Object.keys(matched).length;
-      if(!inner) inner = '<div class="cxempty">没有匹配的敌人</div>';
-    } else {
-      /* 悬赏敌人：按击倒后获得的资金数量分组（0 资金 = 特训型不给钱） */
-      total = E.bounty.length;
-      var matchedB = {};
-      inner = (E.bountyGroups || []).map(function(g){
-        var label = g.reward === 0 ? '0 资金（特训型 · 不给资金）' : ('击倒奖励 ' + g.reward + ' 资金');
-        var force = q && (cxHas(label, q) || cxHas(g.reward + '资金', q) || cxHas(g.reward + '块', q));
-        var items = (g.items || []).filter(function(it){ return !q || force || cxHit([it.n, (it.src || []).join(' ')], q); });
-        if(!items.length) return '';
-        var chips = items.map(function(it){
-          matchedB[it.n] = 1;
-          return '<button type="button" class="cxchip cxchipbtn cxcoinchip" data-cx-open="enemy" data-cx-name="' + cxEsc(it.n) + '" title="' + cxEsc((it.src || []).join(' / ')) + '">' + cxIcon('enemy', it.n, 28) + '<span class="cxchipn">' + cxEsc(it.n) + '</span></button>';
-        }).join('');
-        return '<section class="cxgroup cxreward"><div class="cxghead"><h3 class="cxcoinh">' + cxEsc(label) + '</h3><small>' + items.length + ' 名敌人</small><span class="cxdim2">按打到后给到的资金数量分类</span></div><div class="cxchips">' + chips + '</div></section>';
-      }).join('');
-      count = Object.keys(matchedB).length;
-      if(!inner) inner = '<div class="cxempty">没有匹配的悬赏敌人</div>';
-    }
-    body.innerHTML = inner; setMeta('显示 ' + count + ' / ' + total); return;
-  }
-  if(cx.cat === 'map'){
-    var list = CX.maps.filter(function(m){ return cxHit([m.no, m.n, m.modes, m.info], q); });
-    body.innerHTML = '<div class="cxgrid cxmapgrid">' + list.map(function(m){
-      return '<button type="button" class="cxclick cxmapcard" data-cx-open="map" data-cx-name="' + cxEsc(m.no) + '">' + cxMapIcon(m.no) +
-        '<div class="cxmapmeta"><div class="cxhead"><b>' + cxEsc(m.no) + (m.n ? ' · ' + cxEsc(m.n.split('·').join(' · ')) : '') + '</b></div>' +
-        '<div class="cxtxt cxsum l2">' + cxHl(m.modes) + '</div><div class="cxmore">点击查看大图与详情 →</div></div></button>';
-    }).join('') + '</div>';
-    if(!list.length) body.innerHTML = '<div class="cxempty">没有匹配的地图</div>';
-    setMeta('显示 ' + list.length + ' / ' + CX.maps.length); return;
-  }
-  if(cx.cat === 'event'){
-    var picked = CX.events.map(function(e, idx){ return {e:e, idx:idx}; }).filter(function(x){
-      var e = x.e;
-      if(cx.f1 && e.g !== cx.f1) return false;
-      return cxHit([e.n, e.d, e.g, (e.tags || []).join(' ')], q);
-    });
-    var withIcon = picked.filter(function(x){ return x.e.g.indexOf('敌人轮选') >= 0; });
-    var plain = picked.filter(function(x){ return x.e.g.indexOf('敌人轮选') < 0; });
-    var htm = '';
-    if(withIcon.length){
-      htm += '<div class="cxevsep"><b>敌人轮选</b><span>带敌人图标的条目 · ' + withIcon.length + ' 条</span></div><div class="cxgrid">' + withIcon.map(function(x){
-        var e = x.e;
-        return '<button type="button" class="cxclick" data-cx-open="event" data-cx-name="' + x.idx + '"><div class="cxrow"><span class="cxin">' + cxEventIcon(e) + '</span><div class="cxmain">' +
-          '<div class="cxhead"><b>' + cxEsc(e.n) + '</b><span class="cxsp">' + cxEsc(e.g.replace('机变阶段·', '')) + '</span></div>' +
-          '<div class="cxtxt cxsum l2">' + cxHl(e.d) + '</div><div class="cxmore">点击查看详情 →</div></div></div></button>';
-      }).join('') + '</div>';
-    }
-    if(plain.length){
-      htm += '<div class="cxevsep cxevsepplain"><b>联合增益 / 减益</b><span>无图标条目（盟誓、驰援、补给、整备等）· ' + plain.length + ' 条 · 单独成区，不配图标</span></div><div class="cxgrid cxplaingrid">' + plain.map(function(x){
-        var e = x.e;
-        return '<button type="button" class="cxclick cxplain" data-cx-open="event" data-cx-name="' + x.idx + '">' +
-          '<div class="cxhead"><b>' + cxEsc(e.n) + '</b><span class="cxsp">' + cxEsc(e.g.replace('机变阶段·', '')) + '</span></div>' +
-          '<div class="cxtxt cxsum l2">' + cxHl(e.d) + '</div><div class="cxmore">点击查看详情 →</div></button>';
-      }).join('') + '</div>';
-    }
-    body.innerHTML = htm || '<div class="cxempty">没有匹配的机变</div>';
-    setMeta('显示 ' + picked.length + ' / ' + CX.events.length); return;
-  }
-  if(cx.cat === 'mode'){
-    var list = CX.modes.filter(function(m){ return cxHit([m.n, m.code, m.type, m.unlock, (m.disabled || []).join(' ')], q); });
-    body.innerHTML = '<div class="cxhint">游戏里共 <b>' + CX.modeCount + '</b> 个模式（下表按 ' + CX.modes.length + ' 类/段列出）。「未启用的盟约」是与本赛季全部 26 个盟约比较得出。</div>' +
-      '<div class="cxgrid">' + list.map(function(m){
-      return '<button type="button" class="cxclick" data-cx-open="mode" data-cx-name="' + cxEsc(m.n) + '"><div class="cxhead"><b>' + cxEsc(m.n) + '</b>' + cxPtag(m.code, 'gold') + '<span class="cxsp">' + cxEsc(m.type) + '</span></div>' +
-        '<div class="cxkv"><span>启用盟约 <b>' + cxEsc(m.enabled) + ' / 26</b></span>' + (m.span > 1 ? '<span>覆盖 <b>' + m.span + '</b> 个等级</span>' : '') + '</div>' +
-        '<div class="cxtxt cxsum l2">解锁：' + cxEsc(m.unlock) + (m.disabled && m.disabled.length ? '　未启用：' + cxEsc(m.disabled.join('、')) : '') + '</div>' +
-        '<div class="cxmore">查看详情 →</div></button>';
-    }).join('') + '</div>';
-    if(!list.length) body.innerHTML = '<div class="cxempty">没有匹配的模式</div>';
-    if(!q) body.innerHTML += cxModesExtra();
-    setMeta('显示 ' + list.length + ' / ' + CX.modes.length + ' 行 · 共 ' + CX.modeCount + ' 个模式'); return;
-  }
-  if(cx.cat === 'change'){
-    var list = CX.changes.filter(function(c){ return cxHit([c.h, c.sub].concat(c.blocks || []), q); });
-    body.innerHTML = '<div class="cxhint">12.02 更新调整：把调整前的存档与现在的游戏数据逐项对比，只列游戏数据里看得到的变化。点标题展开全文。</div>' +
-      list.map(function(c){
-        var txt = (c.blocks || []).filter(function(b){ return !q || cxHas(b, q); }).join('\n');
-        return '<details class="cxcard cxchange"><summary><b>' + cxEsc(c.h) + '</b>' + (c.sub ? '<span>' + cxEsc(c.sub) + '</span>' : '') + '</summary>' +
-          '<div class="cxtxt">' + cxHl(txt) + '</div></details>';
-      }).join('');
-    if(!list.length) body.innerHTML = '<div class="cxempty">没有匹配的版本变化</div>';
-    setMeta('显示 ' + list.length + ' / ' + CX.changes.length + ' 个板块'); return;
-  }
-  if(cx.cat === 'graph'){ body.innerHTML = cxGraphHtml(); return; }
-}
-
-/* ---- 总览 ---- */
-function cxOverview(){
-  var counts = {
-    cov: D.cov.length + ' 项 · 核心 10 / 附加 16',
-    ops: CX.roster.length + ' 名 · Ⅰ–Ⅵ 阶',
-    strat: CX.strategies.length + ' 条 · 通用分队 / 盟约关联',
-    equip: CX.equips.length + ' 件 · 基础 / 进阶',
-    diy: CX.diy.length + ' 名 6★ 候选',
-    enemy: '领袖 ' + CX.enemies.leaders.length + ' · 特训 ' + CX.enemies.trained.length + ' · 仅悬赏 ' + CX.enemies.bounty.length,
-    map: CX.maps.length + ' 张战场 · 每张含 3 个场地',
-    event: CX.events.length + ' 条 · 敌人轮选 / 联合增益减益',
-    mode: CX.modeCount + ' 个模式 · 按 8 类列出',
-    change: '12.02 调整 · ' + CX.changes.length + ' 个板块',
-    graph: '点选节点，查看与谁有关'
-  };
-  var cards = CXCATS.filter(function(c){ return c.k !== 'overview'; }).map(function(c){
-    return '<button type="button" class="cxovcard" data-cxcat="' + c.k + '"><span class="em">' + c.em + '</span><b>' + c.n + '</b><span>' + counts[c.k] + '</span></button>';
-  }).join('');
-  return '<div class="cxovgrid">' + cards + '</div>' +
-    '<div class="cxhint">共收录：盟约 ' + D.cov.length + ' · 干员 ' + CX.roster.length + ' · 策略 ' + CX.strategies.length + ' · 装备 ' + CX.equips.length + ' · 自选 ' + CX.diy.length + ' · 领袖 ' + CX.enemies.leaders.length + '（均有独立机制页）· 特训 ' + CX.enemies.trained.length + ' · 仅悬赏 ' + CX.enemies.bounty.length + ' · 地图 ' + CX.maps.length + ' · 机变 ' + CX.events.length + ' · 模式 ' + CX.modeCount + ' 个。点任意卡片进入独立详情页。</div>';
-}
-
-/* ---- 关系图：全部盟约全景页（固定不动）+ 单个盟约独立详情页 + 干员图鉴浮窗 ---- */
-function cxGraphData(){
-  var nodes = D.cov.map(function(c){ return c.n; });
-  var order = {}; nodes.forEach(function(n, i){ order[n] = i; });
-  var byName = {}; D.cov.forEach(function(c){ byName[c.n] = c; });
-  var emap = {};
-  CX.roster.forEach(function(r){
-    var vs = []; (r.covs || []).forEach(function(v){ if(byName[v] && vs.indexOf(v) < 0) vs.push(v); });
-    for(var i=0;i<vs.length;i++) for(var j=i+1;j<vs.length;j++){
-      var a = order[vs[i]] < order[vs[j]] ? vs[i] : vs[j], b = order[vs[i]] < order[vs[j]] ? vs[j] : vs[i];
-      var key = a + '|' + b;
-      if(!emap[key]) emap[key] = { key:key, a:a, b:b, ops:[], hasCore:(byName[a].type === '核心' || byName[b].type === '核心') };
-      emap[key].ops.push({ n:r.n, g:r.g, txt:r.txt || '' });
-    }
-  });
-  var edges = Object.keys(emap).map(function(k){ return emap[k]; });
-  edges.sort(function(x, y){ return (y.ops.length - x.ops.length) || (order[x.a] - order[y.a]) || (order[x.b] - order[y.b]); });
-  return { nodes:nodes, byName:byName, edges:edges, order:order };
-}
-function cgEffectHtml(txt){
-  var raw = String(txt || '').replace(/\s+/g, ' ').trim();
-  var lines = raw.split(/(?=<[^>]+>)/).map(function(x){ return x.trim(); }).filter(Boolean);
-  if(!lines.length) lines = [raw];
-  return lines.map(function(line){ return '<div class="cg-eff-line">' + cxEsc(line).replace(/【([^】]+)】/g, '<span class="cg-bond">【$1】</span>') + '</div>'; }).join('');
-}
-function cgCardHtml(e, op){
-  return '<button type="button" class="cg-card" data-cg-op="' + cxEsc(op.n) + '" title="打开' + cxEsc(op.n) + '的干员图鉴浮窗"><div class="cg-card-pair">' + cxEsc(e.a) + ' <span class="cg-arrow">↔</span> ' + cxEsc(e.b) + '</div><div class="cg-card-op"><span class="cg-op-name">' + cxEsc(op.n) + '</span><span class="cg-op-grade">· ' + cxEsc(op.g) + ' 阶</span></div><div class="cg-card-eff">' + cgEffectHtml(op.txt) + '</div><div class="cg-card-go">打开干员图鉴 <span>→</span></div></button>';
-}
-function cgRows(edges){ var rows=[]; edges.forEach(function(e){ e.ops.forEach(function(op){ rows.push({ e:e, op:op }); }); }); return rows; }
-function cgGroupHtml(title, edges){
-  var rows = cgRows(edges), cards = rows.map(function(r){ return cgCardHtml(r.e, r.op); }).join('');
-  return '<div class="cg-group"><div class="cg-group-title">' + title + ' <small>' + rows.length + ' 位干员</small></div>' + (cards || '<div class="cg-empty">暂无</div>') + '</div>';
-}
-function cgAllDetailHtml(G){
-  var rows = cgRows(G.edges), cards = rows.map(function(r){ return cgCardHtml(r.e, r.op); }).join('');
-  return '<div class="cgraph-dhead">明细（初始）<small>' + rows.length + ' 条</small></div><div class="cgraph-list">' + (cards || '<div class="cg-empty">暂无联系</div>') + '</div>';
-}
-function cgSpotDetailHtml(G, name){
-  var direct = G.edges.filter(function(e){ return e.a === name || e.b === name; });
-  var rows = cgRows(direct), cards = rows.map(function(r){ return cgCardHtml(r.e, r.op); }).join('');
-  return '<div class="cgraph-dhead">明细（' + cxEsc(name) + '）<small>' + rows.length + ' 条</small></div><div class="cgraph-list">' + (cards || '<div class="cg-empty">该盟约没有由干员原生标签直接连接的盟约。</div>') + '</div>';
-}
-function cgBondDetailHtml(G, name, inducedEdges){
-  var direct = inducedEdges.filter(function(e){ return e.a === name || e.b === name; });
-  var secondary = inducedEdges.filter(function(e){ return e.a !== name && e.b !== name; });
-  var total = cgRows(direct).length + cgRows(secondary).length;
-  var html = '<div class="cgraph-dhead">' + cxEsc(name) + ' · 关联明细<small>' + total + ' 条</small></div><div class="cgraph-list">';
-  html += cgGroupHtml('与「' + cxEsc(name) + '」直接相关', direct);
-  if(secondary.length) html += cgGroupHtml('关联节点之间', secondary);
-  html += '</div>';
-  return html;
-}
-function cgPairDetailHtml(G, key){
-  var e = G.edges.filter(function(x){ return x.key === key; })[0]; if(!e) return '<div class="cgraph-dhead">明细<small>0 条</small></div><div class="cgraph-list"><div class="cg-empty">暂无联系</div></div>';
-  var rows = cgRows([e]), cards = rows.map(function(r){ return cgCardHtml(r.e, r.op); }).join('');
-  return '<div class="cgraph-dhead">联系明细（' + cxEsc(e.a + ' ↔ ' + e.b) + '）<small>' + rows.length + ' 条</small></div><div class="cgraph-list">' + cards + '</div>';
-}
-/* 干员图鉴浮窗：复用夯拉榜的 tierModal，可点 × / 遮罩 / Esc 关闭；“在图鉴中打开”仍可直达详情页 */
-function cxOpModalOpen(name){
-  var old = cx.detail; cx.detail = { t:'ops', n:name }; var html = '';
-  try{ html = cxDetailHtml(); }catch(e){ html = '<div class="cxempty">图鉴详情读取失败</div>'; }
-  cx.detail = old;
-  $('tierModalBody').innerHTML = html;
-  $('tierOpenCodex').setAttribute('data-open-type', 'ops'); $('tierOpenCodex').setAttribute('data-open-name', name);
-  $('tierMask').hidden = false; $('tierModal').hidden = false;
-  $('tierModalBody').scrollTop = 0;
-}
-function cxGraphHtml(){
-  var G = cxGraphData(), bondName = (cx.gNode && G.byName[cx.gNode]) ? cx.gNode : '', W = 840, H = 660;
-  var selEdge = (cx.gEdge && G.edges.some(function(e){ return e.key === cx.gEdge; })) ? cx.gEdge : '';
-  var spot = (!bondName && cx.gSpot && G.byName[cx.gSpot]) ? cx.gSpot : '';
-  var spotEdges = {}, spotNear = {};
-  if(spot){ G.edges.forEach(function(e){ if(e.a === spot || e.b === spot){ spotEdges[e.key] = true; spotNear[e.a] = true; spotNear[e.b] = true; } }); spotNear[spot] = true; }
-  var activeName = bondName || spot;
-  var chips = '<button type="button" class="cg-chip' + (!activeName ? ' on' : '') + '" data-cg-chip="all">全部盟约</button>' + G.nodes.map(function(name){ return '<button type="button" class="cg-chip' + (activeName === name ? ' on' : '') + '" data-cg-chip="' + cxEsc(name) + '">' + cxEsc(name) + '</button>'; }).join('');
-  var cxm = 420, cym = 330, pos = {}, visibleNodes = [], visibleEdges = [], titleHtml = '<div class="cgraph-title"><span class="cg-title-ic">⌘</span>盟约 · 干员联系图谱</div>';
-  var hint = selEdge ? ('当前筛选连线「' + cxEsc(selEdge.replace('|', ' ↔ ')) + '」：右侧只显示这对盟约对应的干员。点其他连线切换，点空白清除筛选。') : spot ? ('当前聚焦「' + cxEsc(spot) + '」：直接相关的连线和节点已亮起，其余淡出。再点它或点空白清除聚焦；点上方盟约标签进入独立详情页。') : '仅按干员原生标签连线，装备授予不计入。点节点原地聚焦，点上方盟约标签进入独立详情页；点连线筛选该对明细；右侧干员卡片打开图鉴浮窗。';
-  if(!bondName){
-    var n = G.nodes.length, rx = 350, ry = 272;
-    visibleNodes = G.nodes; visibleEdges = G.edges;
-    visibleNodes.forEach(function(name, i){ var ang = -Math.PI/2 + i * Math.PI * 2 / n; pos[name] = { x: cxm + rx * Math.cos(ang), y: cym + ry * Math.sin(ang) }; });
-  } else {
-    var neigh = []; G.edges.forEach(function(e){ if(e.a === bondName || e.b === bondName){ var o = e.a === bondName ? e.b : e.a; if(neigh.indexOf(o) < 0) neigh.push(o); } });
-    neigh.sort(function(x, y){ return G.order[x] - G.order[y]; });
-    visibleNodes = [bondName].concat(neigh);
-    var keep = {}; visibleNodes.forEach(function(nm){ keep[nm] = 1; });
-    visibleEdges = G.edges.filter(function(e){ return keep[e.a] && keep[e.b]; });
-    pos[bondName] = { x: cxm, y: cym };
-    var m = neigh.length, rxx = Math.min(300, Math.max(180, 135 + m * 18)), ryy = Math.min(238, Math.max(155, 105 + m * 13));
-    neigh.forEach(function(nm, i){ var ang = -Math.PI/2 + i * Math.PI * 2 / Math.max(1, m); pos[nm] = { x: cxm + rxx * Math.cos(ang), y: cym + ryy * Math.sin(ang) }; });
-    titleHtml = '<div class="cgraph-title"><button type="button" class="cgraph-back" data-cg-back="1">← 全部盟约</button><span class="cg-title-ic">⌘</span>' + cxEsc(bondName) + ' · 盟约联系</div>';
-    hint = selEdge ? ('当前筛选连线「' + cxEsc(selEdge.replace('|', ' ↔ ')) + '」：右侧只显示这对盟约对应的干员。点其他连线切换，点空白清除连线筛选。') : ('这里是「' + cxEsc(bondName) + '」的独立关系详情页。点连线筛选该对明细，点其他节点切换盟约；点「全部盟约」或左上角返回全景。');
-  }
-  var edgeSvg = '';
-  visibleEdges.forEach(function(e){
-    var p1 = pos[e.a], p2 = pos[e.b], isDirect = !!bondName && (e.a === bondName || e.b === bondName);
-    var isOn = selEdge ? (e.key === selEdge) : (isDirect || (!!spot && !!spotEdges[e.key]));
-    var cls = (e.hasCore ? '' : ' aff') + (isOn ? ' on' : '');
-    var lineCoords = 'x1="' + p1.x.toFixed(1) + '" y1="' + p1.y.toFixed(1) + '" x2="' + p2.x.toFixed(1) + '" y2="' + p2.y.toFixed(1) + '"';
-    edgeSvg += '<line class="cg-edge-hit" ' + lineCoords + ' data-cg-edge="' + cxEsc(e.key) + '"><title>' + cxEsc(e.a + ' ↔ ' + e.b + ' · 点击筛选这对联系') + '</title></line><line class="cg-edge' + cls + '" data-cg-key="' + cxEsc(e.key) + '" ' + lineCoords + '/>';
-  });
-  var nodeSvg = '';
-  visibleNodes.forEach(function(name){
-    var p = pos[name], c = G.byName[name], isCore = c.type === '核心', isCenter = name === bondName, isEnd = !!selEdge && (name === selEdge.split('|')[0] || name === selEdge.split('|')[1]);
-    var rr = isCenter ? 33 : 25;
-    var ncls = (isCore ? 'core' : 'aff') + (isCenter ? ' center' : '') + (selEdge ? (isEnd ? (isCenter ? ' on' : ' near') : '') : (isCenter ? ' on' : (!bondName && spot ? (name === spot ? ' on' : (spotNear[name] ? ' near' : '')) : '')));
-    nodeSvg += '<g class="cg-node ' + ncls + '" data-cg-node="' + cxEsc(name) + '" tabindex="0" role="button" aria-label="' + (bondName ? '打开' + cxEsc(name) + '的盟约联系' : '进入' + cxEsc(name) + '的盟约联系详情') + '"><title>' + cxEsc(name + ' · ' + c.type + '盟约 · ' + (c.act || '') + ' 人激活') + '</title><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + rr + '"/><text x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) + '" dy=".35em" style="font-size:' + (isCenter ? '13px' : '11.5px') + '">' + cxEsc(name) + '</text></g>';
-  });
-  var detailHtml = selEdge ? cgPairDetailHtml(G, selEdge) : (bondName ? cgBondDetailHtml(G, bondName, visibleEdges) : (spot ? cgSpotDetailHtml(G, spot) : cgAllDetailHtml(G)));
-  var shellCls = bondName ? 'cgraph-shell cgraph-detail-page' : 'cgraph-shell cgraph-overview-page';
-  return '<div class="' + shellCls + '">' +
-    '<div class="cgraph-top"><div class="cgraph-chips">' + chips + '</div></div>' +
-    '<div class="cgraph-layout"><div class="cgraph-left">' +
-      '<div class="cgraph-titlebar">' + titleHtml + '<div class="cgraph-stat">' + visibleNodes.length + ' 个节点 · ' + visibleEdges.length + ' 组联系</div></div>' +
-      '<div class="cgraph-legend"><span class="cg-legend-item"><i class="cg-legend-line"></i>包含核心盟约</span><span class="cg-legend-item"><i class="cg-legend-line aff"></i>附加盟约之间</span></div>' +
-      '<div class="cgraph-hint" id="cgHint">' + hint + '</div>' +
-      '<div class="cgraph-canvas' + (bondName ? ' is-bond' : ' is-overview') + ((selEdge || spot) ? ' has-sel' : '') + (selEdge ? ' edge-sel' : '') + (spot ? ' spot-sel' : '') + '"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (bondName ? cxEsc(bondName) + ' · 盟约联系' : '全部盟约 · 干员联系图谱') + '"><rect class="cg-bg" data-cg-back="1" x="0" y="0" width="' + W + '" height="' + H + '" fill="transparent"/>' + edgeSvg + nodeSvg + '</svg></div>' +
-    '</div><aside class="cgraph-detail">' + detailHtml + '</aside></div>' +
-  '</div>';
-}
-/* 连线筛选：只原地更新高亮与右侧明细，不重排、不跳页、不重建图谱 */
-function cxGraphRefreshAll(){
-  if(cx.cat !== 'graph' || cx.detail) return;
-  var G = cxGraphData(), key = cx.gEdge || '', bondName = (cx.gNode && G.byName[cx.gNode]) ? cx.gNode : '';
-  var selEdge = G.edges.filter(function(e){ return e.key === key; })[0] || null; if(!selEdge) key = '';
-  var spot = (!bondName && cx.gSpot && G.byName[cx.gSpot]) ? cx.gSpot : '';
-  var spotEdges = {}, spotNear = {};
-  if(spot){ G.edges.forEach(function(e){ if(e.a === spot || e.b === spot){ spotEdges[e.key] = true; spotNear[e.a] = true; spotNear[e.b] = true; } }); spotNear[spot] = true; }
-  var canvas = document.querySelector('.cgraph-canvas'); if(!canvas) return;
-  canvas.classList.toggle('has-sel', !!key || !!spot || !!bondName && false);
-  canvas.classList.toggle('edge-sel', !!key); canvas.classList.toggle('spot-sel', !!spot);
-  var endA = selEdge ? selEdge.a : '', endB = selEdge ? selEdge.b : '';
-  var nodes = canvas.querySelectorAll('.cg-node');
-  for(var i=0;i<nodes.length;i++){
-    var nm = nodes[i].getAttribute('data-cg-node'), isCenter = nm === bondName, isEnd = !!selEdge && (nm === endA || nm === endB);
-    var on = false, near = false;
-    if(key){ on = isCenter && isEnd; near = isEnd && !isCenter; }
-    else if(bondName){ on = isCenter; }
-    else if(spot){ on = nm === spot; near = nm !== spot && !!spotNear[nm]; }
-    nodes[i].classList.toggle('on', !!on); nodes[i].classList.toggle('near', !!near);
-  }
-  var edges = canvas.querySelectorAll('.cg-edge');
-  for(var j=0;j<edges.length;j++){
-    var ek = edges[j].getAttribute('data-cg-key'), on = false;
-    if(key) on = ek === key;
-    else if(bondName){ var ge = G.edges.filter(function(e){ return e.key === ek; })[0]; on = !!(ge && (ge.a === bondName || ge.b === bondName)); }
-    else if(spot) on = !!spotEdges[ek];
-    edges[j].classList.toggle('on', !!on);
-  }
-  var aside = document.querySelector('.cgraph-detail');
-  if(aside){
-    if(key) aside.innerHTML = cgPairDetailHtml(G, key);
-    else if(bondName){
-      var keep = {}; var involved = [bondName]; G.edges.forEach(function(e){ if(e.a === bondName || e.b === bondName){ var o = e.a === bondName ? e.b : e.a; if(involved.indexOf(o) < 0) involved.push(o); } }); involved.forEach(function(nm){ keep[nm] = 1; });
-      aside.innerHTML = cgBondDetailHtml(G, bondName, G.edges.filter(function(e){ return keep[e.a] && keep[e.b]; }));
-    } else if(spot) aside.innerHTML = cgSpotDetailHtml(G, spot);
-    else aside.innerHTML = cgAllDetailHtml(G);
-    var list = aside.querySelector('.cgraph-list'); if(list) list.scrollTop = 0;
-  }
-  // chips active sync
-  var activeName = bondName || spot, chips = document.querySelectorAll('.cg-chip');
-  for(var q=0;q<chips.length;q++){ var ck = chips[q].getAttribute('data-cg-chip'); var active = ck === 'all' ? !activeName : (activeName === ck); chips[q].classList.toggle('on', active); chips[q].setAttribute('aria-pressed', active ? 'true' : 'false'); }
-  var hint = $('cgHint');
-  if(hint){
-    if(key) hint.innerHTML = '当前筛选连线「' + cxEsc(key.replace('|', ' ↔ ')) + '」：右侧只显示这对盟约对应的干员。点其他连线切换，点空白清除筛选。';
-    else if(bondName) hint.innerHTML = '这里是「' + cxEsc(bondName) + '」的独立关系详情页。点连线筛选该对明细，点其他节点切换盟约；点「全部盟约」或左上角返回全景。';
-    else if(spot) hint.innerHTML = '当前聚焦「' + cxEsc(spot) + '」：直接相关的连线和节点已亮起，其余淡出。再点它或点空白清除聚焦；点上方盟约标签进入独立详情页。';
-    else hint.innerHTML = '仅按干员原生标签连线，装备授予不计入。点节点原地聚焦，点上方盟约标签进入独立详情页；点连线筛选该对明细；右侧干员卡片打开图鉴浮窗。';
-  }
-}
-function cxGraphEdgeRefresh(){ cxGraphRefreshAll(); }
-function cxGraphSpotRefresh(){ cxGraphRefreshAll(); }
-/* 关系图交互：全景页点节点/盟约标签 → 独立详情页；详情页点其他节点 → 切换详情页；全部盟约/返回 → 全景页；干员卡片 → 浮窗 */
-document.addEventListener('click', function(ev){
-  if(cx.cat !== 'graph' || cx.detail || !ev.target.closest) return;
-  var op = ev.target.closest('[data-cg-op]');
-  if(op){ cxOpModalOpen(op.getAttribute('data-cg-op')); return; }
-  var chip = ev.target.closest('[data-cg-chip]');
-  if(chip){ var k = chip.getAttribute('data-cg-chip'); cx.gEdge = ''; cx.gSpot = ''; cx.gNode = k === 'all' ? '' : k; cx.gTab = k === 'all' ? 'all' : k; renderCxList(); return; }
-  var edge = ev.target.closest('[data-cg-edge]');
-  if(edge){ var key = edge.getAttribute('data-cg-edge'); cx.gEdge = (cx.gEdge === key) ? '' : key; cxGraphEdgeRefresh(); return; }
-  var back = ev.target.closest('[data-cg-back]');
-  if(back){ if(cx.gEdge){ cx.gEdge = ''; cxGraphEdgeRefresh(); return; } if(cx.gNode){ cx.gNode = ''; cx.gSpot = ''; cx.gTab = 'all'; renderCxList(); return; } if(cx.gSpot){ cx.gSpot = ''; cxGraphSpotRefresh(); return; } return; }
-  var node = ev.target.closest('[data-cg-node]');
-  if(node){
-    var n = node.getAttribute('data-cg-node'); cx.gEdge = '';
-    if(cx.gNode){ cx.gNode = n; cx.gTab = n; cx.gSpot = ''; renderCxList(); return; }
-    cx.gSpot = (cx.gSpot === n) ? '' : n; cx.gTab = cx.gSpot || 'all'; cxGraphSpotRefresh(); return;
-  }
-});
-document.addEventListener('keydown', function(ev){
-  if(cx.cat !== 'graph' || cx.detail || (ev.key !== 'Enter' && ev.key !== ' ')) return;
-  var node = ev.target.closest && ev.target.closest('[data-cg-node]'); if(!node) return;
-  ev.preventDefault(); node.dispatchEvent(new MouseEvent('click', { bubbles:true }));
-});
-
-/* ---- 独立详情页 ---- */
-function cxOpenDetail(type, name){ cx.detail = { t:type, n:name }; renderCodex(); }
-function cxBackBtn(label){ return '<div class="cxdetailbar"><button type="button" class="cxback" data-cx-back="1">← 返回' + (label || '列表') + '</button><span class="cxdim2">图鉴 / 独立详情页</span></div>'; }
-function cxDetailHtml(){
-  var d = cx.detail, t = d.t, n = d.n, inner = '';
-  if(t === 'cov') inner = cxDetailCov(n);
-  else if(t === 'ops') inner = cxDetailOps(n);
-  else if(t === 'diy') inner = cxDetailDiy(n);
-  else if(t === 'strat') inner = cxDetailStrat(n);
-  else if(t === 'equip') inner = cxDetailEquip(n);
-  else if(t === 'enemy') inner = cxDetailEnemy(n);
-  else if(t === 'map') inner = cxDetailMap(n);
-  else if(t === 'event') inner = cxDetailEvent(parseInt(n, 10));
-  else if(t === 'mode') inner = cxDetailMode(n);
-  if(!inner) inner = '<div class="cxempty">找不到这个条目</div>';
-  return '<div class="cxdetail">' + inner + '</div>';
-}
-function cxDetailHead(iconHtml, name, tagsHtml, sub){
-  return '<div class="cxdhead">' + iconHtml + '<div><h3>' + cxEsc(name) + '</h3><div class="cxtags">' + (tagsHtml || '') + '</div>' + (sub ? '<div class="cxfoot">' + sub + '</div>' : '') + '</div></div>';
-}
-function cxDetailCov(name){
-  var c = covByName[name]; if(!c) return '';
-  var mem = c.mem || [], rows = mem.map(function(nm){
-    var r = CX.roster.filter(function(x){ return x.n === nm; })[0], op = opByName[nm] || {};
-    var covs = r ? r.covs : (op.cov || []);
-    return '<button type="button" class="cxmrow" data-cx-open="ops" data-cx-name="' + cxEsc(nm) + '">' + iconHTML(nm, 32) + '<b>' + cxEsc(nm) + '</b>' + (r ? cxPtag(r.g + ' 阶', 'gold') : '') + '<span class="cxdim2">' + cxEsc((op.cls || '') + (op.sub ? ' · ' + op.sub : '')) + '</span><span class="cxmrcovs">' + covs.map(function(x){ return cxPtag(x, x === name ? 'acc' : ''); }).join('') + '</span></button>';
-  }).join('');
-  var strats = (CX_STRAT_COV[name] || []).map(function(sn){ var s = CX.strategies.filter(function(x){ return x.n === sn; })[0]; return s ? '<button type="button" class="cxlinkrow" data-cx-open="strat" data-cx-name="' + cxEsc(s.n) + '">' + cxIcon('strat', s.n, 28) + '<b>' + cxEsc(s.n) + '</b><span class="cxdash">' + cxEsc(s.type + ' · ' + s.by) + '</span></button>' : ''; }).join('');
-  var eqs = CX.equips.filter(function(e){ return e.cov === name; }).map(function(e){ return '<button type="button" class="cxlinkrow" data-cx-open="equip" data-cx-name="' + cxEsc(e.n) + '">' + cxIcon('equip', e.n, 28) + '<b>' + cxEsc(e.n) + '</b><span class="cxdash">' + cxEsc(e.rank + ' 阶 · 售价 ' + e.price) + '</span></button>'; }).join('');
-  var stackers = CX.roster.filter(function(r){ return r.txt.indexOf('【' + name + '】') >= 0; }).map(function(r){ return '<button type="button" class="cxtag" data-cx-open="ops" data-cx-name="' + cxEsc(r.n) + '">' + cxEsc(r.n) + ' <small>' + cxEsc(r.g) + '</small></button>'; }).join('');
-  return cxBackBtn('盟约列表') + cxDetailHead(cxIcon('bond', c.n, 56), c.n, cxPtag(c.type + '盟约', c.type === '核心' ? 'acc' : 'gold') + cxPtag(c.act + ' 人激活') + (c.pow ? cxPtag(c.pow + ' 人强化') : ''), '成员 ' + mem.length + ' 人 · 特质点名叠层 ' + (CX_STACKERS[c.n] || 0) + ' 人 · 关联策略 ' + (CX_STRAT_COV[c.n] || []).length + ' 条') +
-    '<section class="cxsec"><h4>效果全文 <small>伤害 / 叠层 / 激活条件原文</small></h4><div class="cxtxt cxlarge">' + cxHl(c.eff) + '</div></section>' +
-    '<section class="cxsec"><h4>成员干员 <small>' + mem.length + ' 名 · 点击进详情</small></h4><div class="cxmemlist">' + rows + '</div></section>' +
-    (stackers ? '<section class="cxsec"><h4>特质点名该盟约的干员 <small>' + CX_STACKERS[c.n] + ' 名</small></h4><div class="cxtags">' + stackers + '</div></section>' : '') +
-    (strats ? '<section class="cxsec"><h4>关联策略 <small>' + ((CX_STRAT_COV[c.n] || []).length) + ' 条</small></h4><div class="cxlinklist">' + strats + '</div></section>' : '') +
-    (eqs ? '<section class="cxsec"><h4>可转职到该盟约的装备</h4><div class="cxlinklist">' + eqs + '</div></section>' : '') +
-    '<div class="cxdetailfoot"><button type="button" class="cxtag" data-cx-jump="cov" data-cx-q="' + cxEsc(c.n) + '">在盟约列表里筛出它</button></div>';
-}
-function cxDetailOps(name){
-  var r = CX.roster.filter(function(x){ return x.n === name; })[0], op = opByName[name] || {};
-  if(!r && !op.n) return '';
-  var covs = r ? r.covs : (op.cov || []);
-  var aliases = (ALIAS[name] || []).join(' / ');
-  var star = op.rank ? (RANK[op.rank - 1] || op.rank) + ' 星' : '';
-  var strats = CX.strategies.filter(function(s){ return s.by === name; });
-  var peers = CX.roster.filter(function(x){ return x.n !== name && (x.covs || []).some(function(cv){ return covs.indexOf(cv) >= 0; }); });
-  var eqs = CX.equips.filter(function(e){ return covs.indexOf(e.cov) >= 0; });
-  return cxBackBtn('干员列表') + cxDetailHead(iconHTML(name, 72), name, cxPtag(r ? r.g + ' 阶' : '外援', 'gold') + covs.map(cxCovTag).join(''), cxEsc((star ? star + ' · ' : '') + (op.cls || '') + (op.sub ? ' · ' + op.sub : '') + (op.pos ? ' · ' + op.pos : '')) + (aliases ? '<br>外号：' + cxEsc(aliases) : '')) +
-    (r ? '<section class="cxsec"><h4>卫戍协议特质 <small>普通 / 精锐两档原文</small></h4><div class="cxtxt cxlarge">' + cxHl(r.txt) + '</div></section>' : '<section class="cxsec"><div class="cxdash">该干员是自选 / 特派六星，不在 144 名卫戍内援名单里。</div></section>') +
-    (covs.length ? '<section class="cxsec"><h4>所属盟约</h4><div class="cxtags">' + covs.map(function(c){ return covOpenTag(c); }).join('') + '</div></section>' : '') +
-    (strats.length ? '<section class="cxsec"><h4>由该干员发起的策略 <small>' + strats.length + ' 条</small></h4><div class="cxlinklist">' + strats.map(function(s){ return '<button type="button" class="cxlinkrow" data-cx-open="strat" data-cx-name="' + cxEsc(s.n) + '">' + cxIcon('strat', s.n, 28) + '<b>' + cxEsc(s.n) + '</b><span class="cxdash">' + cxEsc(s.type + ' · ' + s.skill) + '</span></button>'; }).join('') + '</div></section>' : '') +
-    (peers.length ? '<section class="cxsec"><h4>同盟约干员 <small>' + peers.length + ' 名</small></h4><div class="cxtags">' + peers.slice(0, 24).map(function(x){ return '<button type="button" class="cxtag" data-cx-open="ops" data-cx-name="' + cxEsc(x.n) + '">' + cxEsc(x.n) + '</button>'; }).join('') + (peers.length > 24 ? '<span class="cxdash">…等 ' + peers.length + ' 名</span>' : '') + '</div></section>' : '') +
-    (eqs.length ? '<section class="cxsec"><h4>可转职到其盟约的装备 <small>' + eqs.length + ' 件</small></h4><div class="cxlinklist">' + eqs.slice(0, 12).map(function(e){ return '<button type="button" class="cxlinkrow" data-cx-open="equip" data-cx-name="' + cxEsc(e.n) + '">' + cxIcon('equip', e.n, 28) + '<b>' + cxEsc(e.n) + '</b><span class="cxdash">' + cxEsc(e.rank + ' 阶 · ' + e.base) + '</span></button>'; }).join('') + '</div></section>' : '');
-}
-function covOpenTag(n){ return covByName[n] ? '<button type="button" class="cxtag acc" data-cx-open="cov" data-cx-name="' + cxEsc(n) + '">' + cxEsc(n) + '</button>' : cxPtag(n); }
-function cxDetailDiy(name){
-  var d = CX.diy.filter(function(x){ return x.n === name; })[0]; if(!d) return '';
-  var op = opByName[name], aliases = (ALIAS[name] || []).join(' / ');
-  return cxBackBtn('自选干员列表') + cxDetailHead(op ? iconHTML(name, 72) : '<i class="ico" style="width:72px;height:72px"></i>', name, cxPtag(d.cls + ' · ' + d.pos) + (d.covs || []).map(covOpenTag).join(''), '英文名：' + cxEsc(d.en) + (aliases ? '<br>外号：' + cxEsc(aliases) : '')) +
-    '<section class="cxsec"><h4>自选候选信息 <small>6★ · 第Ⅴ / Ⅵ 阶自选槽位</small></h4><dl class="cxdl">' +
-    '<div><dt>昵称</dt><dd>' + cxEsc(d.nick || '—') + '</dd></div><div><dt>阵营字段</dt><dd>' + cxEsc(d.faction || '—') + '</dd></div><div><dt>核对备注</dt><dd>' + cxEsc(d.note || '—') + '</dd></div><div><dt>原始标注</dt><dd>' + cxEsc(d.raw || name) + '</dd></div></dl></section>' +
-    '<div class="cxhint">规则：第Ⅴ、Ⅵ阶各有自选槽位，玩家把自己持有的 6★ 干员放进去，每局开局时每阶最多带 2 名。名单为可能被自选的全部 6★，实际可选取决于持有情况。</div>';
-}
-function cxDetailStrat(name){
-  var s = CX.strategies.filter(function(x){ return x.n === name; })[0]; if(!s) return '';
-  return cxBackBtn('策略列表') + cxDetailHead(cxIcon('strat', s.n, 56), s.n, cxPtag(s.type) + cxPtag(s.skill + (s.usage ? ' · ' + s.usage : ''), 'gold') + (s.cov || []).map(function(c){ return cxPtag(c, covByName[c] ? 'acc' : ''); }).join(''), '发起人：' + (opByName[s.by] ? '<button type="button" class="cxtag" data-cx-open="ops" data-cx-name="' + cxEsc(s.by) + '">' + cxEsc(s.by) + '</button>' : cxEsc(s.by))) +
-    '<section class="cxsec"><h4>效果全文</h4><div class="cxtxt cxlarge">' + cxHl(s.eff) + '</div></section>' +
-    '<div class="cxstatgrid"><div><span>初始生命</span><b>' + cxEsc(s.hp) + '</b></div><div><span>消耗</span><b>' + cxEsc(s.cost) + '</b></div><div><span>类型</span><b>' + cxEsc(s.type) + '</b></div><div><span>技能</span><b>' + cxEsc(s.skill) + '</b></div><div><span>每回合次数</span><b>' + cxEsc((s.usage || '—').replace('每回合', '')) + '</b></div><div><span>发起人</span><b>' + cxEsc(s.by) + '</b></div></div>' +
-    ((s.cov || []).length ? '<section class="cxsec"><h4>关联盟约 <small>点击进入盟约详情</small></h4><div class="cxtags">' + s.cov.map(covOpenTag).join('') + '</div></section>' : '') +
-    ((s.ban || []).length ? '<div class="cxhint cxwarnhint">⚠ ' + s.ban.map(cxEsc).join('；') + '</div>' : '') +
-    '<div class="cxdetailfoot"><button type="button" class="cxtag" data-cx-jump="strat" data-cx-q="' + cxEsc(s.n) + '">在策略列表里查看同类</button></div>';
-}
-function cxDetailEquip(name){
-  var e = CX.equips.filter(function(x){ return x.n === name; })[0]; if(!e) return '';
-  return cxBackBtn('装备列表') + cxDetailHead(cxIcon('equip', e.n, 64), e.n, cxPtag(e.rank + ' 阶', 'gold') + cxPtag('售价 ' + e.price) + ((e.tags || '') ? cxPtag(e.tags) : ''), (e.cov && covByName[e.cov]) ? '主题盟约：<button type="button" class="cxtag acc" data-cx-open="cov" data-cx-name="' + cxEsc(e.cov) + '">' + cxEsc(e.cov) + '</button>' : '') +
-    '<section class="cxsec"><h4>基础效果</h4><div class="cxtxt cxlarge"><span class="cxlab2">基础</span>' + cxHl(e.base || '—') + '</div></section>' +
-    '<section class="cxsec"><h4>进阶效果 <small>精锐版本</small></h4><div class="cxtxt cxlarge"><span class="cxlab2 adv">进阶</span>' + cxHl(e.adv || '—') + '</div></section>' +
-    '<div class="cxdetailfoot"><button type="button" class="cxtag" data-cx-jump="equip" data-cx-q="' + cxEsc(e.n) + '">在装备列表里查看同类</button></div>';
-}
-function cxDetailEnemy(name){
-  var det = (CX.enemyDetail || {})[name], E = CX.enemies;
-  var lead = E.leaders.filter(function(x){ return x.n === name; })[0];
-  var tr = E.trained.filter(function(x){ return x.n === name; })[0];
-  var isB = E.bounty.indexOf(name) >= 0;
-  var tags = '';
-  if(lead) tags += cxPtag('领袖', 'acc');
-  if(tr) tags += cxPtag('特训敌人' + (tr.sub ? ' · ' + tr.sub : ''), 'gold');
-  if(isB) tags += cxPtag('仅悬赏', 'gold');
-  if(!lead && !tr && !isB) tags += cxPtag('敌人');
-  var meta = '';
-  if(!det){
-    return cxBackBtn('敌人列表') + cxDetailHead(cxIcon('enemy', name, 72), name, tags, '暂无该敌人的详情资料') + '<div class="cxempty">这个敌人还没有抓到机制资料。</div>';
-  }
-  var abil = (det.abil || []);
-  var abilHtml = abil.length ? abil.map(function(a, i){ return '<div class="cxabil"><span class="cxabilno">' + (i + 1) + '</span><div class="cxtxt">' + cxHl(a) + '</div></div>'; }).join('') : '<div class="cxdash">游戏内敌人图鉴没有给这个敌人写特殊能力条目。下面的属性与描述仍可参考。</div>';
-  var stats = (det.stats || []).map(function(kv){ return '<div><span>' + cxEsc(kv[0]) + '</span><b>' + cxEsc(kv[1]) + '</b></div>'; }).join('');
-  var extras = (det.extras || []).map(function(ex){
-    var isLong = ex.items.length > 4 || ex.h === '各模式生命值';
-    return '<details class="cxextra"' + (isLong ? '' : ' open') + '><summary><b>' + cxEsc(ex.h) + '</b> <small>' + ex.items.length + ' 条</small></summary><div class="cxtxt">' + ex.items.map(function(x){ return cxHl(x); }).join('\n') + '</div></details>';
-  }).join('');
-  return cxBackBtn('敌人列表') + cxDetailHead(cxIcon('enemy', name, 76), name, tags, lead ? ('险境模拟生命值 ' + cxEsc(lead.hp) + (lead.core && lead.core !== '—' ? ' · 隐秘核心 ' + cxEsc(lead.core) : '')) : '共 ' + abil.length + ' 条能力 · ' + (det.stats || []).length + ' 项属性') +
-    '<section class="cxsec cxsecabil"><h4>能力与机制 <small>' + (lead ? '领袖 / BOSS 攻略要点，含隐秘核心' : '游戏内敌人图鉴 · 卫戍协议专用版本') + '</small></h4>' + abilHtml + '</section>' +
-    (det.desc ? '<section class="cxsec"><h4>图鉴描述</h4><div class="cxtxt">' + cxHl(det.desc) + '</div></section>' : '') +
-    (stats ? '<section class="cxsec"><h4>属性 <small>敌人数据库 0 级数值</small></h4><div class="cxstatgrid">' + stats + '</div></section>' : '') +
-    (extras ? '<section class="cxsec"><h4>特训 / 悬赏 / 出场 <small>点标题展开</small></h4>' + extras + '</section>' : '') +
-    '<div class="cxfoot">资料整理自卫戍协议研究所敌人图鉴（能力 / 描述来自游戏内与 PRTS，属性来自解包数据，与 PRTS 逐条核对）。</div>';
-}
-function cxDetailMap(no){
-  var m = CX.maps.filter(function(x){ return x.no === no; })[0]; if(!m) return '';
-  var det = (CX.mapDetail || {})[no] || {fields:[],weights:[],merge:[]};
-  var banner = det.banner ? '<div class="cxhint cxmapbanner">' + cxEsc(det.banner) + '</div>' : '';
-  var weights = (det.weights || []).map(function(w){ return '<li><b class="cxpct">' + cxEsc(w.pct) + '</b><span>' + cxEsc(w.modes) + '</span></li>'; }).join('');
-  var modesSec = weights ? '<section class="cxsec"><h4>可出现的模式 <small>百分比是本图在该模式候选战场里的权重占比（假设按权重随机抽，未实测）</small></h4><ul class="cxweightlist">' + weights + '</ul>' +
-    (det.prtsNote ? '<div class="cxprtsnote"><span class="cxprtstag">PRTS</span>' + cxEsc(det.prtsNote.replace(/^PRTS：\s*/, '')) + '</div>' : '') +
-    (det.coordNote ? '<div class="cxfoot">' + cxEsc(det.coordNote) + '</div>' : '') + '</section>' : '';
-  var rawMap = (typeof AG_MAP_BY_ID !== 'undefined') ? AG_MAP_BY_ID[no.replace('#','')] : null;
-  var structSec = rawMap ? '<section class="cxsec cxmapstruct"><h4>棋盘结构 <small>9 × 4 · 与阿戈尔计算器共用的地形棋盘</small></h4>' + agMiniMapHTML(rawMap.id,true) + '<div class="cxfoot">地面 / 围栏 / 特殊格可部署；高台仅远程干员可部署；界外、阻隔工事、通道、蓝门、红门不可部署。' + (rawMap.devices ? ' 地图底部装置行：' + rawMap.devices.split('').map(function(ch){ var t=AG_TERRAIN[ch]; return t&&t.label ? t.label : ''; }).filter(Boolean).join('、') + '。' : '') + '</div></section>' : '';
-  var fields = (det.fields || []).map(function(f, i){
-    var img = CXI['mapfield:' + no + ':' + (i + 1)] || '';
-    var stats = (f.stats || []).map(function(st){ return '<div><span>' + cxEsc(st.k) + '</span><b>' + cxEsc(st.v) + '</b></div>'; }).join('');
-    return '<section class="cxsec cxfield"><h4><span class="cxfieldtitle">' + cxEsc(f.title) + '</span>' + (f.size ? '<span class="cxfieldsize">' + cxEsc(f.size) + '</span>' : '') + '<small>' + (f.stats || []).length + ' 项场地数据</small></h4>' +
-      (img ? '<div class="cxmapshot"><img src="' + img + '" alt="' + cxEsc(m.no + ' ' + f.title + ' 游戏内画面') + '" loading="lazy"></div>' : '') +
-      (f.caption ? '<div class="cxfoot">' + cxEsc(f.caption) + '</div>' : '') +
-      (stats ? '<div class="cxstatgrid cxmapstats">' + stats + '</div>' : '') + '</section>';
-  }).join('');
-  var merge = (det.merge || []).length ? '<section class="cxsec"><h4>合成关卡 <small>用途未知 · 解包拼合地图</small></h4><div class="cxmergelist">' + det.merge.map(function(x){ return '<div class="cxline">' + cxHl(x) + '</div>'; }).join('') + '</div></section>' : '';
-  return cxBackBtn('地图列表') + '<div class="cxdhead"><div><h3>' + cxEsc(m.no) + (m.n ? ' · ' + cxEsc(m.n.split('·').join(' · ')) : '') + '</h3><div class="cxtags">' + cxPtag('战场 ' + m.no, 'acc') + (m.n ? m.n.split('·').map(function(x){ return cxPtag(x); }).join('') : '') + '</div></div></div>' +
-    banner + modesSec + structSec + fields + merge + '<div class="cxfoot">资料整理自参考站战场详情（权重与 PRTS 战场一览对照；场地截图来自 PRTS 战场一览，版权归上海鹰角网络所有；统计由关卡数据整理）。</div>';
-}
-function cxDetailEvent(idx){
-  var e = CX.events[idx]; if(!e) return '';
-  var tags = (e.tags || []).map(function(t){
-    if(covByName[t]) return covOpenTag(t);
-    if(CXI['enemy:' + t]) return '<button type="button" class="cxtag" data-cx-open="enemy" data-cx-name="' + cxEsc(t) + '">' + cxEsc(t) + '</button>';
-    return cxPtag(t);
-  }).join('');
-  var head = e.g.indexOf('敌人轮选') >= 0 ? cxDetailHead(cxEventIcon(e), e.n, cxPtag(e.g.replace('机变阶段·', ''), 'gold'), e.g) : '<div class="cxdhead"><div><h3>' + cxEsc(e.n) + '</h3><div class="cxtags">' + cxPtag(e.g.replace('机变阶段·', ''), 'gold') + '</div><div class="cxfoot">' + cxEsc(e.g) + '</div></div></div>';
-  return cxBackBtn('机变列表') + head +
-    '<section class="cxsec"><h4>效果全文</h4><div class="cxtxt cxlarge">' + cxHl(e.d) + '</div></section>' +
-    (tags ? '<section class="cxsec"><h4>关联敌人 / 盟约</h4><div class="cxtags">' + tags + '</div></section>' : '') +
-    '<div class="cxdetailfoot"><button type="button" class="cxtag" data-cx-jump="event" data-cx-q="' + cxEsc(e.n.replace('·悬赏', '').replace('·多轮悬赏', '').replace('·特训', '')) + '">在机变列表里搜索同名条目</button></div>';
-}
-function cxModesExtra(){
-  var md = CX.modeDetail; if(!md) return '';
-  var html = '<div class="cxmodesep"><b>模式补充资料</b><span>以下三块与参考站「模式一览」页底部一致：规程等级倍率、联合模拟奖杯、商店等级表</span></div>';
-  if(md.levels && md.levels.length){
-    html += '<section class="cxsec cxmodesec"><h4>规程等级 1–20 <small>' + cxEsc(md.levelRule || '') + '</small></h4><div class="cxlevelgrid">' + md.levels.map(function(l){
-      return '<div class="cxlevelcard' + (l.group ? ' ismark' : '') + '"><b>' + cxEsc(l.lv) + '</b><span>' + cxEsc(l.mult) + '</span>' + (l.group ? '<small>' + cxEsc(l.group) + '</small>' : '') + '</div>';
-    }).join('') + '</div>' + ((md.levelNotes || []).length ? '<ul class="cxnotelist">' + md.levelNotes.map(function(x){ return '<li>' + cxHl(x) + '</li>'; }).join('') + '</ul>' : '') + '</section>';
-  }
-  if(md.trophies && md.trophies.length){
-    var tr = md.trophies.map(function(t){ var u = CXI[t.key] || ''; return '<div class="cxtrophy">' + (u ? '<img src="' + u + '" width="64" height="64" alt="" loading="lazy">' : '') + '<b>' + cxEsc(t.points) + '</b><span>' + cxEsc(t.label) + '</span></div>'; }).join('');
-    var eff = (md.efficiency || []).map(function(e){ return '<span class="cxefficiency"><b>' + cxEsc(e.n) + '</b>' + cxEsc(e.v) + '</span>'; }).join('');
-    html += '<section class="cxsec cxmodesec"><h4>联合模拟奖杯 <small>' + cxEsc(md.trophyDesc || '') + '</small></h4><div class="cxtrophies">' + tr + '</div>' + (eff ? '<div class="cxtroeff"><span class="cxdash">获取效率</span>' + eff + '</div>' : '') + '</section>';
-  }
-  if(md.shopRows && md.shopRows.length){
-    var rows = md.shopRows.map(function(r){ return '<tr><td>' + cxEsc(r.lv) + '</td><td>' + cxEsc(r.std[0]) + '</td><td>' + cxEsc(r.std[1]) + '</td><td>' + cxEsc(r.other[0]) + '</td><td>' + cxEsc(r.other[1]) + '</td><td>' + cxEsc(r.speed[0]) + '</td><td>' + cxEsc(r.speed[1]) + '</td></tr>'; }).join('');
-    html += '<section class="cxsec cxmodesec"><h4>商店等级表 <small>' + cxEsc(md.shopDesc || '') + '</small></h4><div class="cxtablewrap"><table class="cxtable"><thead><tr><th rowspan="2">等级</th><th colspan="2">标准模拟</th><th colspan="2">其余 23 个模式</th><th colspan="2">极速模拟</th></tr><tr><th>升级价格</th><th>干员栏位</th><th>升级价格</th><th>干员栏位</th><th>升级价格</th><th>干员栏位</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + ((md.shopNotes || []).length ? '<div class="cxfoot">' + md.shopNotes.map(cxEsc).join(' ') + '</div>' : '') + '</section>';
-  }
-  return html;
-}
-function cxDetailMode(name){
-  var m = CX.modes.filter(function(x){ return x.n === name; })[0]; if(!m) return '';
-  var dis = (m.disabled || []).map(function(c){ return covByName[c] ? '<button type="button" class="cxtag" data-cx-open="cov" data-cx-name="' + cxEsc(c) + '">' + cxEsc(c) + '</button>' : cxPtag(c); }).join('');
-  return cxBackBtn('模式列表') + cxDetailHead('<span class="cxino" style="width:56px;height:56px;font-size:24px">模</span>', m.n, cxPtag(m.type) + cxPtag(m.code, 'gold') + (m.span > 1 ? cxPtag('覆盖 ' + m.span + ' 个等级', 'acc') : ''), '启用盟约 ' + m.enabled + ' / 26') +
-    '<div class="cxstatgrid"><div><span>模式代码</span><b>' + cxEsc(m.code) + '</b></div><div><span>类型</span><b>' + cxEsc(m.type) + '</b></div><div><span>启用盟约</span><b>' + cxEsc(m.enabled) + ' / 26</b></div><div><span>覆盖模式数</span><b>' + m.span + '</b></div></div>' +
-    '<section class="cxsec"><h4>解锁条件</h4><div class="cxtxt cxlarge">' + cxEsc(m.unlock) + '</div></section>' +
-    '<section class="cxsec"><h4>未启用的盟约 <small>' + (m.disabled || []).length + ' 个</small></h4><div class="cxtags">' + (dis || '<span class="cxdash">无 · 全部 26 个盟约均可启用</span>') + '</div></section>';
-}
-
-/* ---- 入口与事件委托 ---- */
-function renderCodex(){
-  $('cxCats').innerHTML = CXCATS.map(function(c){
-    return '<button type="button" role="tab" aria-selected="' + (cx.cat === c.k) + '" class="cxcat' + (cx.cat === c.k ? ' on' : '') + '" data-cxcat="' + c.k + '"><span>' + c.em + '</span>' + c.n + '</button>';
-  }).join('');
-  if(cx.detail){ $('cxTools').hidden = true; $('cxBody').innerHTML = cxDetailHtml(); return; }
-  renderCxTools();
-  renderCxList();
-}
-function cxJump(cat, q){
-  cx.detail = null; cx.cat = cat; cx.q = q || ''; cx.f1 = ''; cx.f2 = '';
-  renderCodex();
-}
-document.addEventListener('click', function(ev){
-  var t = ev.target.closest ? ev.target.closest('[data-cxcat]') : null;
-  if(t){ var k = t.getAttribute('data-cxcat'); cx.cat = k; cx.q = ''; cx.f1 = ''; cx.f2 = ''; cx.detail = null; if(k === 'enemy') cx.f1 = 'leaders'; if(k === 'graph'){ if(!cx.gType) cx.gType = 'bond'; cx.gTab = 'all'; cx.gNode = ''; cx.gEdge = ''; cx.gSpot = ''; } renderCodex(); return; }
-  var bk = ev.target.closest ? ev.target.closest('[data-cx-back]') : null;
-  if(bk){ cx.detail = null; renderCodex(); return; }
-  var op = ev.target.closest ? ev.target.closest('[data-cx-open]') : null;
-  if(op){ cxOpenDetail(op.getAttribute('data-cx-open'), op.getAttribute('data-cx-name')); return; }
-  var j = ev.target.closest ? ev.target.closest('[data-cx-jump]') : null;
-  if(j){ var cat = j.getAttribute('data-cx-jump'), qq = j.getAttribute('data-cx-q') || j.textContent; cxJump(cat, qq); return; }
-  var cf = ev.target.closest ? ev.target.closest('[data-cx-covfilter]') : null;
-  if(cf){ cx.f1 = cf.getAttribute('data-cx-covfilter'); renderCxTools(); renderCxList(); return; }
-  var et = ev.target.closest ? ev.target.closest('[data-cx-enemytab]') : null;
-  if(et){ cx.f1 = et.getAttribute('data-cx-enemytab'); renderCxTools(); renderCxList(); return; }
-});
+__CODEX_JS__
 
 
 
-
-/* ===================== 阿戈尔计算器 v2 · 2D 棋盘 / 朝向 / 标记吞噬 ===================== */
-var AG_SAVE = 'wsxy-aegir-v2';
-var AG_DIRS = { right:{dx:1,dy:0,ch:'→',n:'朝右'}, left:{dx:-1,dy:0,ch:'←',n:'朝左'}, up:{dx:0,dy:-1,ch:'↑',n:'朝上'}, down:{dx:0,dy:1,ch:'↓',n:'朝下'} };
-
-/* ---- 阿戈尔棋盘 · PRTS 常规战场地图（9×4 地形 / 部署规则 / 设备） ---- */
-var AG_TERRAIN={
- '-':{kind:'void',label:'界外',short:'',deployable:false},
- 'r':{kind:'ground',label:'地面',short:'',deployable:true},
- 'b':{kind:'fence',label:'围栏',short:'围',deployable:true},
- 'h':{kind:'high',label:'高台',short:'高',deployable:true,elevated:true},
- 'P':{kind:'high',label:'高台',short:'高',deployable:true,elevated:true},
- 'D':{kind:'obstacle',label:'阻隔工事',short:'障'},
- 'f':{kind:'passage',label:'通道',short:'',deployable:false},
- 'E':{kind:'goal',label:'蓝门',short:'蓝门'},
- 'S':{kind:'spawn',label:'红门',short:'红门'},
- 'v':{kind:'special',label:'排气格栅',mark:'▦',deployable:true},
- 'w':{kind:'special',label:'深水区',mark:'≈',deployable:true},
- 'x':{kind:'special',label:'活性源石',mark:'◇',deployable:true},
- 'a':{kind:'special',label:'气流路径',mark:'↓',deployable:true},
- 'm':{kind:'special',label:'沼泽地段',mark:'≋',deployable:true},
- 'g':{kind:'special',label:'隐匿模块',mark:'◌',deployable:true},
- 'c':{kind:'special',label:'炮击落点',mark:'⊕',deployable:true},
- 'u':{kind:'special',label:'优化模块',mark:'»',deployable:true},
- 'W':{kind:'device',label:'源石流发生装置',mark:'↻'},
- 'C':{kind:'device',label:'盐坨子炮',mark:'⊕'}
-};
-var AG_RAW_MAPS=[
- ["01","07",["-DrrvrrfS","-DrbbbbD-","-brbvrrf-","Errrr--rS"]],
- ["02","08",["-brrwrrfS","-brrwbbD-","-brbwbbD-","ErrbrrrrS"]],
- ["03","01",["-brrrrrfS","-brDbbrf-","-brDDbrf-","Err---rrS"]],
- ["04","02",["-rrrrrrfS","-rbbrrrf-","-rbbr--f-","Errrr--rS"]],
- ["05","03",["---brrrfS","---DrPPD-","-PPrrbbD-","ErrrrrrrS"]],
- ["06","04",["-DD---DfS","-brrxrrf-","-brrxrrf-","Err---rrS"]],
- ["07","05",["--harr-fS","--habr-f-","--ha-r-f-","Errr-rrrS"],"---W---W-"],
- ["07-boss","05",["--harrbfS","--habrbf-","--ha-rbf-","Errr-rrrS"],"---W---W-"],
- ["08","06",["----hmrfS","---hbmbD-","--hbbmbD-","ErrrrrrrS"]],
- ["09","09",["-rrrrrrfS","-rbrgg-D-","-r-rhg-D-","Errr-grrS"]],
- ["10","10",["-hrrrrrfS","-hrbrrr--","-hrbrbrf-","Errrcb-rS"],"----C----"],
- ["11","11",["-bbbrrrfS","-rrrrbb--","-rh-rrrf-","Errrrb-fS"]],
- ["12","12",["-bbrru-fS","-rrr-urf-","-rrr-b---","ErbrrurrS"]]
-].map(function(a){ var id=a[0]; return {id:id, base:id, name:'战场 '+(id==='07-boss'?'07 Boss':id), preview:a[1], tiles:a[2], devices:a[3]||'', cols:9, rows:4}; });
-var AG_MAP_BY_ID={}; AG_RAW_MAPS.forEach(function(m){ AG_MAP_BY_ID[m.id]=m; });
-function agGetMap(){
-  if(!AG.mapId) return null;
-  var mir=/-mirror$/.test(AG.mapId), base=AG.mapId.replace(/-mirror$/,''), m=AG_MAP_BY_ID[base]; if(!m) return null;
-  var tiles=mir?m.tiles.map(function(r){return r.split('').reverse().join('');}):m.tiles.slice();
-  var devices=mir?m.devices.split('').reverse().join(''):m.devices;
-  return {id:AG.mapId, base:base, name:m.name+(mir?' · 镜像':''), tiles:tiles, devices:devices, cols:9, rows:4, mirrored:mir};
-}
-function agTerrainAt(x,y){ var m=agGetMap(); if(!m) return AG_TERRAIN.r; var row=m.tiles[y]||''; return AG_TERRAIN[row.charAt(x)]||AG_TERRAIN['-']; }
-function agIsMelee(name){ var p=(opByName[name]||{}).pos||''; return p==='近战'||p==='MELEE'; }
-function agCanPlace(name,x,y){
-  var m=agGetMap();
-  if(!m) return x>=0&&y>=0&&x<AG.cols&&y<AG.rows;
-  var t=agTerrainAt(x,y); if(!t.deployable) return false;
-  if(t.elevated && agIsMelee(name)) return false;
-  return true;
-}
-function agWhyCannot(name,x,y){
-  var m=agGetMap(); if(!m) return '超出棋盘范围';
-  var t=agTerrainAt(x,y); if(!t.deployable) return '该格为'+t.label+'，不可部署';
-  if(t.elevated && agIsMelee(name)) return '该格为高台，近战干员无法部署（仅远程可上高台）';
-  return '';
-}
-function agMiniMapHTML(mapId, withLegend){
-  var mir=/-mirror$/.test(mapId), base=mapId.replace(/-mirror$/,''), m=AG_MAP_BY_ID[base]; if(!m) return '';
-  var tiles=mir?m.tiles.map(function(r){return r.split('').reverse().join('');}):m.tiles.slice();
-  var devices=mir?m.devices.split('').reverse().join(''):m.devices;
-  var h='<div class="agmini" style="--c:9">';
-  tiles.forEach(function(row){ row.split('').forEach(function(ch){ var t=AG_TERRAIN[ch]||AG_TERRAIN['-']; h+='<i class="agm '+t.kind+'" title="'+cxEsc(t.label||'')+'">'+(t.mark||'')+'</i>'; }); });
-  h+='</div>';
-  if(devices){ h+='<div class="agminidev" style="--c:9">'+devices.split('').map(function(ch){ var t=AG_TERRAIN[ch]; return '<i title="'+(t?cxEsc(t.label):'')+'">'+(t&&t.mark?t.mark:'')+'</i>'; }).join('')+'</div>'; }
-  if(withLegend){ h+='<div class="aglegend"><span><i class="agm ground"></i>地面</span><span><i class="agm high"></i>高台</span><span><i class="agm fence"></i>围栏</span><span><i class="agm obstacle"></i>阻隔工事</span><span><i class="agm void"></i>界外</span><span><i class="agm goal"></i>蓝门</span><span><i class="agm spawn"></i>红门</span><span><i class="agm special">◌</i>特殊格</span><span><i class="agm device-mark">↻</i>装置</span></div>'; }
-  return h;
-}
-
-var AG_STRATS = [
-  { id:'', n:'无策略', short:'默认 6 阿戈尔复活', desc:'6 名不同【阿戈尔】在场时，前 3 名首次被击倒的【阿戈尔】干员立刻原地复活。' },
-  { id:'band_egir', n:'猎人战法（歌蕾蒂娅）', short:'6 阿戈尔改为整备区换人', desc:'6 名不同【阿戈尔】在场时，前 3 名首次被击倒的【阿戈尔】干员改为从整备区最右侧召唤干员。' },
-  { id:'band_clementia', n:'崇高牺牲（克莱门莎）', short:'阿戈尔阵亡额外叠层', desc:'【阿戈尔】干员被击倒时，使已激活的【阿戈尔】盟约额外叠加等同于该干员等阶的层数。' },
-  { id:'band_pith', n:'优等生（Pith）', short:'赠送调和干员', desc:'获得一名盟约·辅助干员，上场后核心盟约人数 +1。' }
-];
-function agP(units, extra){ return Object.assign({ units:units, egir:60, hp:0, ling:0, skadi:'none', strat:'' }, extra||{}); }
-var AG_PRESETS = [
-  { n:'一字长蛇阵', badge:'基础教学', desc:'串联吞噬：一列阿戈尔都朝右，每个阿戈尔获得前方整条链上所有干员的基础攻击力与阻挡数，末端放黑键当鱼粮。', cols:5, rows:3, s:agP([{n:'克莱门莎',x:0,y:1,facing:'right'},{n:'歌蕾蒂娅',x:1,y:1,facing:'right'},{n:'斯卡蒂',x:2,y:1,facing:'right'},{n:'乌尔比安',x:3,y:1,facing:'right'},{n:'黑键',x:4,y:1,facing:'right'}]) },
-  { n:'Y型岔路', badge:'基础教学', desc:'一鱼两吃：浊心斯卡蒂朝下、克莱门莎朝上，分别从上下支路汇入中间主链；双方各自吃满 乌尔比安 + 斯卡蒂 + 赫德雷，但被标记目标的盟约叠层只算一次。', cols:5, rows:3, s:agP([{n:'浊心斯卡蒂',x:1,y:0,facing:'down'},{n:'乌尔比安',x:1,y:1,facing:'right'},{n:'克莱门莎',x:1,y:2,facing:'up'},{n:'斯卡蒂',x:2,y:1,facing:'right'},{n:'赫德雷',x:3,y:1,facing:'right'}], { egir:60, skadi:'s3' }) },
-  { n:'六阿戈尔标准阵', badge:'进阶', desc:'六名不同阿戈尔排成一列都朝右；6 阿戈尔触发前 3 名首次被击倒复活，浊心开 S3 鼓舞 +80%。', cols:6, rows:3, s:agP([{n:'克莱门莎',x:0,y:1,facing:'right'},{n:'歌蕾蒂娅',x:1,y:1,facing:'right'},{n:'斯卡蒂',x:2,y:1,facing:'right'},{n:'乌尔比安',x:3,y:1,facing:'right'},{n:'浊心斯卡蒂',x:4,y:1,facing:'right'},{n:'幽灵鲨',x:5,y:1,facing:'right'}], { egir:120, ling:45, skadi:'s3' }) },
-  { n:'浊蒂鼓舞链', badge:'鼓舞', desc:'浊心斯卡蒂提供 S2 鼓舞（+45% 攻击力），后面接阿戈尔主链；把浊心排前面不是必须，但链路上她会成为前排的吞噬来源。', cols:5, rows:3, s:agP([{n:'浊心斯卡蒂',x:0,y:1,facing:'right'},{n:'克莱门莎',x:1,y:1,facing:'right'},{n:'歌蕾蒂娅',x:2,y:1,facing:'right'},{n:'乌尔比安',x:3,y:1,facing:'right'},{n:'斯卡蒂',x:4,y:1,facing:'right'}], { egir:120, ling:45, skadi:'s2' }) },
-  { n:'崇高牺牲献祭', badge:'策略', desc:'克莱门莎策略：阿戈尔被击倒时额外叠加等同其等阶的层数；用低阶阿戈尔承担 5000 点吞噬伤害。', cols:5, rows:3, s:agP([{n:'克莱门莎',x:0,y:1,facing:'right'},{n:'歌蕾蒂娅',x:1,y:1,facing:'right'},{n:'斯卡蒂',x:2,y:1,facing:'right'},{n:'浊心斯卡蒂',x:3,y:1,facing:'right'},{n:'幽灵鲨',x:4,y:1,facing:'right'}], { egir:150, ling:45, skadi:'s3', strat:'band_clementia' }) },
-  { n:'猎人战法换人', badge:'策略', desc:'歌蕾蒂娅策略：6 阿戈尔时前 3 名首次被击倒改为整备区换人，更偏实战续场。', cols:6, rows:3, s:agP([{n:'歌蕾蒂娅',x:0,y:1,facing:'right'},{n:'克莱门莎',x:1,y:1,facing:'right'},{n:'乌尔比安',x:2,y:1,facing:'right'},{n:'斯卡蒂',x:3,y:1,facing:'right'},{n:'幽灵鲨',x:4,y:1,facing:'right'},{n:'安哲拉',x:5,y:1,facing:'right'}], { egir:120, ling:45, strat:'band_egir' }) }
-];
-function agDefault(){
-  var p=AG_PRESETS[0];
-  return { units:p.s.units.map(function(u){return Object.assign({elite:false},u);}), cols:p.cols, rows:p.rows, egir:p.s.egir, hp:p.s.hp, ling:p.s.ling, skadi:p.s.skadi, strat:p.s.strat, pop:8, sel:-1, pending:null, q:'', dirFilter:'阿戈尔', covFilter:'', lastFacing:'right', mapId:'' };
-}
-function loadAg(){
-  try{ var raw=localStorage.getItem(AG_SAVE)||localStorage.getItem('wsxy-aegir-v1'); if(!raw) return agDefault(); var a=JSON.parse(raw); if(!a || !Array.isArray(a.units)) return agDefault(); var d=agDefault(); a=Object.assign(d,a); a.units=a.units.filter(function(u){return u && opByName[u.n] && typeof u.x==='number' && typeof u.y==='number' && u.x<a.cols && u.y<a.rows;}); return a; }catch(e){ return agDefault(); }
-}
-function agSave(){ try{ localStorage.setItem(AG_SAVE, JSON.stringify(AG)); }catch(e){} }
-function agTier(name){ var r=CX.roster.filter(function(x){return x.n===name;})[0]; var i=r?CX_GRADES.indexOf(r.g):-1; return i>=0?i+1:3; }
-function agRosterCovs(name){ var r=CX.roster.filter(function(x){return x.n===name;})[0]; if(r) return r.covs||[]; var o=opByName[name]; return o?o.cov||[]:[]; }
-function agIsAegir(name){ return agRosterCovs(name).indexOf('阿戈尔')>=0; }
-function agForm(name, elite){ var o=opByName[name]||{}; var fs=o.forms||[]; return fs.filter(function(f){return f.k===(elite?'精锐':'普通');})[0]||fs[elite?1:0]||fs[0]||{}; }
-function agFmt(n){ n=Number(n||0); return (Math.round(n*10)/10).toLocaleString('zh-CN'); }
-function agSkadiBuff(){ if(AG.skadi==='none') return 0; if(!AG.units.some(function(u){return u.n==='浊心斯卡蒂';})) return 0; return AG.skadi==='s2'?45:80; }
-var AG = loadAg();
-
-function agSim(){
-  var maxPop=Math.max(1,Math.min(12,Number(AG.pop)||8)), sk=agSkadiBuff(), egir=Math.max(0,Math.min(999,Number(AG.egir)||0)), hpB=Math.max(0,Math.min(155,Number(AG.hp)||0)), ling=Math.max(0,Math.min(999,Number(AG.ling)||0));
-  var cols=AG.cols, rows=AG.rows, occ={};
-  var units=AG.units.slice(0,maxPop).map(function(u,i){
-    var elite=!!u.elite, f=agForm(u.n,elite), aegir=agIsAegir(u.n), covs=agRosterCovs(u.n);
-    var baseAtk=Number(f.atk)||0, baseHp=Number(f.hp)||0, baseBlk=Number(f.blk)||0, baseAs=Number(f.as)||100, baseDef=Number(f.def)||0;
-    var hp=baseHp*(1+hpB/100+(aegir?(0.35+0.01*egir):0));
-    var aspdBonus=covs.indexOf('灵巧')>=0?(10+ling):0;
-    var o=Object.assign({uid:i,x:u.x,y:u.y,facing:u.facing||'right',elite:elite,n:u.n,tier:agTier(u.n),aegir:aegir,covs:covs,baseAtk:baseAtk,baseHp:baseHp,baseBlk:baseBlk,baseDef:baseDef,baseAs:baseAs,hp:hp,aspd:Math.min(600,Math.max(20,baseAs+aspdBonus)),aspdBonus:aspdBonus,gainAtk:0,gainBlk:0,markN:0,hitN:0,layer:0,devoured:false,dead:false,revive:''},u);
-    return o;
-  });
-  units.forEach(function(u){ occ[u.x+','+u.y]=u; });
-  var distinct={}, aegirCount=0; units.forEach(function(u){ if(u.aegir&&!distinct[u.n]){distinct[u.n]=1;aegirCount++;} });
-  var hasTiao = units.some(function(u){ return (u.covs||[]).indexOf('调和')>=0; });
-  var effectiveAegir = aegirCount + (hasTiao ? 1 : 0);
-  var activeAegir = effectiveAegir >= 3;
-  /* 阿戈尔需要 3 名不同阿戈尔（调和 +1 核心人数）；未激活时不付与任何吞噬标记 */
-  var sources = activeAegir ? units.filter(function(u){return u.aegir;}).sort(function(a,b){return a.x-b.x || a.y-b.y;}) : [];
-  var marks=[], given={};
-  function key(a,b){ return a+'<'+b; }
-  function frontOf(u){ var d=AG_DIRS[u.facing]||AG_DIRS.right; return occ[(u.x+d.dx)+','+(u.y+d.dy)]; }
-  sources.forEach(function(S){
-    var marked={}, queue=[];
-    function add(t){
-      if(!t || t.uid===S.uid) return;
-      if(marked[t.uid]) return;
-      if(given[key(t.uid,S.uid)]) return; /* 目标此前已把标记给过本来源：不再反向付与 */
-      marked[t.uid]=1; given[key(S.uid,t.uid)]=1; marks.push({s:S.uid,t:t.uid}); if(t.aegir) queue.push(t);
-    }
-    var f=frontOf(S); if(f) add(f);
-    while(queue.length){ var m=queue.shift(), g=frontOf(m); if(g) add(g); }
-  });
-  /* 付与来源获得其所有标记目标的基础攻击力与阻挡数 */
-  marks.forEach(function(mk){
-    var S=units[mk.s], T=units[mk.t]; S.gainAtk+=T.baseAtk; S.gainBlk+=T.baseBlk; S.markN++; T.hitN++;
-  });
-  /* 标记按付与顺序触发：每个标记造成一次 5000 物理流失；目标首次被击倒后剩余标记取消 */
-  var gained=0, deathSeq=0, hitTotal=0;
-  marks.forEach(function(mk){
-    var T=units[mk.t]; if(T.dead) return;
-    T.hp-=5000; hitTotal++;
-    if(!T.devoured){ T.devoured=true; T.layer=T.tier; gained+=T.tier; }
-    if(T.hp<=0){ T.dead=true; T.deathSeq=++deathSeq; }
-  });
-  var six=effectiveAegir>=6, aegirDead=units.filter(function(u){return u.aegir&&u.dead;}).sort(function(a,b){return (a.deathSeq||0)-(b.deathSeq||0);});
-  if(six) aegirDead.slice(0,3).forEach(function(u){ u.revive=(AG.strat==='band_egir'?'整备区换人':'复活'); });
-  var extra=(AG.strat==='band_clementia')?aegirDead.reduce(function(s,u){return s+u.tier;},0):0;
-  /* 浊心斯卡蒂鼓舞：按浊心自身攻击力 × 技能系数 固定加算；S2 不作用于自身 */
-  var skU = units.filter(function(u){return u.n === '浊心斯卡蒂';})[0];
-  var skRatio = AG.skadi === 's2' ? 0.45 : (AG.skadi === 's3' ? 0.80 : 0);
-  var skAmt = (skU && skRatio) ? skU.baseAtk * skRatio : 0;
-  units.forEach(function(u){
-    var buff = (u.aegir && skAmt && !(AG.skadi === 's2' && u.n === '浊心斯卡蒂')) ? skAmt : 0;
-    u.skadiBuff = buff;
-    u.finalAtk = u.aegir ? u.baseAtk + u.gainAtk + buff : u.baseAtk;
-  });
-  var strat=AG_STRATS.filter(function(x){return x.id===AG.strat;})[0]||AG_STRATS[0];
-  return { units:units, marks:marks, distinctAegir:aegirCount, effectiveAegir:effectiveAegir, hasTiao:hasTiao, activeAegir:activeAegir, gained:gained, finalStacks:egir+gained+extra, extra:extra, hitTotal:hitTotal, fallen:units.filter(function(u){return u.dead;}).length, fallenAegir:aegirDead.length, six:six, strat:strat, skadi:sk, egir:egir, ling:ling, maxPop:maxPop, cols:cols, rows:rows };
-}
-
-/* ---- 预设 / 控件 ---- */
-function agRenderPresets(){
-  $('agPresets').innerHTML=AG_PRESETS.map(function(p,i){ return '<button type="button" class="agpreset" data-agpreset="'+i+'" title="'+cxEsc(p.desc)+'"><span class="agpbadge">'+cxEsc(p.badge)+'</span><b>'+cxEsc(p.n)+'</b></button>'; }).join('');
-  if($('agPresetDesc') && !$('agPresetDesc').textContent) $('agPresetDesc').textContent=AG_PRESETS[0].desc;
-}
-function agRenderControls(){
-  var r=agSim();
-  var stratOpts=AG_STRATS.map(function(s){ return '<option value="'+s.id+'"'+(AG.strat===s.id?' selected':'')+'>'+cxEsc(s.n)+'</option>'; }).join('');
-  var skOpts=[['none','无（浊心未在棋盘 / 不开鼓舞）'],['s2','S2 · 同葬无光之愿 +45%'],['s3','S3 · 潮涌潮枯 +80%']].map(function(o){ return '<option value="'+o[0]+'"'+(AG.skadi===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('');
-  $('agControls').innerHTML =
-    '<div class="agctl"><label for="agPop">人口上限</label><div class="agnum"><button type="button" data-agstep="pop:-1">−</button><input id="agPop" type="number" min="1" max="12" value="'+r.maxPop+'"><button type="button" data-agstep="pop:1">＋</button></div></div>' +
-    '<div class="agctl agslider"><label for="agEgirRange">阿戈尔层数 <small>0–999</small></label><input id="agEgirRange" type="range" min="0" max="999" value="'+r.egir+'"><input id="agEgirNum" type="number" min="0" max="999" value="'+r.egir+'"></div>' +
-    '<div class="agctl agslider"><label for="agHpRange">全局生命加成 <small>+%</small></label><input id="agHpRange" type="range" min="0" max="155" value="'+Math.max(0,Number(AG.hp)||0)+'"><input id="agHpNum" type="number" min="0" max="155" value="'+Math.max(0,Number(AG.hp)||0)+'"></div>' +
-    '<div class="agctl agslider"><label for="agLingRange">灵巧层数 <small>0–999</small></label><input id="agLingRange" type="range" min="0" max="999" value="'+Math.max(0,Number(AG.ling)||0)+'"><input id="agLingNum" type="number" min="0" max="999" value="'+Math.max(0,Number(AG.ling)||0)+'"></div>' +
-    '<div class="agctl"><label for="agStrat">开局策略</label><select id="agStrat">'+stratOpts+'</select></div>' +
-    '<div class="agctl"><label for="agSkadi">浊心斯卡蒂鼓舞</label><select id="agSkadi">'+skOpts+'</select></div>';
-}
-
-/* ---- 干员目录（阿戈尔 / 灵巧 / 高攻鱼粮 / 调和 / 全部干员 + 搜索 + 盟约筛选） ---- */
-function agDirList(){
-  var q=(AG.q||'').trim(), filt=AG.dirFilter||'全部干员', cov=AG.covFilter||'';
-  var list=CX.roster.filter(function(r){
-    if(q){ var o=opByName[r.n]; if(!(o&&matchOp(o,q)) && !cxHit([r.n,r.txt,(r.covs||[]).join(' ')],q)) return false; }
-    if(cov && (r.covs||[]).indexOf(cov)<0) return false;
-    if(filt==='阿戈尔') return (r.covs||[]).indexOf('阿戈尔')>=0;
-    if(filt==='灵巧') return (r.covs||[]).indexOf('灵巧')>=0;
-    if(filt==='调和') return (r.covs||[]).indexOf('调和')>=0;
-    if(filt==='高攻鱼粮') return (r.covs||[]).indexOf('阿戈尔')<0;
-    return true;
-  });
-  if(filt==='高攻鱼粮'){ list=list.slice().sort(function(a,b){ return (Number(agForm(b.n,false).atk)||0)-(Number(agForm(a.n,false).atk)||0); }).slice(0,16); }
-  return list;
-}
-function agRenderDirectory(){
-  var sel0=$('agCovFilter'); if(sel0 && sel0.options.length<=1){ D.cov.forEach(function(c){ var o=document.createElement('option'); o.value=c.n; o.textContent=c.n+'（'+c.type+'）'; sel0.appendChild(o); }); }
-  var list=agDirList();
-  var items=list.map(function(r){
-    var onBoard=AG.units.some(function(u){return u.n===r.n;}), pend=AG.pending===r.n;
-    return '<button type="button" draggable="true" class="agdcard'+(pend?' pend':'')+(onBoard?' in':'')+'" data-agop="'+cxEsc(r.n)+'" title="'+cxEsc(r.n+' · '+r.g+' 阶 · '+(r.covs||[]).join(' · '))+'">'+iconHTML(r.n,40)+'<span class="agdt"><span class="agdn"><b>'+cxEsc(r.n)+'</b><span>'+agTier(r.n)+'阶</span></span><small>'+cxEsc((r.covs||[]).join(' · '))+'</small></span></button>';
-  }).join('');
-  $('agRoster').innerHTML=items||'<div class="cxempty">没有匹配的干员</div>';
-  $('agDirCount').textContent=list.length+' 名干员';
-  $('agDirFilters').querySelectorAll('[data-agfilter]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-agfilter')===AG.dirFilter); });
-  var sel=$('agCovFilter'); if(sel && sel.value!==(AG.covFilter||'')) sel.value=AG.covFilter||'';
-}
-
-/* ---- 选中干员配置 ---- */
-function agRenderCfg(){
-  var box=$('agCfg'); var idx=AG.sel, u=AG.units[idx];
-  if(!u){ box.innerHTML=AG.pending?'<div class="agpendhint">待放置：<b>'+cxEsc(AG.pending)+'</b> → 点棋盘任意空格部署；再点一次目录卡片可取消。</div>':'<div class="cxempty">点目录卡片选干员，再点棋盘格子部署（可直接替换）；拖动目录卡片到棋盘也能放置 / 替换。点棋盘干员可改朝向；<b>Backspace / Delete</b> 移除选中，右键棋盘干员直接移除。</div>'; return; }
-  var s=agSim().units.filter(function(x){return x.uid===idx;})[0]||{};
-  var op=opByName[u.n]||{}, covs=agRosterCovs(u.n);
-  box.innerHTML='<div class="agcfghead">'+iconHTML(u.n,60)+'<div><b>'+cxEsc(u.n)+'</b><div class="cxtags">'+cxPtag((AG_GRADE(u.n))+' 阶','gold')+cxPtag(s.aegir?'阿戈尔':'鱼粮',s.aegir?'acc':'')+cxPtag('坐标 ('+u.x+','+u.y+')')+'</div><div class="cxfoot">'+cxEsc((op.cls||'')+(op.sub?' · '+op.sub:''))+' · '+cxEsc(covs.join(' · '))+'</div></div></div>'+
-    '<div class="agstatrow"><div><span>基础攻击</span><b>'+agFmt(s.baseAtk)+'</b></div><div><span>基础生命</span><b>'+agFmt(s.baseHp)+'</b></div><div><span>防御</span><b>'+agFmt(s.baseDef)+'</b></div><div><span>阻挡数</span><b>'+agFmt(s.baseBlk)+'</b></div></div>'+
-    '<div class="agfacerow"><span class="cxdim2">朝向</span>'+['right','down','left','up'].map(function(d){ return '<button type="button" class="agbtn agfacebtn'+( (u.facing||'right')===d?' on':'')+'" data-agface="'+d+'">'+AG_DIRS[d].ch+' '+AG_DIRS[d].n+'</button>'; }).join('')+'</div>'+
-    '<div class="agcfgactions"><button type="button" class="agbtn'+(u.elite?' on':'')+'" data-agelite="'+(u.elite?'1':'0')+'">精英化：'+(u.elite?'精锐':'普通')+'（点击切换）</button><button type="button" class="agbtn danger" data-agremove="1">移除该干员</button></div>'+(s.aegir?'<div class="cxfoot">吞噬标记 '+s.markN+' 个 · 继承攻击 +'+agFmt(s.gainAtk)+' · 继承阻挡 +'+agFmt(s.gainBlk)+(s.revive?' · '+s.revive:'')+'</div>':'');
-}
-function AG_GRADE(n){ var r=CX.roster.filter(function(x){return x.n===n;})[0]; return r?r.g:'?'; }
-
-/* ---- 2D 棋盘 ---- */
-function agRenderBoard(){
-  var r=agSim(), box=$('agBoard'), map=agGetMap(), cols=map?9:r.cols, rows=map?4:r.rows;
-  box.style.setProperty('--cols',cols);
-  var occ={}; r.units.forEach(function(u){occ[u.x+','+u.y]=u;});
-  var devBox=$('agDevices');
-  if(devBox){ if(map && map.devices){ devBox.hidden=false; devBox.style.setProperty('--cols',9); devBox.innerHTML=map.devices.split('').map(function(ch){ var t=AG_TERRAIN[ch]; return '<div class="agdev'+(t&&t.label?' on':'')+'" title="'+(t?cxEsc(t.label):'')+'">'+(t&&t.mark?t.mark:'')+(t&&t.label?'<span>'+cxEsc(t.label)+'</span>':'')+'</div>'; }).join(''); } else { devBox.hidden=true; devBox.innerHTML=''; } }
-  var h='';
-  for(var y=0;y<rows;y++){ for(var x=0;x<cols;x++){
-    var u=occ[x+','+y], t=map?(AG_TERRAIN[(map.tiles[y]||'').charAt(x)]||AG_TERRAIN['-']):{kind:'ground',label:'地面',short:'',deployable:true};
-    var tc=' t-'+t.kind+(t.elevated?' t-elev':'');
-    if(!u){ h+='<div class="agcell'+tc+(AG.pending?' can':'')+'" data-agcell="'+x+','+y+'" role="gridcell" title="'+cxEsc((t.label||'')+(t.deployable?(t.elevated?'（仅远程可部署）':'（可部署）'):'（不可部署）'))+'"><span class="agcoord">'+x+','+y+'</span><span class="agterr">'+cxEsc(t.short||'')+'</span>'+(t.mark?'<span class="agtmark">'+t.mark+'</span>':'')+(AG.pending?'<span class="agcellplus">＋</span>':'')+'</div>'; continue; }
-    var dir=AG_DIRS[u.facing]||AG_DIRS.right;
-    h+='<div class="agcell occ'+tc+(u.aegir?' aeg':'')+(u.dead?' dead':'')+(u.devoured?' victim':'')+(AG.sel===u.uid?' sel':'')+'" draggable="true" data-agcell="'+x+','+y+'" role="gridcell" title="'+cxEsc(u.n+' · '+dir.n+(u.aegir?' · 阿戈尔':' · 鱼粮')+(t.label?' · '+t.label:''))+'">'+iconHTML(u.n,44)+'<b class="agcellnm">'+cxEsc(u.n)+'</b><span class="agdir">'+dir.ch+'</span>'+(u.elite?'<span class="agcelite">精</span>':'')+(u.layer?'<span class="aglayertag">被吞 +'+u.layer+' 层</span>':'')+(u.dead?'<span class="agdeadtag">'+(u.revive||'倒下')+'</span>':'')+'</div>';
-  }}
-  box.innerHTML=h;
-  var mb=$('agMapBtn'); if(mb) mb.textContent=map?('地图：'+map.name):('地图：空白 '+AG.cols+'×'+AG.rows);
-  $('agBoardCount').textContent='在场 '+r.units.length+' / '+r.maxPop+' 人 · 棋盘 '+cols+'×'+rows;
-  var bySource={}; r.marks.forEach(function(mk){ (bySource[mk.s]=bySource[mk.s]||[]).push(mk.t); });
-  var ml=Object.keys(bySource).map(function(sid){ var S=r.units[Number(sid)]; var names=bySource[sid].map(function(tid){return r.units[tid].n;}).join('、'); return '<span class="agmark"><b>'+cxEsc(S.n)+'</b> → '+cxEsc(names)+'</span>'; }).join('');
-  $('agBoardInfo').innerHTML=(ml?'<div class="agmarklist"><span class="cxdim2">吞噬标记（付与顺序）：</span>'+ml+'</div>':'<div class="cxfoot">当前没有吞噬标记：需要有阿戈尔干员，且其身前一格（按朝向）有干员。</div>');
-}
-function agRenderMapModal(){
-  var box=$('agMapGrid'); if(!box) return; var cur=(AG.mapId||'').replace(/-mirror$/,'');
-  box.innerHTML=AG_RAW_MAPS.map(function(m){
-    var c={}; m.tiles.join('').split('').forEach(function(ch){ var k=(AG_TERRAIN[ch]||{}).kind||'void'; c[k]=(c[k]||0)+1; });
-    return '<button type="button" class="agmapcard'+(cur===m.id?' on':'')+'" data-agmap="'+m.id+'">'+agMiniMapHTML(m.id,false)+'<b>'+cxEsc(m.name)+'</b><small>9 × 4 · 地面 '+(c.ground||0)+' · 高台 '+(c.high||0)+' · 围栏 '+(c.fence||0)+' · 特殊 '+(c.special||0)+' · 障碍 '+(c.obstacle||0)+(m.devices?' · 装置':'')+'</small></button>';
-  }).join('');
-}
-/* ---- 结果 ---- */
-function agRenderOut(){
-  var r=agSim();
-  var sixTxt = !r.activeAegir ? '未达到 3 名阿戈尔（含调和 +1）：不会触发吞噬' : (r.six ? (AG.strat==='band_egir'?'6 阿戈尔：前 3 名首次被击倒改为整备区换人':'6 阿戈尔：前 3 名首次被击倒立刻复活') : '已激活：可触发吞噬；未达到 6 名（复活阈值）');
-  var skShow = r.units.filter(function(u){return u.skadiBuff>0;})[0];
-  var kpis=[
-    ['预计最终层数',r.finalStacks,'初始 '+r.egir+' + 吞噬 '+r.gained+(r.extra?' + 牺牲 '+r.extra:'')],
-    ['本回合吞噬叠层','+'+r.gained,'被吞噬目标等阶之和（每个目标只算一次）'],
-    ['阿戈尔人数',r.effectiveAegir+' / 6','原生不同阿戈尔 '+r.distinctAegir+(r.hasTiao?' + 调和 1':'')+'（激活门槛 3）'],
-    ['吞噬标记 / 命中',r.marks.length+' / '+r.hitTotal,'付与标记数 / 实际触发的 5000 伤害次数'],
-    ['浊心斯卡蒂鼓舞',r.skadi?'+'+r.skadi+'%':'—',r.skadi?(skShow?'每名受益阿戈尔 +'+agFmt(skShow.skadiBuff)+' 攻（按浊心自身攻击力 × '+r.skadi+'%）':'未生效（浊心不在棋盘或未开启）'):'未生效（浊心不在棋盘或未开启）'],
-    ['阵亡预演',r.fallen+' 名','阿戈尔阵亡 '+r.fallenAegir+' 名'+(r.strat.id==='band_clementia'?' · 崇高牺牲额外 +'+r.extra+' 层':'')]
-  ];
-  var h='<div class="agkpis">'+kpis.map(function(k){return '<div class="agkpi"><span>'+k[0]+'</span><b>'+k[1]+'</b><small>'+k[2]+'</small></div>';}).join('')+'</div>';
-  h+='<div class="agtablewrap"><table class="agtable"><thead><tr><th>干员</th><th>位置 / 朝向</th><th>定位</th><th>阶</th><th>基础攻</th><th>吞噬加攻</th><th>最终攻</th><th>阻挡</th><th>给层</th><th>标记</th><th>生命 / 结果</th></tr></thead><tbody>';
-  r.units.slice().sort(function(a,b){return a.x-b.x || a.y-b.y;}).forEach(function(u){
-    var res=u.devoured?(u.dead?(u.revive?'<b class="agplus">'+u.revive+'</b>':'<b class="agdie">倒下</b>'):'存活'):'—';
-    h+='<tr class="'+(u.aegir?'isaeg':'')+'"><td><span class="agtn">'+iconHTML(u.n,26)+'<b>'+cxEsc(u.n)+'</b></span></td><td>('+u.x+','+u.y+') '+AG_DIRS[u.facing].ch+'</td><td>'+(u.aegir?'阿戈尔':'鱼粮')+'</td><td>'+u.tier+'</td><td>'+agFmt(u.baseAtk)+'</td><td>'+(u.aegir?'+'+agFmt(u.gainAtk):'—')+'</td><td>'+(u.aegir?agFmt(u.finalAtk):agFmt(u.baseAtk))+'</td><td>'+(u.aegir?agFmt(u.baseBlk)+' +'+agFmt(u.gainBlk):agFmt(u.baseBlk))+'</td><td>'+(u.layer?'<b class="agplus">+'+u.layer+'</b>':'—')+'</td><td>'+(u.hitN||'—')+'</td><td>'+agFmt(u.hp)+' / '+res+'</td></tr>';
-  });
-  h+='</tbody></table></div>';
-  h+='<div class="agstrat"><b>开局策略：'+cxEsc(r.strat.n)+'</b><p>'+cxEsc(r.strat.desc)+'</p></div>';
-  h+='<div class="cxhint">预演口径（PRTS 盟约记录）：阿戈尔按「更靠左和更靠上」顺序发起标记；对身前一格付与标记，并沿「已被自己标记的阿戈尔」继续向其身前一格传播（不向自身 / 已标记过 / 已反向标记自己的单位付与）。每个标记令目标承受一次 5000 点物理流失；每个被吞噬目标只叠一次自身等阶；被击倒后剩余标记取消。6 阿戈尔复活 / 换人、崇高牺牲只做触发和阵亡层数提示，不模拟复活后的二次吞噬、技能轴与敌方 DPS。实际以游戏内为准。</div>';
-  $('agOut').innerHTML=h;
-}
-function renderAegir(){ agRenderPresets(); agRenderControls(); agRenderDirectory(); agRenderCfg(); agRenderBoard(); agRenderOut(); save(); }
-
-/* ---- 交互 ---- */
-function agFindUnitAt(x,y){ return AG.units.findIndex(function(u){return u.x===x&&u.y===y;}); }
-function agPlace(name,x,y){
-  var why0=agWhyCannot(name,x,y); if(why0){ alert(why0); return; }
-  var maxPop=Math.max(1,Math.min(12,Number(AG.pop)||8));
-  if(agFindUnitAt(x,y)>=0){ AG.pending=name; alert('这个格子已有干员，请点空格或先把原干员移走。'); return; }
-  if(AG.units.length>=maxPop){ alert('人口上限已满（'+maxPop+'），请先移除干员。'); return; }
-  var exist=AG.units.findIndex(function(u){return u.n===name;});
-  if(exist>=0){ var eu=AG.units[exist]; eu.x=x; eu.y=y; AG.sel=exist; AG.pending=null; agSave(); renderAegir(); return; }
-  AG.units.push({n:name,x:x,y:y,facing:AG.lastFacing||'right',elite:false});
-  AG.sel=AG.units.length-1; AG.pending=null; agSave(); renderAegir();
-}
-function agDropOp(name,x,y){
-  var why=agWhyCannot(name,x,y); if(why){ alert(why); return; }
-  var maxPop=Math.max(1,Math.min(12,Number(AG.pop)||8));
-  var occ=agFindUnitAt(x,y), exist=AG.units.findIndex(function(u){return u.n===name;});
-  if(exist>=0){
-    var eu=AG.units[exist];
-    if(occ>=0 && occ!==exist){ var ou=AG.units[occ], ox=ou.x, oy=ou.y; if(!agCanPlace(ou.n,eu.x,eu.y)){ alert(ou.n+' 无法换到该格：'+agWhyCannot(ou.n,eu.x,eu.y)); return; } ou.x=eu.x; ou.y=eu.y; eu.x=x; eu.y=y; }
-    else { eu.x=x; eu.y=y; }
-    AG.sel=exist; AG.pending=null; agSave(); renderAegir(); return;
-  }
-  if(occ>=0){ var old=AG.units[occ]; old.n=name; old.elite=false; AG.sel=occ; }
-  else { if(AG.units.length>=maxPop){ alert('人口上限已满（'+maxPop+'），请先移除干员或提高人口上限。'); return; } AG.units.push({n:name,x:x,y:y,facing:AG.lastFacing||'right',elite:false}); AG.sel=AG.units.length-1; }
-  AG.pending=null; agSave(); renderAegir();
-}
-document.addEventListener('dragstart',function(ev){
-  var d=ev.target.closest?ev.target.closest('#viewAegir .agdcard'):null;
-  if(d){ ev.dataTransfer.setData('text/plain','agop:'+d.getAttribute('data-agop')); ev.dataTransfer.effectAllowed='copyMove'; return; }
-  var c=ev.target.closest?ev.target.closest('#viewAegir .agcell.occ'):null;
-  if(c){ var xy=c.getAttribute('data-agcell').split(','); var idx=agFindUnitAt(Number(xy[0]),Number(xy[1])); if(idx>=0){ ev.dataTransfer.setData('text/plain','agmove:'+idx); ev.dataTransfer.effectAllowed='copyMove'; } }
-});
-document.addEventListener('dragover',function(ev){
-  var tr=ev.target.closest?ev.target.closest('#viewAegir #agTrash'):null; if(tr){ ev.preventDefault(); try{ev.dataTransfer.dropEffect='move';}catch(e){} document.querySelectorAll('#viewAegir .agcell.dragover').forEach(function(x){x.classList.remove('dragover');}); tr.classList.add('over'); return; }
-  var c=ev.target.closest?ev.target.closest('#viewAegir .agcell'):null; if(!c) return;
-  ev.preventDefault(); try{ ev.dataTransfer.dropEffect='move'; }catch(e){} var tz=$('agTrash'); if(tz) tz.classList.remove('over');
-  document.querySelectorAll('#viewAegir .agcell.dragover').forEach(function(x){ if(x!==c) x.classList.remove('dragover'); });
-  c.classList.add('dragover');
-});
-document.addEventListener('dragleave',function(ev){ var tr=ev.target.closest?ev.target.closest('#viewAegir #agTrash'):null; if(tr){ tr.classList.remove('over'); return; } var c=ev.target.closest?ev.target.closest('#viewAegir .agcell'):null; if(c) c.classList.remove('dragover'); });
-document.addEventListener('dragend',function(){ document.querySelectorAll('#viewAegir .agcell.dragover').forEach(function(x){x.classList.remove('dragover');}); var tz=$('agTrash'); if(tz) tz.classList.remove('over'); });
-document.addEventListener('drop',function(ev){
-  var tr=ev.target.closest?ev.target.closest('#viewAegir #agTrash'):null; if(tr){ ev.preventDefault(); tr.classList.remove('over'); var td=ev.dataTransfer.getData('text/plain')||''; if(td.indexOf('agmove:')===0){ var ti=Number(td.slice(7)); if(AG.units[ti]){ AG.units.splice(ti,1); AG.sel=-1; AG.pending=null; agSave(); renderAegir(); } } return; }
-  var c=ev.target.closest?ev.target.closest('#viewAegir .agcell'):null; if(!c) return; ev.preventDefault();
-  document.querySelectorAll('#viewAegir .agcell.dragover').forEach(function(x){x.classList.remove('dragover');});
-  var data=ev.dataTransfer.getData('text/plain')||'', xy=c.getAttribute('data-agcell').split(','), x=Number(xy[0]), y=Number(xy[1]);
-  if(data.indexOf('agop:')===0){ agDropOp(data.slice(5),x,y); }
-  else if(data.indexOf('agmove:')===0){
-    var idx=Number(data.slice(7)), u=AG.units[idx]; if(!u) return; var occ=agFindUnitAt(x,y);
-    if(occ===idx) return;
-    var why=agWhyCannot(u.n,x,y); if(why){ alert(why); return; }
-    if(occ>=0){ var ou=AG.units[occ], ox=ou.x, oy=ou.y; if(!agCanPlace(ou.n,u.x,u.y)){ alert(ou.n+' 无法换到该格：'+agWhyCannot(ou.n,u.x,u.y)); return; } ou.x=u.x; ou.y=u.y; u.x=x; u.y=y; } else { u.x=x; u.y=y; }
-    AG.sel=idx; agSave(); renderAegir();
-  }
-});
-document.addEventListener('contextmenu',function(ev){
-  var c=ev.target.closest?ev.target.closest('#viewAegir .agcell.occ'):null; if(!c) return;
-  ev.preventDefault(); var xy=c.getAttribute('data-agcell').split(','), idx=agFindUnitAt(Number(xy[0]),Number(xy[1]));
-  if(idx>=0){ AG.units.splice(idx,1); AG.sel=-1; AG.pending=null; agSave(); renderAegir(); }
-});
-document.addEventListener('keydown',function(ev){
-  var agv=$('viewAegir'); if(!agv || agv.hidden) return;
-  var tag=(ev.target.tagName||'').toLowerCase(); if(tag==='input'||tag==='textarea'||tag==='select'||ev.target.isContentEditable) return;
-  var k=ev.key;
-  if(k==='Backspace'||k==='Delete'){
-    if(AG.sel>=0 && AG.units[AG.sel]){ ev.preventDefault(); AG.units.splice(AG.sel,1); AG.sel=-1; agSave(); renderAegir(); }
-    else if(AG.pending){ ev.preventDefault(); AG.pending=null; agSave(); renderAegir(); }
-  } else if(k==='Escape'){
-    if(AG.pending || AG.sel>=0){ ev.preventDefault(); AG.pending=null; AG.sel=-1; agSave(); renderAegir(); }
-  }
-});
-document.addEventListener('click',function(ev){
-  var t=ev.target.closest?ev.target.closest('#viewAegir [data-agpreset]'):null;
-  if(t){ var p=AG_PRESETS[Number(t.getAttribute('data-agpreset'))]; if(p){ var d=agDefault(); AG=Object.assign(d,JSON.parse(JSON.stringify(p.s))); AG.units=p.s.units.map(function(u){return Object.assign({elite:false},u);}); AG.cols=p.cols; AG.rows=p.rows; AG.mapId=''; AG.pop=Math.max(8,p.s.units.length); AG.sel=-1; AG.pending=null; $('agPresetDesc').textContent=p.desc; agSave(); renderAegir(); } return; }
-  var mb=ev.target.closest?ev.target.closest('#viewAegir #agMapBtn'):null;
-  if(mb){ var mm=$('agMapModal'); if(mm){ agRenderMapModal(); mm.hidden=false; } return; }
-  var mc=ev.target.closest?ev.target.closest('#viewAegir [data-agmapclose]'):null;
-  if(mc){ var mm2=$('agMapModal'); if(mm2) mm2.hidden=true; return; }
-  var mp=ev.target.closest?ev.target.closest('#viewAegir [data-agmap]'):null;
-  if(mp){ AG.mapId=mp.getAttribute('data-agmap'); AG.cols=9; AG.rows=4; AG.units=AG.units.filter(function(u){return agCanPlace(u.n,u.x,u.y);}); AG.sel=-1; AG.pending=null; var mm3=$('agMapModal'); if(mm3) mm3.hidden=true; agSave(); renderAegir(); return; }
-  var bk=ev.target.closest?ev.target.closest('#viewAegir [data-agblank]'):null;
-  if(bk){ var bp=bk.getAttribute('data-agblank').split('x'); AG.mapId=''; AG.cols=Number(bp[0]); AG.rows=Number(bp[1]); AG.units=AG.units.filter(function(u){return u.x<AG.cols&&u.y<AG.rows;}); AG.sel=-1; var mm4=$('agMapModal'); if(mm4) mm4.hidden=true; agSave(); renderAegir(); return; }
-  var mir=ev.target.closest?ev.target.closest('#viewAegir [data-agmirror]'):null;
-  if(mir){ if(AG.mapId){ var base=AG.mapId.replace(/-mirror$/,''); AG.mapId=/-mirror$/.test(AG.mapId)?base:base+'-mirror'; } AG.units.forEach(function(u){ u.x=AG.cols-1-u.x; if(u.facing==='left') u.facing='right'; else if(u.facing==='right') u.facing='left'; }); AG.units=AG.units.filter(function(u){return agCanPlace(u.n,u.x,u.y);}); AG.pending=null; AG.sel=-1; agSave(); renderAegir(); return; }
-  var flt=ev.target.closest?ev.target.closest('#viewAegir [data-agfilter]'):null;
-  if(flt){ AG.dirFilter=flt.getAttribute('data-agfilter'); AG.pending=null; agSave(); agRenderDirectory(); agRenderCfg(); return; }
-  var op=ev.target.closest?ev.target.closest('#viewAegir [data-agop]'):null;
-  if(op){ var nm=op.getAttribute('data-agop'), idx=AG.units.findIndex(function(u){return u.n===nm;}); if(idx>=0){ AG.sel=idx; AG.pending=null; } else { AG.pending=(AG.pending===nm?null:nm); AG.sel=-1; } agSave(); agRenderDirectory(); agRenderCfg(); agRenderBoard(); return; }
-  var xbtn=ev.target.closest?ev.target.closest('#viewAegir [data-agremovecell]'):null;
-  if(xbtn){ ev.stopPropagation(); if(AG.sel>=0){ AG.units.splice(AG.sel,1); AG.sel=-1; agSave(); renderAegir(); } return; }
-  var cell=ev.target.closest?ev.target.closest('#viewAegir .agcell'):null;
-  if(cell){ var xy=cell.getAttribute('data-agcell').split(','), x=Number(xy[0]), y=Number(xy[1]), occ=agFindUnitAt(x,y); if(AG.pending){ agDropOp(AG.pending,x,y); return; } if(occ>=0){ AG.sel=occ; agSave(); agRenderCfg(); agRenderBoard(); } return; }
-  var st=ev.target.closest?ev.target.closest('#viewAegir [data-agstep]'):null;
-  if(st){ var pr=st.getAttribute('data-agstep').split(':'), cur=Math.max(1,Math.min(12,Number(AG.pop)||8))+Number(pr[1]); cur=Math.max(1,Math.min(12,cur)); if(AG.units.length>cur){ AG.units=AG.units.slice(0,cur); AG.sel=Math.min(AG.sel,AG.units.length-1); } AG.pop=cur; $('agPop').value=cur; agSave(); agRenderBoard(); agRenderCfg(); agRenderOut(); return; }
-  var face=ev.target.closest?ev.target.closest('#viewAegir [data-agface]'):null;
-  if(face){ var u=AG.units[AG.sel]; if(u){ u.facing=face.getAttribute('data-agface'); AG.lastFacing=u.facing; agSave(); renderAegir(); } return; }
-  var el=ev.target.closest?ev.target.closest('#viewAegir [data-agelite]'):null;
-  if(el){ var u2=AG.units[AG.sel]; if(u2){ u2.elite=!u2.elite; agSave(); renderAegir(); } return; }
-  var rm=ev.target.closest?ev.target.closest('#viewAegir [data-agremove]'):null;
-  if(rm){ if(AG.sel>=0){ AG.units.splice(AG.sel,1); AG.sel=-1; agSave(); renderAegir(); } return; }
-  var cl=ev.target.closest?ev.target.closest('#viewAegir [data-agclearb]'):null;
-  if(cl){ AG.units=[]; AG.sel=-1; AG.pending=null; agSave(); renderAegir(); return; }
-});
-document.addEventListener('input',function(ev){
-  var id=ev.target&&ev.target.id; if(!id) return;
-  if(id==='agSearch'){ AG.q=ev.target.value; agRenderDirectory(); return; }
-  var map={agEgirRange:'egir',agEgirNum:'egir',agHpRange:'hp',agHpNum:'hp',agLingRange:'ling',agLingNum:'ling',agPop:'pop'};
-  if(map[id]){ var v=Number(ev.target.value); if(!isFinite(v)) return; var k=map[id]; v=Math.max(0,Math.round(v)); if(k==='pop') v=Math.max(1,Math.min(12,v)); else if(k==='hp') v=Math.min(155,v); else v=Math.min(999,v); AG[k]=v; if(k==='pop'&&AG.units.length>v){ AG.units=AG.units.slice(0,v); AG.sel=Math.min(AG.sel,AG.units.length-1); } var pairs={egir:['agEgirRange','agEgirNum'],hp:['agHpRange','agHpNum'],ling:['agLingRange','agLingNum'],pop:['agPop']}; (pairs[k]||[]).forEach(function(id2){ var e2=$(id2); if(e2&&e2!==ev.target) e2.value=v; }); agSave(); agRenderBoard(); agRenderCfg(); agRenderOut(); return; }
-});
-document.addEventListener('change',function(ev){
-  var id=ev.target&&ev.target.id; if(!id) return;
-  if(id==='agStrat'){ AG.strat=ev.target.value; agSave(); renderAegir(); }
-  else if(id==='agSkadi'){ AG.skadi=ev.target.value; agSave(); renderAegir(); }
-  else if(id==='agCovFilter'){ AG.covFilter=ev.target.value; agSave(); agRenderDirectory(); }
-  else if(id==='agBoardSize'){ var pr=ev.target.value.split('x'); AG.cols=Number(pr[0]); AG.rows=Number(pr[1]); AG.units=AG.units.filter(function(u){return u.x<AG.cols&&u.y<AG.rows;}); AG.sel=-1; agSave(); renderAegir(); }
-});
-
+__AEGIR_JS__
 /* 标签切换 */
 function setView(v){
   S.tab = (v === 'stack' || v === 'codex' || v === 'aegir' || v === 'tier' || v === 'lobby') ? v : 'dmg';
@@ -5800,7 +3915,7 @@ document.addEventListener('input', function(ev){
   if(t.id === 'eqq'){ renderEqList(); return; }
   if(t.id === 'eDef'){ S.enemy.def = Number(t.value)||0; renderOut(); save(); return; }
   if(t.id === 'eRes'){ S.enemy.res = Number(t.value)||0; renderOut(); save(); return; }
-  if(t.id === 'eHp'){ S.enemy.hp = Number(t.value)||0; save(); return; }
+  if(t.id === 'eHp'){ S.enemy.hp = Number(t.value)||0; renderOut(); save(); return; }
   if(t.hasAttribute('data-n')){
     var n = t.getAttribute('data-n');
     S.cov[n].n = Math.max(0, Math.min(12, Math.floor(Number(t.value)||0)));
@@ -6643,6 +4758,7 @@ document.addEventListener('click', function(ev){
 });
 document.addEventListener('keydown', function(ev){
   if(ev.key !== 'Escape') return;
+  if($('donateModal') && !$('donateModal').hidden){ if(window.closeDonate) window.closeDonate(); return; }
   if($('tierModal') && !$('tierModal').hidden){ tierCloseModal(); return; }
   if($('bgModal') && !$('bgModal').hidden){ bgModalClose(); return; }
   if($('guideModal') && !$('guideModal').hidden){ guideClose(); return; }
@@ -6849,6 +4965,19 @@ function lobbyBuildParticles(){ var host=$('lobbyParticles'); if(!host || host.c
   var a=bgmAudios(); if(a.intro) a.intro.volume=BG_CFG.bgmVol; if(a.loop) a.loop.volume=BG_CFG.bgmVol;
 })();
 
+
+/* ===================== 页脚微信打赏浮窗 ===================== */
+(function bindDonate(){
+  var btn=$('sfDonateBtn'), mask=$('donateMask'), modal=$('donateModal'); if(!btn||!mask||!modal) return;
+  function openDonate(){ mask.hidden=false; modal.hidden=false; }
+  function closeDonate(){ mask.hidden=true; modal.hidden=true; }
+  window.openDonate=openDonate; window.closeDonate=closeDonate;
+  btn.addEventListener('click', openDonate);
+  $('donateClose').addEventListener('click', closeDonate);
+  $('donateDone').addEventListener('click', closeDonate);
+  mask.addEventListener('click', closeDonate);
+})();
+
 /* ---------- 启动 ---------- */
 (function init(){
   /* 标签 + 清空地图 */
@@ -6906,7 +5035,7 @@ function lobbyBuildParticles(){ var host=$('lobbyParticles'); if(!host || host.c
   if(!BOSS[S.boss.name]) S.boss.name = (D.boss[0] || {}).n || '';
 
   $('eDef').value = S.enemy.def; $('eRes').value = S.enemy.res; $('eHp').value = S.enemy.hp;
-  $('ver').textContent = '序列Ⅰ · v1.1.2';
+  $('ver').textContent = '序列Ⅰ · v1.1.3';
   renderAll();
 })();
 })();

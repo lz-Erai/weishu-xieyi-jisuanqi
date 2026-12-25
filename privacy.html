@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a09">
+<meta name="robots" content="index,follow">
+<title>隐私政策 · 卫戍协议计算器</title>
+<meta name="description" content="卫戍协议计算器隐私政策：纯静态前端、本地存储范围、托管平台访问日志、微信打赏第三方处理、未成年人保护与联系渠道。">
+<style>
+:root{--bg:#060a09;--bg2:#0a110e;--panel:#0d1712;--panel2:#101d16;--line:#21382d;--line2:#2f4c3d;--ink:#e6f0ea;--dim:#a9bdb2;--dim2:#7f9a8c;--accent:#58dfb4;--gold:#e8b662;--sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 12% -12%,#10231b 0%,transparent 62%),radial-gradient(900px 520px at 96% 112%,#182016 0%,transparent 62%),var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none;border-bottom:1px dotted rgba(88,223,180,.4)}a:hover,a:focus-visible{color:#fff;border-bottom-color:#fff;outline:none}
+.lp-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 22px;background:rgba(8,13,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.lp-brand{display:inline-flex;align-items:center;gap:8px;color:#edf7f1;font-weight:800;letter-spacing:.06em;border:0;font-size:14px}
+.lp-brand:before{content:"";width:9px;height:9px;background:var(--accent);box-shadow:0 0 10px rgba(88,223,180,.7);display:inline-block}
+.lp-nav{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lp-nav a{border:1px solid var(--line2);padding:5px 11px;border-radius:2px;color:#bfd6ca;font-size:12px;background:rgba(15,27,21,.65);transition:border-color .2s ease,color .2s ease,background .2s ease}
+.lp-nav a:hover,.lp-nav a.on{border-color:var(--accent);color:#effff9;background:rgba(22,44,34,.8)}
+.lp-wrap{max-width:1000px;margin:0 auto;padding:24px 18px 44px}
+.lp-crumb{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
+.lp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:clamp(24px,3.2vw,36px);line-height:1.25;letter-spacing:.05em;color:#f4fcf8}
+.lp-meta{font-family:var(--mono);font-size:10.5px;color:var(--dim2);white-space:nowrap}
+.lp-lead{margin:0 0 15px;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(232,182,98,.07);color:#e8dcc4;font-size:12.5px;line-height:1.85}
+.lp-toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.lp-toc a{font-size:11.5px;border:1px solid var(--line);background:rgba(13,26,20,.7);padding:4px 9px;color:#a9c7b8;border-radius:2px}
+.lp-toc a:hover{border-color:var(--accent);color:#fff}
+.lp-card{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--bg2));padding:16px 20px 18px;margin:0 0 12px;border-radius:2px;scroll-margin-top:76px}
+.lp-card h2{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-size:16px;line-height:1.45;color:#effaf4;letter-spacing:.03em}
+.lp-card h2 .n{font-family:var(--mono);font-size:10px;color:var(--gold);border:1px solid rgba(232,182,98,.35);padding:1px 5px;font-weight:400;letter-spacing:.04em}
+.lp-card p{margin:0 0 8px;color:#bdd0c6;font-size:12.5px;line-height:1.9}
+.lp-card p:last-child{margin-bottom:0}
+.lp-card ul{margin:0 0 8px;padding:0 0 0 18px;color:#bdd0c6;font-size:12.5px;line-height:1.9}
+.lp-card li{margin:0 0 5px}.lp-card li:last-child{margin-bottom:0}
+.lp-card strong,.lp-card b{color:#e9f5ef;font-weight:700}
+.lp-note{margin:10px 0 0;padding:9px 12px;border:1px dashed var(--line2);background:rgba(8,16,12,.6);color:#9db9aa;font-size:11.5px;line-height:1.8}
+.lp-cc{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:10px;border:1px solid rgba(232,182,98,.45);color:#f4d89c;padding:1px 6px;border-radius:2px;background:rgba(232,182,98,.08);vertical-align:1px}
+.lp-foot{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim2);font-size:11px}
+.lp-foot a{font-size:11px}
+@media(max-width:640px){.lp-top{padding:10px 12px;gap:8px}.lp-nav{margin-left:0;width:100%}.lp-nav a{font-size:11px;padding:4px 8px}.lp-wrap{padding:16px 10px 30px}.lp-card{padding:13px 13px 14px}.lp-card p,.lp-card ul{font-size:12px}.lp-meta{white-space:normal}.lp-cc{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="lp-top">
+  <a class="lp-brand" href="./卫戍协议计算器.html">卫戍协议 · 终端推演</a>
+  <nav class="lp-nav" aria-label="站点与法务页面">
+    <a href="./卫戍协议计算器.html">← 返回计算器</a>
+    <a class="" href="disclaimer.html">免责声明</a>
+    <a class="on" href="privacy.html">隐私政策</a>
+  </nav>
+</header>
+<main class="lp-wrap">
+
+<div class="lp-crumb">卫戍协议计算器 / LEGAL / PRIVACY</div>
+<div class="lp-head"><h1>隐私政策</h1><div class="lp-meta">PRIVACY POLICY · 生效 / 更新：2026-12-23</div></div>
+<p class="lp-lead">本站是纯静态前端工具，没有账号系统，也没有自建后端数据库。维护者重视使用者隐私：本站代码不会要求你注册、不会收集你的手机号，也不会上传你在页面中的本地设置。本政策说明本站如何处理与访问、设置和打赏有关的信息。</p>
+<div class="lp-toc"><a href="#scope">01 适用范围</a><a href="#local">02 本地存储</a><a href="#logs">03 托管与访问日志</a><a href="#payment">04 微信打赏与第三方</a><a href="#tracking">05 追踪与广告</a><a href="#minor">06 未成年人保护</a><a href="#rights">07 你的选择与权利</a><a href="#update">08 更新与联系</a></div>
+<section class="lp-card" id="scope"><h2><span class="n">01</span>适用范围与站点性质</h2><p>本政策适用于卫戍协议计算器网页版（含 GitHub Pages 托管地址及未来启用的自有域名、桌面端与 Android 端成品中的本地页面）。本站为爱好者个人项目，不提供登录注册、论坛发言、在线支付结算或用户内容上传功能。</p><p>本站页面内所有计算和资料查询均在当前浏览器本地完成；只有当你主动点击外部链接（如 GitHub 下载、PRTS Wiki 或微信打赏）时，才会进入第三方服务。</p></section>
+<section class="lp-card" id="local"><h2><span class="n">02</span>保存在当前浏览器本地的数据</h2><p>为了记住你的使用偏好，本站会使用浏览器的 <strong>localStorage</strong> 在本地保存少量设置。本站代码不会将这些值上传到自建服务器：</p><ul><li><strong>主题与外观</strong>：主题选择（如卫戍终端、可露希尔、乌萨斯齐心团）等；</li><li><strong>大厅相关</strong>：通行证昵称、盟约、干员与时装选择，桌宠位置/缩放/挂绳颜色，背景选择、动态效果开关、音乐开关与音量；</li><li><strong>工具配置</strong>：夯拉榜排行与筛选、保存的预设，伤害对比钉住的配置等；</li><li><strong>其他偏好</strong>：页面为提升体验保存的少量选项。</li></ul><p>这些数据只存在你使用的浏览器和当前站点来源下，不会自动同步到其他设备。清除浏览器站点数据、使用无痕模式或更换浏览器后，相应设置可能丢失。</p></section>
+<section class="lp-card" id="logs"><h2><span class="n">03</span>托管平台与常规访问日志</h2><p>本站当前托管于 GitHub Pages。与所有网站一样，托管平台在提供静态文件服务时可能自动记录常规技术信息，例如 IP 地址、浏览器/设备类型、请求的 URL、访问时间、来源页面和网络错误等，用于安全、防滥用、故障排查和平台统计分析。此类日志由平台按其规则处理，维护者不运营日志系统，也不以识别特定个人为目的使用这些日志。</p><p>启用自有域名或云服务器后，服务器软件或 CDN 也可能生成常规访问日志；届时本页会说明实际托管与日志情况。平台日志的收集、保存与使用同时受 GitHub 或相应托管商的隐私政策约束。</p></section>
+<section class="lp-card" id="payment"><h2><span class="n">04</span>微信打赏与第三方服务</h2><p>页脚「微信打赏」浮窗只展示维护者提供的微信收款二维码图片。扫码与付款过程在微信客户端及微信支付体系内完成，本站静态页面不接入支付接口、不读取银行卡号、支付密码或验证码，也不保存你的支付账户或账单信息。</p><p>微信支付会按照腾讯及微信支付自身的用户协议和隐私政策处理必要的交易与身份信息；如你对支付记录、退款或隐私有疑问，请以微信支付记录及其规则为准。打赏为完全自愿的无偿支持，不是购买软件或付费服务。</p><p>此外，本站中的 GitHub 下载/反馈、PRTS Wiki、Creative Commons 等外链均为第三方服务，点击离开本站后适用该第三方的隐私政策。</p></section>
+<section class="lp-card" id="tracking"><h2><span class="n">05</span>不进行自有追踪与广告投放</h2><p>本站<strong>没有自建统计脚本、没有广告联盟、没有社交媒体像素追踪，也不主动设置用于跨站追踪的 Cookie</strong>。页面所需的图片（干员立绘、头像、官方玩法说明、背景）、音乐与脚本均放在本站静态目录内，不依赖第三方字体、统计或广告 CDN。</p><p>浏览器为维持基本功能可能由托管平台设置必要缓存头或安全机制，这不用于本站的个性化广告；如未来增加访问统计，会在变更时在本政策中明确说明统计类型、用途与选择方式。</p></section>
+<section class="lp-card" id="minor"><h2><span class="n">06</span>未成年人保护</h2><p>本站不会主动收集未成年人的姓名、联系方式、身份证号等个人信息，也不要求填写真实身份。未满十四周岁的儿童如使用本站，应在父母或其他监护人指导下阅读本政策和免责声明；涉及微信打赏时，未成年人应在监护人同意和陪同后进行。</p><p>若监护人发现未成年人未经同意进行打赏或认为相关页面存在不当信息，请通过 GitHub Issues 联系维护者，我们会协助核实并配合微信支付渠道处理。</p></section>
+<section class="lp-card" id="rights"><h2><span class="n">07</span>你的选择与权利</h2><p>由于本站没有账号与后端个人数据库，你可以随时通过浏览器设置清除当前站点的 Cookie / 本地存储 / 站点数据，从而删除保存在本机的主题、大厅设置、观看或排行偏好等数据；也可以使用无痕窗口或禁用 JavaScript 进行访问（禁用 JavaScript 后计算器与部分交互会失效）。</p><p>如你通过打赏、GitHub Issues 或其他方式与维护者互动，请只在必要范围内提供信息，不要在公开 Issue 中填写密码、验证码、银行卡号等敏感信息。对本站处理有疑问，可按本页底部的联系渠道提出，我们会在核实身份与范围后处理。</p></section>
+<section class="lp-card" id="update"><h2><span class="n">08</span>政策更新与联系方式</h2><p>本政策可能因站点功能、托管方式（例如改用自有域名或云服务器）或适用要求变化而更新，更新后会在本页修改“最后更新”日期；涉及重大变化时会在页脚或页内提示。继续使用更新后的页面视为接受更新后的政策。</p><p>如对本政策、免责声明、数据使用或打赏有疑问、意见或权利请求，请通过 <a href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 联系维护者；同时请阅读 <a href="disclaimer.html">免责声明</a>。本政策为项目自行整理说明，不构成法律意见。</p></section>
+  <div class="lp-foot"><span>维护者：lz-Erai（社区个人项目） · <a href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi" target="_blank" rel="noopener noreferrer">GitHub 仓库 / 问题反馈 ↗</a></span><span>最后更新：2026-12-25 · 网页版 v1.1.3</span></div>
+</main>
+</body>
+</html>
