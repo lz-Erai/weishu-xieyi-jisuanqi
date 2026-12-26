@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云端预览隐私说明 · TACT 终端推演 · 卫戍协议计算器</title>
+<style>
+:root{--bg:#070e10;--panel:#0c171a;--line:#ffffff24;--ink:#eaf4f2;--dim:#a9bfbb;--accent:#53eeb4;--gold:#efc377;--sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;--mono:Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1000px 520px at 10% -10%,#103030 0,transparent 62%),var(--bg);color:var(--ink);font:14px/1.85 var(--sans)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px dotted #53eeb480}a:hover,a:focus-visible{color:#fff;border-bottom-color:#fff;outline:none}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 22px;background:#070e10eb;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.brand{color:#f2fbf8;font:800 15px/1.4 var(--sans);letter-spacing:.08em;border:0}.brand strong{font:bold 22px Georgia;color:var(--accent);margin-right:8px}
+.nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:7px}.nav a{font-size:12px;border:1px solid #ffffff38;border-radius:3px;padding:4px 10px;color:#c7d9d4;background:#0b1517}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 44px}.crumb{font:10px/1.6 var(--mono);letter-spacing:.12em;color:var(--accent);margin-bottom:7px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}h1{margin:0;font-size:clamp(24px,3.2vw,34px);line-height:1.25;letter-spacing:.05em}.meta{font:10px/1.6 var(--mono);color:var(--dim)}
+.lead{margin:0 0 16px;padding:12px 15px;border-left:3px solid var(--gold);background:#efc37712;color:#eadfc8;font-size:12.5px;line-height:1.85}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}.toc a{font-size:11px;border:1px solid #ffffff22;background:#0c1719;color:#b6d0c8;border-radius:2px;padding:4px 9px}
+section{background:linear-gradient(180deg,var(--panel),#091114);border:1px solid var(--line);border-top:2px solid var(--accent);padding:16px 19px 17px;margin:0 0 12px;scroll-margin-top:72px}
+h2{margin:0 0 8px;font-size:16px;line-height:1.5;letter-spacing:.03em;color:#f1fbf7}p{margin:0 0 8px;color:#bfd1cc;font-size:12.5px;line-height:1.9}p:last-child{margin-bottom:0}ul{margin:0 0 8px;padding-left:18px;color:#bfd1cc;font-size:12.5px;line-height:1.9}li{margin-bottom:4px}strong{color:#eef9f4}.note{margin-top:9px;padding:9px 12px;border:1px dashed #ffffff30;background:#060d0e;color:#9eb8af;font-size:11.5px;line-height:1.8}.tag{display:inline-block;font:10px/1.5 var(--mono);border:1px solid #53eeb455;color:var(--accent);padding:1px 5px;margin-right:4px}
+.foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--dim);font-size:11px}
+@media(max-width:640px){.top{padding:10px 12px;gap:8px}.nav{margin-left:0}.nav a{font-size:11px;padding:4px 8px}.wrap{padding:16px 10px 30px}section{padding:13px 13px 14px}h2{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href=""><strong>TACT</strong>终端推演</a>
+  <nav class="nav" aria-label="页面导航">
+    <a href="">返回大厅</a>
+    <a href="terminal">账号中心</a>
+    <a href="privacy.html">云端预览隐私说明</a>
+    <a href="disclaimer.html">免责声明</a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="crumb">TACT / CLOUD PREVIEW / PRIVACY</div>
+  <div class="head"><h1>云端预览隐私说明</h1><div class="meta">适用于 Halo 账号与独立预览服务 · 更新：2026-12-26</div></div>
+  <p class="lead">本页只说明启用 Halo 账号的 TACT 云端预览/独立服务器版如何处理数据。离线网页、桌面版和 Android 版仍以站点《隐私政策》为准：纯静态使用时，计算、图鉴、大厅设置与夯拉榜保存在当前浏览器本地。云端预览仅用于功能联调，不提供正式上线服务的数据留存与可用性承诺。</p>
+  <div class="toc"><a href="#scope">01 适用范围</a><a href="#account">02 Halo 账号</a><a href="#pass">03 云存档</a><a href="#board">04 公告与反馈</a><a href="#local">05 本机数据</a><a href="#logs">06 日志与第三方</a><a href="#rights">07 删除与权利</a><a href="#minor">08 未成年人与变更</a></div>
+
+  <section id="scope"><h2>01　适用范围与预览性质</h2>
+    <p>本说明适用于通过独立服务器或 SSH 本地转发访问的 TACT Halo 预览：大厅 <code>/</code>、账号中心 <code>/terminal</code>、Halo 用户中心 <code>/uc/</code>、管理后台 <code>/console/</code>，以及同源的 <code>/tact/*</code> 接口。计算器、图鉴和大部分页面设置仍在大厅当前浏览器中运行。</p>
+    <p>预览环境与 GitHub Pages 静态站、桌面版、Android 版及任何正式站点相互独立，账号、数据库和素材目录不共用。预览测试期间数据可能因重新部署、故障排查或清理测试记录而被重置；不要把预览当成唯一存档位置。</p>
+  </section>
+
+  <section id="account"><h2>02　可选 Halo 账号</h2>
+    <p>不登录也可以使用大厅与计算器。选择登录时，会跳转到本服务的 Halo 登录/注册页面，由 Halo 负责账号、邮箱、密码、会话和角色管理。TACT 适配层不会读取或保存密码，只通过 Halo 接口核实当前会话对应的内部用户名、账号创建时间与是否为 super-role 管理员，用于区分本人、访客与管理员权限。</p>
+    <p>Halo 可能按其会话机制设置必要的登录 Cookie；它们用于维持登录状态与校验权限，不用于广告追踪。账号的注册开放范围、邮箱验证与管理员设置由 Halo 后台维护。</p>
+    <p>登录后，大厅「我的出战」通行证的显示名字会绑定 Halo 账号的显示名（displayName；超出 14 个字符时截取前 14 个，并移除旧通行证模板不接受的标记/控制字符），不再使用本机自行填写的「博士#0001」。上传云存档时服务器会以后端账号显示名为准；在 Halo 后台更改显示名后，重新登录或刷新会同步到大厅与账号中心。</p>
+  </section>
+
+  <section id="pass"><h2>03　你主动上传的云存档（通行证）</h2>
+    <p>只有登录 Halo、本机已有自定义通行证，并主动点击「上传通行证」时，服务器才会保存以下字段：</p>
+    <ul><li><strong>昵称</strong>：最长 14 个字符；</li><li><strong>盟约</strong>：最多 2 项；</li><li><strong>干员</strong>、<strong>皮肤</strong>和<strong>配色</strong>（六位十六进制颜色）；</li><li>服务器生成的保存时间（北京时间）。</li></ul>
+    <p>存档按「Halo 内部用户名 @ 账号创建时间」隔离归属，不按邮箱公开索引。主要用途是让你在登录后的「账号中心」查看并把云存档恢复到当前浏览器；不会上传伤害计算记录、阵容草稿、夯拉榜或浏览器里的其他页面设置。</p>
+    <p>每个账号保留一条云存档，再次上传会覆盖原记录。点击「删除云存档」会删除服务器上的该条记录，本机通行证不受影响。恢复操作会覆盖当前浏览器的本地通行证并返回大厅。</p>
+  </section>
+
+  <section id="board"><h2>04　公告与反馈</h2>
+    <p><strong>终端公告</strong>：管理员（Halo super-role）可发布最多 300 字的公告，包含正文和发布时间，登录与未登录访客都能在 <code>/terminal</code> 公开看到最近 3 条。</p>
+    <p><strong>反馈</strong>：登录用户可提交最多 300 字反馈。服务器会保存正文、提交时间、处理状态（待处理/已处理）和所属账号标识，管理员在账号中心查看待处理列表并标记已处理；其他普通用户看不到你的反馈。预览环境对同一账号最多保留 5 条待处理反馈，请勿填写密码、验证码、支付信息或其他敏感个人信息。</p>
+    <div class="note">公告由管理员发布；普通反馈默认只交给管理员，不会自动公开，也不会自动变成公告。</div>
+  </section>
+
+  <section id="local"><h2>05　只保存在浏览器的数据</h2>
+    <p>主题选择、本机通行证（昵称、主副盟约、干员、时装、配色及挂绳设置）、大厅背景与音乐开关、夯拉榜、伤害对比、计算器配置等保存在当前站点来源的浏览器本地存储中。本站代码不会自动把这些数据上传到服务器。</p>
+    <p>更换设备、浏览器、访问端口或清除站点数据后，本地数据可能无法读取；需要迁移通行证时，请使用「上传通行证 / 恢复到本机」。登录状态下通行证名字由 Halo 账号显示名决定，只改本机存储不会改变后端账号名或他人看到的账号身份。清除浏览器 Cookie 或本地存储不影响服务器上已经保存的云存档，删除浏览器站点数据也不会删掉云端记录。</p>
+  </section>
+
+  <section id="logs"><h2>06　运行日志、托管与第三方</h2>
+    <p>预览服务通过维护者的服务器或 SSH 隧道提供，可能生成常规访问、安全与错误日志，用于排查故障、防滥用和核对功能；维护者只在预览运维所必需的范围内处理这些日志。正式上线前还需要确定 HTTPS、域名、数据库备份与访问策略。</p>
+    <p>本预览没有接入第三方广告联盟、社交追踪像素或本站自建统计脚本。跳转到 GitHub、PRTS Wiki、外部下载或微信等第三方后，适用对应第三方的隐私规则。Halo 自带的登录通知、附件或插件行为以其本地配置及 Halo 的规则为准。</p>
+  </section>
+
+  <section id="rights"><h2>07　你的选择、删除与联系</h2>
+    <ul><li>删除云存档：在 <a href="terminal">账号中心</a> 点击「删除云存档」；</li><li>清除本机数据：用浏览器站点数据设置清除本站的本地存储与 Cookie；</li><li>退出账号：在 Halo 用户中心或个人菜单退出登录，云端存档不会因退出而自动删除；</li><li>账号、邮箱或反馈记录：由 Halo 账号管理员/预览维护者管理；如需删除账号或某条反馈，请通过项目 <a href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 说明具体账号或时间，不要在公开 Issue 里填写密码、验证码等敏感信息。</li></ul>
+    <p>预览环境可能随时清理测试账号与数据，因此不要把云存档当作长期或正式唯一的备份。</p>
+  </section>
+
+  <section id="minor"><h2>08　未成年人、变更与说明</h2>
+    <p>本站不会主动要求填写真实姓名、手机号或身份证号。未成年人应取得监护人同意的范围内使用，不提交敏感个人信息。</p>
+    <p>本说明可能随功能或部署方式调整而更新，更新时在本页标注日期；预览期间功能仍在联调，最终上线前将按实际域名、HTTPS、数据库与运营主体补充正式隐私政策。本页为项目自行整理的说明，不构成法律意见；相关操作请同时阅读 <a href="disclaimer.html">免责声明</a>，纯静态离线版的完整说明见 <a href="privacy-static.html">站点隐私政策（静态版）</a>。</p>
+  </section>
+
+  <div class="foot"><span>维护者：lz-Erai（社区个人项目） · <a href="https://github.com/lz-Erai/weishu-xieyi-jisuanqi" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></span><span>最后更新：2026-12-26 · TACT 云端预览</span></div>
+</main>
+</body>
+</html>

@@ -15,3 +15,34 @@
 }
 .ws-tools #wave{width:auto;display:inline-block}
 #durationHint:empty{display:none}
+
+/* Original terminal header with a serif TACT signature. */
+:root{--tact-color:var(--accent)}
+[data-theme="closure"]{--tact-color:#ff65ad}
+[data-theme="ursus"]{--tact-color:#f4b83c}
+#brandBtn{flex:none}
+#brandBtn .tagline{white-space:nowrap}
+#brandBtn .tagline small{display:flex;align-items:center;gap:6px;margin-top:1px;font:500 9px/1.1 var(--mono);letter-spacing:.04em}
+#brandBtn .tagline .tact-mark,.lobby-tagline .tact-mark{
+  font:700 16px/1 Georgia,"Times New Roman","Songti SC",serif;
+  letter-spacing:-.025em;color:var(--tact-color)
+}
+#brandBtn .tact-mark{border-right:1px solid var(--tact-color);padding-right:6px}
+[data-theme="closure"] #brandBtn .tagline small{color:#b6d3e2}
+[data-theme="ursus"] #brandBtn .tact-mark{border-color:#e6b04a}
+@media(max-width:860px){
+ body .top #brandBtn .tagline{display:block;padding-left:6px}
+ body .top #brandBtn{gap:6px;padding:3px 6px}
+ body .top #brandBtn .tagline b{font-size:12px;letter-spacing:.16em}
+ body .top #brandBtn .tagline small{font-size:8px;gap:4px}
+ body .top #brandBtn .tact-mark{font-size:14px;padding-right:4px}
+}
+@media(max-width:1040px){
+ .top .ver{display:none}
+}
+@media(max-width:860px){
+ body .top{flex-wrap:wrap;gap:7px;padding:7px 10px}
+ body .top .themebtn{margin-left:auto;max-width:none}
+ body .top .tabs{order:3;display:flex;flex:0 0 100%;margin:0;gap:3px}
+ body .top .tabs .tab{flex:1 1 auto;padding:7px 2px;white-space:nowrap;font-size:clamp(11px,3vw,13px)}
+}
